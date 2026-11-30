@@ -23,7 +23,7 @@ export function StatCard({
         <Card
             className={cn(
                 'rounded-xl border border-orange-100 bg-white p-4',
-                'shadow-sm transition-colors duration-200',
+                'shadow-2xl shadow-gray-100 transition-colors duration-200',
                 'hover:border-orange-200',
             )}
         >

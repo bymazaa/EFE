@@ -70,7 +70,7 @@ export function OrdersSummary({
                 return (
                     <div
                         key={item.label}
-                        className="group rounded-xl border border-amber-200/70 bg-white p-4 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+                        className="group rounded-xl border border-amber-200/70 bg-white p-4 shadow-2xl shadow-gray-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
                     >
                         <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">

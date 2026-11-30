@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 
-import { Bebas_Neue, DM_Sans } from 'next/font/google';
+import { Bebas_Neue, DM_Sans} from 'next/font/google';
 
 import { Toaster } from 'sonner';
 
@@ -21,9 +21,6 @@ import { config } from 'dotenv';
  *
  * Do NOT include a trailing slash.
  */
-
-
-
 
 
 const SITE_DESCRIPTION =

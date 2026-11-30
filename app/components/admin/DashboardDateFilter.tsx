@@ -87,7 +87,7 @@ export function DashboardDateFilter({
         (!from || !to || from <= to);
 
     return (
-        <div className="rounded-2xl border border-orange-100 bg-white p-3 shadow-sm sm:p-4">
+        <div className="rounded-2xl border border-orange-100 bg-white p-3 shadow-2xl shadow-gray-50 sm:p-4">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 {/* =====================================================
                     Presets

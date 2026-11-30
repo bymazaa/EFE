@@ -166,7 +166,7 @@ export default async function AdminDashboardPage({
                     </p>
                 </div>
 
-                <div className="flex items-center gap-2 self-start rounded-full border border-orange-100 bg-white px-3.5 py-2 shadow-sm sm:self-auto">
+                <div className="flex items-center gap-2 self-start rounded-full border border-orange-100 bg-white px-3.5 py-2 shadow-2xl shadow-gray-100 sm:self-auto">
                     <span className="h-2 w-2 rounded-full bg-emerald-500" />
 
                     <span className="text-xs font-medium text-chocolate-soft">
