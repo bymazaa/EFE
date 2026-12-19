@@ -5,6 +5,8 @@ import { SetupWizardForm } from '@/app/components/setup/SetupWizardForm';
 import { SITE_URL } from '@/lib/constants';
 import { isInitialSetupComplete } from '@/services/setup.service';
 
+export const dynamic = 'force-dynamic';
+
 export const metadata: Metadata = {
     title: 'Initial Store Setup',
     robots: { index: false, follow: false },

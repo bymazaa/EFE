@@ -5,7 +5,11 @@ import { createSession } from '@/lib/auth';
 import { initialSetupSchema } from '@/lib/validation/setup.schema';
 import { createInitialSuperAdmin, isInitialSetupComplete } from '@/services/setup.service';
 
-export async function completeInitialSetupAction(input: unknown) {
+type InitialSetupActionResult =
+    | { success: false; error: string }
+    | { success: true; settingsSaved: boolean };
+
+export async function completeInitialSetupAction(input: unknown): Promise<InitialSetupActionResult> {
     const parsed = initialSetupSchema.safeParse(input);
     if (!parsed.success) {
         return { success: false, error: parsed.error.issues[0]?.message ?? 'Check the setup details and try again.' };

@@ -132,7 +132,7 @@ export async function getFilteredActiveProducts(query: unknown): Promise<Product
         criteria.$or = [{ name: expression }, { description: expression }];
     }
 
-    const sortOrder = sort === 'price-low'
+    const sortOrder: Record<string, 1 | -1> = sort === 'price-low'
         ? { price: 1 as const, createdAt: -1 as const }
         : sort === 'price-high'
           ? { price: -1 as const, createdAt: -1 as const }

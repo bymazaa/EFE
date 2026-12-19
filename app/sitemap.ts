@@ -3,6 +3,9 @@ import type { MetadataRoute } from 'next';
 import { getActiveProducts } from '@/services/product.service';
 import { SITE_URL } from '@/lib/constants';
 
+// Product URLs are database-backed, so generate the sitemap at request time.
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     const siteUrl = SITE_URL;
 

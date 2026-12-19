@@ -8,6 +8,9 @@ import { PromoPopup } from '../components/home/PromoPopup';
 import { VisitorAnalyticsTracker } from '@/app/components/layout/VisitorAnalyticsTracker';
 import { FloatingCart } from '@/app/components/layout/FloatingCart';
 
+// The shared header and footer use live store settings from MongoDB.
+export const dynamic = 'force-dynamic';
+
 const DEFAULT_SETTINGS: SiteSettingsDTO = {
     brandName: 'EFE Apparel',
     logoUrl: '',
