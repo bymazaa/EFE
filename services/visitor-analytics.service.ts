@@ -32,7 +32,14 @@ function getTrafficSource(referrer: string | null) {
     }
 }
 
-export async function recordPublicVisit() {
+function getDeviceType(userAgent: string) {
+    if (/ipad|tablet|playbook|silk/i.test(userAgent)) return 'Tablet' as const;
+    if (/mobile|iphone|ipod|android.*mobile|windows phone/i.test(userAgent)) return 'Mobile' as const;
+    if (/windows|macintosh|linux|cros/i.test(userAgent)) return 'Desktop' as const;
+    return 'Unknown' as const;
+}
+
+export async function recordPublicVisit(pagePath = '/', userAgent = '') {
     try {
         const requestHeaders = await headers();
         const forwardedFor = requestHeaders.get('x-forwarded-for');
@@ -47,6 +54,8 @@ export async function recordPublicVisit() {
             country,
             city,
             source: getTrafficSource(requestHeaders.get('referer')),
+            pagePath: pagePath.slice(0, 300),
+            deviceType: getDeviceType(userAgent),
         });
     } catch (error) {
         console.error('Unable to record public visit:', error);
@@ -58,7 +67,7 @@ export async function getVisitorAnalytics() {
     const since = new Date(Date.now() - RETENTION_DAYS * 24 * 60 * 60 * 1000);
     const match = { createdAt: { $gte: since } };
 
-    const [totalRequests, uniqueIps, visitors, countries, sources, recentEvents] = await Promise.all([
+    const [totalRequests, uniqueIps, visitors, countries, sources, popularPages, devices, recentEvents] = await Promise.all([
         VisitEvent.countDocuments(match),
         VisitEvent.distinct('ip', match),
         VisitEvent.aggregate([
@@ -72,6 +81,8 @@ export async function getVisitorAnalytics() {
                 firstSeen: { $min: '$createdAt' },
                 requests: { $sum: 1 },
                 sources: { $addToSet: '$source' },
+                pages: { $addToSet: '$pagePath' },
+                deviceType: { $first: '$deviceType' },
             } },
             { $sort: { lastSeen: -1 } },
             { $limit: 500 },
@@ -88,6 +99,17 @@ export async function getVisitorAnalytics() {
             { $sort: { requests: -1 } },
             { $limit: 8 },
         ]),
+        VisitEvent.aggregate([
+            { $match: match },
+            { $group: { _id: '$pagePath', requests: { $sum: 1 } } },
+            { $sort: { requests: -1 } },
+            { $limit: 8 },
+        ]),
+        VisitEvent.aggregate([
+            { $match: match },
+            { $group: { _id: '$deviceType', requests: { $sum: 1 } } },
+            { $sort: { requests: -1 } },
+        ]),
         VisitEvent.find(match).sort({ createdAt: -1 }).limit(12).lean(),
     ]);
 
@@ -102,14 +124,20 @@ export async function getVisitorAnalytics() {
             firstSeen: visitor.firstSeen.toISOString(),
             lastSeen: visitor.lastSeen.toISOString(),
             sources: visitor.sources,
+            pages: visitor.pages.slice(0, 5),
+            deviceType: visitor.deviceType || 'Unknown',
         })),
         countries: countries.map((row) => ({ name: row._id || 'Unknown', requests: row.requests })),
         sources: sources.map((row) => ({ name: row._id || 'Direct', requests: row.requests })),
+        popularPages: popularPages.map((row) => ({ name: row._id || '/', requests: row.requests })),
+        devices: devices.map((row) => ({ name: row._id || 'Unknown', requests: row.requests })),
         recentEvents: recentEvents.map((event) => ({
             ip: event.ip,
             country: event.country,
             city: event.city,
             source: event.source,
+            pagePath: event.pagePath || '/',
+            deviceType: event.deviceType || 'Unknown',
             createdAt: event.createdAt.toISOString(),
         })),
         retentionDays: RETENTION_DAYS,

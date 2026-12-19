@@ -34,7 +34,7 @@ export default async function DashboardLayout({
                 adminEmail={admin.email}
             />
 
-            <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-10">
+            <main className="flex min-w-0 flex-1 flex-col items-center px-4 py-6 sm:px-6 sm:py-8 lg:px-10 [&>*]:mx-auto [&>*]:w-full">
                 {children}
             </main>
         </div>

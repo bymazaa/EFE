@@ -6,7 +6,7 @@ import { getSettings } from '@/services/settings.service';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { PromoPopup } from '../components/home/PromoPopup';
-import { recordPublicVisit } from '@/services/visitor-analytics.service';
+import { VisitorAnalyticsTracker } from '@/app/components/layout/VisitorAnalyticsTracker';
 
 const DEFAULT_SETTINGS: SiteSettingsDTO = {
     brandName: 'Quiet Flame Co.',
@@ -29,7 +29,6 @@ const DEFAULT_SETTINGS: SiteSettingsDTO = {
 };
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
-    await recordPublicVisit();
     let settings: SiteSettingsDTO;
 
     try {
@@ -42,6 +41,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
     return (
         <div className="flex min-h-screen flex-col bg-cream">
+            <VisitorAnalyticsTracker />
             <Header brandName={settings.brandName} logoUrl={settings.logoUrl} />
 
             <main className="flex-1">{children}</main>

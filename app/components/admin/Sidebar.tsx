@@ -103,6 +103,18 @@ export function Sidebar({
         );
     }, [isCollapsed]);
 
+    useEffect(() => {
+        const handleShortcut = (event: KeyboardEvent) => {
+            if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'b') {
+                event.preventDefault();
+                setIsCollapsed((current) => !current);
+            }
+        };
+
+        window.addEventListener('keydown', handleShortcut);
+        return () => window.removeEventListener('keydown', handleShortcut);
+    }, []);
+
     // Close mobile drawer on route change.
     useEffect(() => {
         setIsOpen(false);
@@ -393,13 +405,13 @@ export function Sidebar({
                         }
                         aria-label={
                             isCollapsed
-                                ? 'Expand sidebar'
-                                : 'Collapse sidebar'
+                                ? 'Expand sidebar (Ctrl+B)'
+                                : 'Collapse sidebar (Ctrl+B)'
                         }
                         title={
                             isCollapsed
-                                ? 'Expand sidebar'
-                                : 'Collapse sidebar'
+                                ? 'Expand sidebar (Ctrl+B)'
+                                : 'Collapse sidebar (Ctrl+B)'
                         }
                         className={cn(
                             'flex h-9 w-full items-center rounded-lg text-slate-500 transition-all duration-200 hover:bg-amber-50 hover:text-amber-700',

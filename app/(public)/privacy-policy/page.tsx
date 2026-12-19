@@ -65,6 +65,7 @@ export default function PrivacyPolicyPage() {
                 <p>
                     When you visit a public page, we also record your IP address,
                     approximate country or city when the hosting provider supplies it,
+                    the page visited, a broad device type (mobile, tablet, or desktop),
                     the referring site when available, and the time of the request for
                     traffic analytics. This visitor data is kept for up to 30 days.
                 </p>
