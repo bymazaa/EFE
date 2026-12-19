@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { usePathname } from 'next/navigation';
 
 import {
@@ -16,7 +17,7 @@ import {
     UserRound,
     Handshake,
     X,
-    UserCog,
+    ChartNoAxesCombined,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -42,6 +43,12 @@ const NAV_ITEMS = [
         exact: false,
     },
     {
+        href: '/admin/visitor-analytics',
+        label: 'Visited Users',
+        icon: ChartNoAxesCombined,
+        exact: false,
+    },
+    {
         href: '/admin/account',
         label: 'Account',
         icon: UserRound,
@@ -49,14 +56,8 @@ const NAV_ITEMS = [
     },
     {
         href: '/admin/settings',
-        label: 'Settings',
+        label: 'Store Settings',
         icon: Settings2,
-        exact: false,
-    },
-    {
-        href: '/admin/admin-management',
-        label: 'Admin Management',
-        icon: UserCog,
         exact: false,
     },
     {
@@ -69,10 +70,12 @@ const NAV_ITEMS = [
 
 export function Sidebar({
     brandName,
+    logoUrl,
     adminName,
     adminEmail,
 }: {
     brandName: string;
+    logoUrl: string;
     adminName: string;
     adminEmail: string;
 }) {
@@ -323,13 +326,17 @@ export function Sidebar({
                         }
                         className="flex min-w-0 items-center gap-2.5"
                     >
-                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-amber-200 bg-white text-xs font-bold text-amber-700 shadow-sm">
-                            {brandName
-                                .trim()
-                                .charAt(0)
-                                .toUpperCase() ||
-                                'S'}
-                        </div>
+                        {logoUrl ? (
+                            <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-orange-100 bg-white shadow-sm">
+                                <Image
+                                    src={logoUrl}
+                                    alt={brandName}
+                                    fill
+                                    sizes="36px"
+                                    className="object-cover"
+                                />
+                            </span>
+                        ) : null}
 
                         <span
                             className={cn(
@@ -338,6 +345,7 @@ export function Sidebar({
                                     ? 'w-0 opacity-0'
                                     : 'w-auto opacity-100',
                             )}
+                            style={{ fontFamily: "'Manrope', sans-serif" }}
                         >
                             {brandName}
                         </span>

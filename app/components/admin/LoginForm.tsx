@@ -134,7 +134,7 @@ export function LoginForm() {
                         autoComplete="email"
                         autoFocus
                         spellCheck={false}
-                        placeholder="you@quietflame.shop"
+                        placeholder="admin@example.com"
                         className="pl-9 transition-shadow duration-200"
                         hasError={
                             !state?.success &&

@@ -410,6 +410,32 @@ export async function getDashboardSummary(
 
 
 
+export interface DashboardStatusAnalytics {
+    total: number;
+    pending: number;
+    confirmed: number;
+    delivered: number;
+    cancelled: number;
+}
+
+export async function getDashboardStatusAnalytics(filter?: DashboardDateFilter): Promise<DashboardStatusAnalytics> {
+    await connectDB();
+    const dateRange = getDashboardDateRange(filter);
+    const updatedAt: Record<string, Date> = {};
+    if (dateRange.from) updatedAt.$gte = dateRange.from;
+    if (dateRange.to) updatedAt.$lt = dateRange.to;
+    const rows = await Order.aggregate([
+        { $match: Object.keys(updatedAt).length ? { updatedAt } : {} },
+        { $group: { _id: '$orderStatus', count: { $sum: 1 } } },
+    ]);
+    const counts = new Map<string, number>(rows.map((row) => [row._id, row.count]));
+    const pending = counts.get('pending') ?? 0;
+    const confirmed = counts.get('confirmed') ?? 0;
+    const delivered = counts.get('delivered') ?? 0;
+    const cancelled = counts.get('cancelled') ?? 0;
+    return { pending, confirmed, delivered, cancelled, total: pending + confirmed + delivered + cancelled };
+}
+
 export interface DashboardInventoryProduct {
     id: string;
     name: string;

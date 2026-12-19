@@ -14,6 +14,7 @@ const sections = [
     { id: 'information-we-collect', label: 'Information we collect' },
     { id: 'how-we-use-it', label: 'How we use it' },
     { id: 'how-we-share-it', label: 'How we share it' },
+    { id: 'contact-messages', label: 'Contact messages' },
     { id: 'payments', label: 'Payments' },
     { id: 'cookies', label: 'Cookies & local storage' },
     { id: 'data-retention', label: 'Data retention' },
@@ -28,7 +29,7 @@ export default function PrivacyPolicyPage() {
         <LegalLayout
             eyebrow="Your trust matters to us"
             title="Privacy Policy"
-            intro={`This page explains what information ${SITE_CONTACT.brandName} collects when you shop with us, and how we use, store and protect it.`}
+            intro={`This policy explains how ${SITE_CONTACT.brandName} handles information when you browse, shop, or contact us.`}
             updatedDate={LAST_UPDATED}
             sections={sections}
         >
@@ -36,9 +37,10 @@ export default function PrivacyPolicyPage() {
                 <p>
                     {SITE_CONTACT.brandName} (&ldquo;we&rdquo;, &ldquo;us&rdquo;, or
                     &ldquo;our&rdquo;) respects your privacy. You can browse and shop
-                    our streetwear collection without creating an account. We only ask
-                    for the personal information needed to prepare, confirm and deliver
-                    your order.
+                    our streetwear collection without creating an account. EFE creates
+                    modern streetwear that brings urban culture together with an upscale,
+                    refined style. This policy describes the information used to operate
+                    the store, fulfil orders, and respond to customer questions.
                 </p>
             </LegalSection>
 
@@ -46,7 +48,7 @@ export default function PrivacyPolicyPage() {
                 id="information-we-collect"
                 heading="Information we collect"
             >
-                <p>When you place an order, we collect:</p>
+                <p>When you place an order, we collect the information needed to process it:</p>
 
                 <ul className="list-disc space-y-1 pl-5">
                     <li>Full name</li>
@@ -61,8 +63,23 @@ export default function PrivacyPolicyPage() {
                 </ul>
 
                 <p>
+                    When you visit a public page, we also record your IP address,
+                    approximate country or city when the hosting provider supplies it,
+                    the referring site when available, and the time of the request for
+                    traffic analytics. This visitor data is kept for up to 30 days.
+                </p>
+
+                <p>
                     We do not require an account, and we do not collect a password or
                     store payment card numbers on our servers.
+                </p>
+            </LegalSection>
+
+            <LegalSection id="contact-messages" heading="Contact messages">
+                <p>
+                    If you use our contact form, we receive your name, email address,
+                    subject, and message so we can respond. Contact messages are sent
+                    through our email delivery provider to our customer support inbox.
                 </p>
             </LegalSection>
 
@@ -85,28 +102,29 @@ export default function PrivacyPolicyPage() {
             <LegalSection id="how-we-share-it" heading="How we share it">
                 <p>
                     We do not sell, rent or trade your personal information. We share
-                    information only where necessary, such as with a delivery courier
-                    to ship your order, or when required by law.
+                    information only with service providers needed to run the store,
+                    such as our hosting, email delivery, payment, and shipping providers,
+                    or when disclosure is required by law. These providers handle
+                    information under their own privacy terms.
                 </p>
             </LegalSection>
 
             <LegalSection id="payments" heading="Payments">
                 <p>
-                    We do not process card payments directly, and we never see or store
-                    your full card details. When online payment is available, it is
-                    handled by a trusted third-party payment processor (such as PayPal),
-                    and their own privacy policy applies to that transaction. We only
-                    store the payment status and a transaction reference for your order.
+                    Payment methods shown at checkout are processed by the relevant
+                    payment provider. We do not store full card numbers. We may retain
+                    payment status and provider transaction references to manage orders,
+                    support customers, and keep business records.
                 </p>
             </LegalSection>
 
             <LegalSection id="cookies" heading="Cookies & local storage">
                 <p>
-                    Our shopping cart is stored in your browser (local storage) so your
-                    selected streetwear items, sizes and quantities are remembered
-                    between visits. This information stays on your device and is not
-                    shared with third parties. We use only the minimum technical storage
-                    needed for the site to work correctly.
+                    The shopping cart uses browser local storage to remember selected
+                    items, sizes, and quantities. The site also uses essential technical
+                    storage needed to operate its admin session. Visitor analytics use
+                    request information rather than advertising cookies; we do not use
+                    this data for targeted advertising.
                 </p>
             </LegalSection>
 
@@ -117,6 +135,9 @@ export default function PrivacyPolicyPage() {
                     resolve any disputes. Older order records may be retained in our
                     systems as historical business records even if a product, size, or
                     collection referenced in that order is later changed or removed.
+                </p>
+                <p>
+                    Visitor analytics records are automatically removed after 30 days.
                 </p>
             </LegalSection>
 

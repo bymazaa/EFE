@@ -568,7 +568,7 @@ export default function CartPageClient() {
         return (
             <main className="min-h-[70vh]">
                 <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center px-4 py-16 sm:px-6">
-                    <div className="w-full rounded-[2rem] border border-orange-100 bg-white px-6 py-14 text-center shadow-2xl shadow-gray-50 sm:px-10">
+                    <div className="w-full rounded-[2rem] border border-orange-100 bg-gray-50 px-6 py-14 text-center shadow-2xl shadow-gray-50 sm:px-10">
                         <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
                             <ShoppingBag
                                 className="h-7 w-7"
@@ -692,7 +692,7 @@ export default function CartPageClient() {
                 ========================================================== */}
 
                 {validation.loading ? (
-                    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-orange-100 bg-white px-5 py-4 text-sm text-chocolate-soft shadow-2xl shadow-gray-50">
+                    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-orange-100 bg-gray-50 px-5 py-4 text-sm text-chocolate-soft shadow-2xl shadow-gray-50">
                         <RefreshCw className="h-4 w-4 animate-spin text-orange-500" />
 
                         Checking latest product
@@ -789,7 +789,7 @@ export default function CartPageClient() {
                         currentValidatedItems.length ===
                             0 &&
                         items.length > 0 ? (
-                            <div className="rounded-3xl border border-orange-100 bg-white px-6 py-16 text-center shadow-2xl shadow-gray-50">
+                            <div className="rounded-3xl border border-orange-100 bg-gray-50 px-6 py-16 text-center shadow-2xl shadow-gray-50">
                                 <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
                                     <ShoppingBag className="h-6 w-6" />
                                 </div>
@@ -822,7 +822,7 @@ export default function CartPageClient() {
                     ====================================================== */}
 
                     <aside className="lg:sticky lg:top-24 lg:self-start">
-                        <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
+                        <div className="rounded-3xl border border-orange-100 bg-gray-50 p-6 shadow-2xl shadow-gray-50">
                             {/* ------------------------------------------------
                                 Summary Header
                             ------------------------------------------------ */}
@@ -1010,7 +1010,7 @@ function CartItemCard({
 
     return (
         <article
-            className={`rounded-3xl border bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5 ${
+            className={`rounded-3xl border bg-gray-50 p-4 shadow-2xl shadow-gray-50 sm:p-5 ${
                 unavailable
                     ? 'border-amber-200'
                     : 'border-orange-100'

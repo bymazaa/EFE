@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect, useState } from 'react';
+import { X, PackageCheck, Boxes } from 'lucide-react';
 
 import type { ProductVariantDTO } from '@/services/product.service';
 import { LOW_STOCK_THRESHOLD } from '@/lib/constants';
@@ -105,9 +106,10 @@ export function ProductInventory({
                 type="button"
                 onClick={() => setIsOpen(true)}
                 aria-label={`View inventory details. ${totalStock} total units across ${totalSizes} sizes.`}
-                className="group w-full cursor-pointer text-left"
+                aria-haspopup="dialog"
+                className="group w-full cursor-pointer text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500 focus-visible:ring-offset-2"
             >
-                <div className="min-w-[130px] rounded-xl border border-slate-200 bg-white px-3 py-2.5 transition hover:border-slate-300 hover:bg-slate-50">
+                <div className="min-w-[130px] rounded-xl border border-orange-100 bg-white px-3 py-2.5 transition group-hover:border-orange-200 group-hover:bg-orange-50/40">
                     <div className="flex items-start justify-between gap-3">
                         <div className="min-w-0">
                             <p
@@ -116,7 +118,7 @@ export function ProductInventory({
                                 {totalStock} units
                             </p>
 
-                            <p className="mt-0.5 text-xs text-slate-500">
+                            <p className="mt-0.5 text-xs text-chocolate-muted">
                                 {totalSizes}{' '}
                                 {totalSizes === 1
                                     ? 'size'
@@ -145,7 +147,7 @@ export function ProductInventory({
             {/* Modal */}
             {isOpen && (
                 <div
-                    className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-[2px]"
+                    className="fixed inset-0 z-[100] flex items-center justify-center bg-gray-900/35 p-4 backdrop-blur-sm"
                     onMouseDown={(event) => {
                         if (
                             event.target ===
@@ -159,25 +161,25 @@ export function ProductInventory({
                         role="dialog"
                         aria-modal="true"
                         aria-labelledby="inventory-modal-title"
-                        className="w-full max-w-lg overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-2xl"
+                        className="w-full max-w-lg overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-md shadow-gray-500/20"
                     >
                         {/* Header */}
-                        <div className="flex items-start justify-between gap-4 border-b border-slate-200 px-5 py-4">
+                        <div className="flex items-start justify-between gap-4 border-b border-orange-100 bg-[#fffaf6] px-5 py-5 sm:px-6">
                             <div className="min-w-0">
-                                <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
-                                    Inventory
-                                </p>
+                                <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-orange-600">
+                                    <PackageCheck className="h-4 w-4" />
+                                    Inventory overview
+                                </div>
 
                                 <h2
                                     id="inventory-modal-title"
-                                    className="mt-1 text-lg font-bold text-slate-900"
+                                    className="mt-2 font-serif text-xl font-bold text-chocolate sm:text-2xl"
                                 >
                                     Stock by size
                                 </h2>
 
-                                <p className="mt-1 text-xs text-slate-500">
-                                    Current available inventory for
-                                    each size.
+                                <p className="mt-1 text-sm text-chocolate-soft">
+                                    Current available inventory for each size.
                                 </p>
                             </div>
 
@@ -187,43 +189,33 @@ export function ProductInventory({
                                     setIsOpen(false)
                                 }
                                 aria-label="Close inventory details"
-                                className="shrink-0 cursor-pointer rounded-lg p-2 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                                className="shrink-0 cursor-pointer rounded-lg p-2 text-chocolate-muted transition hover:bg-orange-100 hover:text-chocolate"
                             >
-                                <svg
-                                    viewBox="0 0 24 24"
-                                    fill="none"
-                                    stroke="currentColor"
-                                    strokeWidth="2"
-                                    className="h-5 w-5"
-                                >
-                                    <path
-                                        d="M6 6l12 12M18 6L6 18"
-                                        strokeLinecap="round"
-                                    />
-                                </svg>
+                                <X className="h-5 w-5" />
                             </button>
                         </div>
 
                         {/* Summary */}
-                        <div className="grid grid-cols-2 border-b border-slate-200">
-                            <div className="px-5 py-4">
-                                <p className="text-xs font-medium text-slate-500">
+                        <div className="grid grid-cols-2 gap-3 border-b border-orange-100 bg-white p-4 sm:px-6">
+                            <div className="rounded-xl border border-orange-100 bg-[#fffaf6] px-4 py-3">
+                                <p className="text-xs font-medium text-chocolate-muted">
                                     Total available
                                 </p>
 
                                 <p
-                                    className={`mt-1 text-xl font-bold ${summaryTextClass}`}
+                                    className={`mt-1 text-2xl font-bold ${summaryTextClass}`}
                                 >
                                     {totalStock} units
                                 </p>
                             </div>
 
-                            <div className="border-l border-slate-200 px-5 py-4">
-                                <p className="text-xs font-medium text-slate-500">
+                            <div className="rounded-xl border border-orange-100 bg-[#fffaf6] px-4 py-3">
+                                <p className="flex items-center gap-1.5 text-xs font-medium text-chocolate-muted">
+                                    <Boxes className="h-3.5 w-3.5" />
                                     Sizes
                                 </p>
 
-                                <p className="mt-1 text-xl font-bold text-slate-900">
+                                <p className="mt-1 text-2xl font-bold text-chocolate">
                                     {totalSizes}
                                 </p>
                             </div>
@@ -233,12 +225,13 @@ export function ProductInventory({
                         <div className="max-h-[380px] overflow-y-auto">
                             {normalizedVariants.length ===
                             0 ? (
-                                <div className="px-5 py-10 text-center">
-                                    <p className="text-sm font-semibold text-slate-700">
+                                <div className="px-5 py-12 text-center">
+                                    <Boxes className="mx-auto h-8 w-8 text-orange-300" />
+                                    <p className="mt-3 text-sm font-semibold text-chocolate">
                                         No inventory added
                                     </p>
 
-                                    <p className="mt-1 text-xs text-slate-400">
+                                    <p className="mt-1 text-sm text-chocolate-muted">
                                         Add sizes and stock from
                                         the product edit page.
                                     </p>
@@ -246,16 +239,16 @@ export function ProductInventory({
                             ) : (
                                 <div>
                                     {/* Table Header */}
-                                    <div className="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-slate-100 bg-slate-50 px-5 py-3">
-                                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                                    <div className="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-orange-100 bg-[#fffaf6] px-5 py-3.5 sm:px-6">
+                                        <p className="text-[11px] font-bold uppercase tracking-wide text-chocolate-muted">
                                             Size
                                         </p>
 
-                                        <p className="text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                                        <p className="text-[11px] font-bold uppercase tracking-wide text-chocolate-muted">
                                             Status
                                         </p>
 
-                                        <p className="text-right text-[11px] font-semibold uppercase tracking-wide text-slate-400">
+                                        <p className="text-right text-[11px] font-bold uppercase tracking-wide text-chocolate-muted">
                                             Available
                                         </p>
                                     </div>
@@ -273,9 +266,9 @@ export function ProductInventory({
                                                     key={
                                                         variant.size
                                                     }
-                                                    className="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-slate-100 px-5 py-3.5 last:border-b-0"
+                                                    className="grid grid-cols-[1fr_auto_auto] items-center gap-4 border-b border-orange-50 px-5 py-4 transition-colors last:border-b-0 hover:bg-orange-50/40 sm:px-6"
                                                 >
-                                                    <p className="min-w-0 break-words text-sm font-semibold text-slate-800">
+                                                    <p className="min-w-0 break-words text-sm font-semibold text-chocolate">
                                                         {variant.size}
                                                     </p>
 
@@ -303,7 +296,7 @@ export function ProductInventory({
                         </div>
 
                         {/* Footer */}
-                        <div className="flex items-center justify-between gap-4 border-t border-slate-200 bg-slate-50 px-5 py-3.5">
+                        <div className="flex flex-col gap-3 border-t border-orange-100 bg-[#fffaf6] px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                             <div>
                                 {isOutOfStock ? (
                                     <p className="text-xs font-semibold text-red-600">
@@ -316,7 +309,7 @@ export function ProductInventory({
                                         units.
                                     </p>
                                 ) : (
-                                    <p className="text-xs text-slate-500">
+                                    <p className="text-xs text-chocolate-muted">
                                         Inventory is managed
                                         separately for each size.
                                     </p>
@@ -328,7 +321,7 @@ export function ProductInventory({
                                 onClick={() =>
                                     setIsOpen(false)
                                 }
-                                className="shrink-0 cursor-pointer rounded-xl bg-slate-900 px-4 py-2.5 text-xs font-semibold text-white transition hover:bg-slate-800"
+                                className="shrink-0 cursor-pointer rounded-xl bg-orange-500 px-5 py-2.5 text-xs font-bold text-white transition hover:bg-orange-600 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-orange-500 focus-visible:ring-offset-2"
                             >
                                 Close
                             </button>

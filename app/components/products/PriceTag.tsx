@@ -25,7 +25,7 @@ export function PriceTag({
           <span className={`text-chocolate-muted line-through ${compareClass}`}>
             {formatPrice(compareAtPrice as number, currency)}
           </span>
-          <span className="rounded-full bg-primary-soft px-2 py-0.5 text-[11px] font-medium text-primary-dark">
+          <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-[11px] font-medium text-emerald-700">
             Save {percent}%
           </span>
         </>

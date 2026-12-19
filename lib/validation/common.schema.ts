@@ -63,6 +63,15 @@ export const optionalEmailSchema = allowEmpty(
     'Enter a valid email address',
 );
 export const optionalPhoneSchema = allowEmpty(isUsPhone, 'Enter a valid US phone number');
+export const optionalInternationalPhoneSchema = z
+    .string()
+    .trim()
+    .refine((value) => {
+        if (!value) return true;
+        if (!/^\+\d{1,3}\s+[\d\s().-]+$/.test(value)) return false;
+        const digits = value.replace(/\D/g, '');
+        return digits.length >= 8 && digits.length <= 15;
+    }, 'Enter the country code, a space, then the phone number (for example, +1 212 555 1234).');
 export const optionalHttpsUrlSchema = allowEmpty(
     isHttpsUrl,
     'Enter a valid URL starting with https://',

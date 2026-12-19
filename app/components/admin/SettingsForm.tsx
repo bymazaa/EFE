@@ -24,11 +24,14 @@ import {
     SiInstagram,
     SiWhatsapp,
     SiX,
+    SiTiktok,
 } from 'react-icons/si';
 
 import {
     useState,
     useTransition,
+    useEffect,
+    useRef,
     type FormEvent,
     type ReactNode,
 } from 'react';
@@ -82,6 +85,23 @@ type ActionResultWithErrors = {
     data?: unknown;
     fieldErrors?: Record<string, string[]>;
 };
+
+const COMMON_CALLING_CODES = [
+    '880', '971', '966', '965', '974', '973', '968', '962', '961',
+    '353', '358', '351', '420', '421', '852', '853', '886', '977',
+    '91', '92', '93', '98', '60', '62', '63', '65', '66', '81', '82', '84',
+    '44', '49', '33', '34', '39', '31', '32', '41', '43', '46', '47', '48',
+    '61', '64', '27', '20', '7', '1',
+];
+
+function formatInternationalPhone(input: string) {
+    const digits = input.replace(/\D/g, '').slice(0, 15);
+    if (!digits) return '';
+    const callingCode = COMMON_CALLING_CODES.find((code) => digits.startsWith(code)) ?? digits.slice(0, 3);
+    const subscriber = digits.slice(callingCode.length);
+    const groupedSubscriber = subscriber.replace(/(\d{3})(?=\d)/g, '$1 ');
+    return `+${callingCode}${groupedSubscriber ? ` ${groupedSubscriber}` : ''}`;
+}
 
 function extractFieldErrors(
     result: ActionResultWithErrors,
@@ -166,7 +186,7 @@ export default function SettingsForm({
             ...prev,
             social: {
                 ...prev.social,
-                [key]: value,
+                [key]: key === 'whatsapp' ? formatInternationalPhone(value) : value,
             },
         }));
 
@@ -241,19 +261,19 @@ function handleSubmit(
             .toUpperCase() || 'S';
 
     return (
-        <div className="w-full max-w-6xl">
+        <div className="w-full">
             <form
                 onSubmit={handleSubmit}
                 className="w-full"
                 noValidate
             >
-                <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+                <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
 
                     {/* =====================================================
                         Header
                     ===================================================== */}
 
-                    <div className="border-b border-orange-100 bg-[#fffaf6] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+                    <div className="border-b border-orange-100 bg-gradient-to-r from-[#fffaf6] via-white to-orange-50/50 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
                             <div className="flex min-w-0 items-center gap-3.5">
@@ -270,7 +290,7 @@ function handleSubmit(
                                         Store settings
                                     </div>
 
-                                    <h1 className="truncate text-lg font-semibold tracking-tight text-chocolate sm:text-xl">
+                                    <h1 className="truncate font-serif text-xl font-bold tracking-tight text-chocolate sm:text-2xl">
                                         {form.brandName ||
                                             'Your store'}
                                     </h1>
@@ -290,7 +310,7 @@ function handleSubmit(
                                         Storefront
                                     </p>
 
-                                    <p className="text-xs font-semibold text-chocolate">
+                                <p className="text-xs font-semibold text-chocolate">
                                         Configuration
                                     </p>
                                 </div>
@@ -465,44 +485,17 @@ function handleSubmit(
                             <Field
                                 label="Address"
                                 htmlFor="address"
+                                    hint="Start typing a US address and select a suggestion."
                                 error={
                                     fieldErrors.address
                                 }
                             >
-                                <div className="relative">
-                                    <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
-
-                                    <input
-                                        id="address"
-                                        name="address"
-                                        type="text"
-                                        value={
-                                            form.address
-                                        }
-                                        onChange={(event) =>
-                                            set(
-                                                'address',
-                                                event.target
-                                                    .value,
-                                            )
-                                        }
-                                        autoComplete="street-address"
+                                    <BusinessAddressAutocomplete
+                                        value={form.address}
                                         disabled={isPending}
-                                        aria-invalid={Boolean(
-                                            fieldErrors.address,
-                                        )}
-                                        aria-describedby={
-                                            fieldErrors.address
-                                                ? 'address-feedback'
-                                                : undefined
-                                        }
-                                        className={`${inputClass} ${
-                                            fieldErrors.address
-                                                ? errorInputClass
-                                                : ''
-                                        } pl-9 disabled:cursor-not-allowed disabled:opacity-60`}
+                                        error={fieldErrors.address}
+                                        onChange={(value) => set('address', value)}
                                     />
-                                </div>
                             </Field>
 
                             <Field
@@ -554,6 +547,7 @@ function handleSubmit(
                                 <Field
                                     label="Phone"
                                     htmlFor="phone"
+                                    hint="Include +country code, a space, then the number. Example: +1 212 555 1234."
                                     error={
                                         fieldErrors.phone
                                     }
@@ -562,14 +556,14 @@ function handleSubmit(
                                         id="phone"
                                         name="phone"
                                         type="tel"
+                                        placeholder="+1 212 555 1234"
                                         value={
                                             form.phone
                                         }
                                         onChange={(event) =>
                                             set(
                                                 'phone',
-                                                event.target
-                                                    .value,
+                                                formatInternationalPhone(event.target.value),
                                             )
                                         }
                                         autoComplete="tel"
@@ -704,7 +698,8 @@ function handleSubmit(
                                 value={
                                     form.social.whatsapp
                                 }
-                                placeholder="e.g. +1 (213) 792-0038"
+                                placeholder="+1 213 792 0038"
+                                type="tel"
                                 disabled={isPending}
                                 error={
                                     fieldErrors[
@@ -741,6 +736,17 @@ function handleSubmit(
                                         value,
                                     )
                                 }
+                            />
+
+                            <SocialField
+                                icon={<SiTiktok className="h-4 w-4" />}
+                                label="TikTok"
+                                htmlFor="tiktok"
+                                value={form.social.tiktok}
+                                placeholder="@yourname or https://tiktok.com/@..."
+                                disabled={isPending}
+                                error={fieldErrors['social.tiktok']}
+                                onChange={(value) => setSocial('tiktok', value)}
                             />
 
                         </div>
@@ -891,22 +897,22 @@ function Section({
     children: ReactNode;
 }) {
     return (
-        <section className="grid gap-6 border-b border-orange-100 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:px-8">
+        <section className="grid gap-5 border-b border-orange-100 px-4 py-6 transition-colors hover:bg-[#fffdfa] sm:px-6 sm:py-7 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:px-8">
 
             <div className="flex items-start gap-3">
 
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-200/70 bg-amber-50 text-amber-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-200/70 bg-amber-50 text-amber-700">
                     {icon}
                 </div>
 
                 <div className="min-w-0">
 
-                    <h2 className="text-sm font-semibold tracking-tight text-slate-900">
+                    <h2 className="text-sm font-bold tracking-tight text-chocolate">
                         {title}
                     </h2>
 
                     {description && (
-                        <p className="mt-1.5 max-w-xs text-xs leading-5 text-slate-500">
+                        <p className="mt-1.5 max-w-xs text-xs leading-5 text-chocolate-muted">
                             {description}
                         </p>
                     )}
@@ -983,6 +989,7 @@ function SocialField({
     htmlFor,
     value,
     placeholder,
+    type = 'url',
     disabled,
     error,
     onChange,
@@ -992,6 +999,7 @@ function SocialField({
     htmlFor: string;
     value: string;
     placeholder: string;
+    type?: 'url' | 'tel';
     disabled?: boolean;
     error?: string;
     onChange: (value: string) => void;
@@ -1018,7 +1026,8 @@ function SocialField({
                 <input
                     id={htmlFor}
                     name={htmlFor}
-                    type="url"
+                    type={type}
+                    inputMode={type === 'tel' ? 'tel' : undefined}
                     value={value}
                     onChange={(event) =>
                         onChange(
@@ -1051,6 +1060,137 @@ function SocialField({
                 </p>
             ) : null}
 
+        </div>
+    );
+}
+
+type AddressSuggestion = {
+    properties: {
+        formatted?: string;
+        address_line1?: string;
+        housenumber?: string;
+        street?: string;
+        city?: string;
+        state?: string;
+        postcode?: string;
+    };
+};
+
+function BusinessAddressAutocomplete({
+    value,
+    disabled,
+    error,
+    onChange,
+}: {
+    value: string;
+    disabled?: boolean;
+    error?: string;
+    onChange: (value: string) => void;
+}) {
+    const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
+    const [isLoading, setIsLoading] = useState(false);
+    const [isOpen, setIsOpen] = useState(false);
+    const abortRef = useRef<AbortController | null>(null);
+    const feedbackId = 'address-feedback';
+
+    useEffect(() => {
+        const query = value.trim();
+        const apiKey = process.env.NEXT_PUBLIC_GEOAPIFY_API_KEY;
+        if (query.length < 3 || !apiKey) {
+            setSuggestions([]);
+            setIsOpen(false);
+            setIsLoading(false);
+            return;
+        }
+
+        const controller = new AbortController();
+        abortRef.current?.abort();
+        abortRef.current = controller;
+        const timer = window.setTimeout(async () => {
+            setIsLoading(true);
+            try {
+                const params = new URLSearchParams({
+                    text: query,
+                    filter: 'countrycode:us',
+                    limit: '5',
+                    format: 'geojson',
+                    lang: 'en',
+                    apiKey,
+                });
+                const response = await fetch(`https://api.geoapify.com/v1/geocode/autocomplete?${params}`, {
+                    signal: controller.signal,
+                });
+                if (!response.ok) throw new Error(`Address lookup failed (${response.status})`);
+                const result = await response.json() as { features?: AddressSuggestion[] };
+                setSuggestions(result.features ?? []);
+                setIsOpen(Boolean(result.features?.length));
+            } catch (lookupError) {
+                if (!(lookupError instanceof DOMException && lookupError.name === 'AbortError')) {
+                    console.error('Store address lookup failed:', lookupError);
+                    setSuggestions([]);
+                    setIsOpen(false);
+                }
+            } finally {
+                if (!controller.signal.aborted) setIsLoading(false);
+            }
+        }, 350);
+
+        return () => {
+            window.clearTimeout(timer);
+            controller.abort();
+        };
+    }, [value]);
+
+    function chooseSuggestion(suggestion: AddressSuggestion) {
+        const properties = suggestion.properties;
+        const address = properties.formatted || properties.address_line1 || [
+            [properties.housenumber, properties.street].filter(Boolean).join(' '),
+            properties.city,
+            properties.state,
+            properties.postcode,
+        ].filter(Boolean).join(', ');
+        onChange(address);
+        setSuggestions([]);
+        setIsOpen(false);
+    }
+
+    return (
+        <div className="relative">
+            <MapPin className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
+            <input
+                id="address"
+                name="address"
+                type="text"
+                value={value}
+                placeholder="Start typing a US address..."
+                onChange={(event) => onChange(event.target.value)}
+                onFocus={() => suggestions.length && setIsOpen(true)}
+                onBlur={() => window.setTimeout(() => setIsOpen(false), 150)}
+                autoComplete="street-address"
+                disabled={disabled}
+                aria-invalid={Boolean(error)}
+                aria-describedby={error ? feedbackId : undefined}
+                aria-autocomplete="list"
+                aria-expanded={isOpen}
+                className={`${inputClass} pl-9 ${error ? errorInputClass : ''} disabled:cursor-not-allowed disabled:opacity-60`}
+            />
+            {isLoading && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-chocolate-muted">Searching…</span>}
+            {isOpen && suggestions.length > 0 && (
+                <ul className="absolute z-30 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-orange-100 bg-white p-1 shadow-xl" role="listbox" aria-label="Address suggestions">
+                    {suggestions.map((suggestion, index) => (
+                        <li key={`${suggestion.properties.formatted}-${index}`} role="option" aria-selected="false">
+                            <button
+                                type="button"
+                                onMouseDown={(event) => event.preventDefault()}
+                                onClick={() => chooseSuggestion(suggestion)}
+                                className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-chocolate-soft transition hover:bg-orange-50 hover:text-chocolate"
+                            >
+                                {suggestion.properties.formatted || suggestion.properties.address_line1}
+                            </button>
+                        </li>
+                    ))}
+                </ul>
+            )}
         </div>
     );
 }

@@ -9,20 +9,20 @@ import { FinalCTA } from "../components/home/CTA";
 import { FeaturedProducts } from "../components/home/FeaturedProducts";
 
 export const metadata: Metadata = {
-    title: 'Premium Streetwear & Clothing',
+    title: 'Welcome to EFE | Luxury Streetwear',
 
     description:
-        'Discover premium streetwear essentials, jackets, sweaters, sweatshirts, and modern clothing designed for everyday style and comfort.',
+        'Discover EFE: modern streetwear merging urban culture with upscale luxury. Explore bold, high-quality apparel designed for confidence, creativity, and everyday excellence.',
 
     alternates: {
         canonical: '/',
     },
 
     openGraph: {
-        title: 'EFE Apparel | Premium Streetwear & Clothing',
+        title: 'Welcome to EFE | Luxury Streetwear',
 
         description:
-            'Explore jackets, sweaters, sweatshirts, and modern streetwear essentials designed for everyday style.',
+            'Explore the latest EFE collection: bold streetwear inspired by urban culture and refined luxury.',
 
         url: '/',
 

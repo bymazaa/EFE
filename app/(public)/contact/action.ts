@@ -3,6 +3,8 @@
 import { z } from 'zod';
 
 import { sendContactMessageEmail } from '@/lib/mail';
+import { CONTACT_RECEIVER_EMAIL } from '@/lib/constants';
+import { getSettings } from '@/services/settings.service';
 
 export interface ContactFormState {
     success: boolean;
@@ -61,11 +63,22 @@ export async function sendContactMessageAction(
     }
 
     try {
+        const settings = await getSettings();
+        const recipientEmail = CONTACT_RECEIVER_EMAIL || settings.email;
+
+        if (!recipientEmail) {
+            return {
+                success: false,
+                message: 'Contact email is not configured. Add an email in Store Settings or configure CONTACT_EMAIL.',
+            };
+        }
+
         await sendContactMessageEmail({
             name: parsed.data.name,
             email: parsed.data.email,
             subject: parsed.data.subject,
             message: parsed.data.message,
+            recipientEmail,
         });
 
         return {
@@ -79,10 +92,14 @@ export async function sendContactMessageAction(
             error,
         );
 
+        const errorMessage = error instanceof Error
+            ? error.message
+            : 'Unknown email delivery error.';
+
         return {
             success: false,
             message:
-                'We could not send your message right now. Please try again later.',
+                `We could not send your message: ${errorMessage}`,
         };
     }
 }

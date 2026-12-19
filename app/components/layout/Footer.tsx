@@ -12,6 +12,7 @@ import {
     FaTwitter,
     FaWhatsapp,
 } from 'react-icons/fa';
+import { SiTiktok } from 'react-icons/si';
 
 import type {
     SiteSettingsDTO,
@@ -52,7 +53,26 @@ const SOCIAL_LINKS = [
         label: 'Twitter',
         icon: FaTwitter,
     },
+    {
+        key: 'tiktok',
+        label: 'TikTok',
+        icon: SiTiktok,
+    },
 ] as const;
+
+function getContactPhone(value: string) {
+    const phone = value.trim();
+    const digits = phone.replace(/\D/g, '');
+    if (!digits) return { display: phone, href: phone };
+
+    const hasInternationalCode = phone.startsWith('+') || phone.startsWith('00') || (digits.length > 10 && digits.startsWith('1'));
+    if (hasInternationalCode) {
+        const normalized = phone.startsWith('00') ? `+${digits.slice(2)}` : `+${digits}`;
+        return { display: phone.startsWith('+') ? phone : normalized, href: normalized };
+    }
+
+    return { display: `+1 ${phone}`, href: `+1${digits}` };
+}
 
 /* ============================================================
    WhatsApp
@@ -115,6 +135,7 @@ export function Footer({
         getWhatsAppHref(
             settings.social.whatsapp,
         );
+    const contactPhone = settings.phone ? getContactPhone(settings.phone) : null;
 
     return (
         <footer className="border-t border-border bg-surface-muted">
@@ -256,11 +277,11 @@ export function Footer({
                                     />
 
                                     <a
-                                        href={`tel:${settings.phone}`}
+                                        href={`tel:${contactPhone?.href}`}
                                         className="cursor-pointer transition-colors hover:text-chocolate"
                                     >
                                         {
-                                            settings.phone
+                                            contactPhone?.display
                                         }
                                     </a>
                                 </li>

@@ -37,5 +37,5 @@ export const SITE_CONTACT = {
     },
 } as const;
 
-export const LAST_UPDATED = 'October 1, 2026';
+export const LAST_UPDATED = 'December 19, 2026';
 

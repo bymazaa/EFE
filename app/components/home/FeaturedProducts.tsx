@@ -20,18 +20,18 @@ export async function FeaturedProducts() {
                     <div className="max-w-2xl">
                         <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700">
                             <Sparkles className="h-3 w-3" />
-                            Featured Collection
+                            Explore Our Essentials
                         </span>
 
                         <h2 className="mt-5 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
-                            {categoryName}s made for
+                            Streetwear made for
                             <span className="text-orange-600">
                                 {' '}your moments
                             </span>
                         </h2>
 
                         <p className="mt-4 max-w-xl text-[15px] leading-7 text-chocolate-soft">
-                            Discover some of our favorite streetwear pieces, made in limited batches with premium fabrics and thoughtful design.
+                            Bold, high-quality apparel designed for confidence, creativity, and everyday style.
                         </p>
                     </div>
 

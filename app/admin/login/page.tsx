@@ -1,7 +1,9 @@
 import type { Metadata } from 'next';
 
 import Image from 'next/image';
+import Link from 'next/link';
 import { redirect } from 'next/navigation';
+import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 import { getCurrentAdmin } from '@/lib/auth';
 import { getSettings } from '@/services/settings.service';
@@ -24,36 +26,46 @@ export default async function AdminLoginPage() {
 
     return (
         <div className="flex min-h-screen items-center justify-center bg-cream px-6 py-16">
-            <div className="w-full max-w-sm">
-                <div className="mb-8 text-center">
+            <div className="w-full max-w-md">
+                <Link
+                    href="/"
+                    className="mb-7 inline-flex items-center gap-2 rounded-xl border border-orange-100 bg-white px-3.5 py-2.5 text-sm font-medium text-chocolate-soft shadow-sm transition hover:border-orange-200 hover:bg-orange-50 hover:text-chocolate"
+                >
+                    <ArrowLeft className="h-4 w-4" />
+                    Back to storefront
+                </Link>
+
+                <div className="mb-7 text-center">
                     {settings.logoUrl ? (
                         <Image
                             src={settings.logoUrl}
                             alt={settings.brandName}
-                            width={80}
-                            height={70}
-                            className="mx-auto mb-4"
+                            width={72}
+                            height={72}
+                            className="mx-auto mb-4 rounded-xl object-contain"
                         />
                     ) : null}
 
-                    <p className="text-[13px] tracking-wide text-chocolate-muted">
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-amber-700">
                         {settings.brandName}
                     </p>
 
-                    <h1 className="mt-2 font-serif text-2xl text-chocolate">
-                        Admin sign in
+                    <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-chocolate">
+                        Welcome back
                     </h1>
+                    <p className="mt-2 text-sm text-chocolate-soft">Sign in to manage your storefront.</p>
                 </div>
 
-                <Card elevation="lifted">
-                    <CardBody className="p-6">
+                <Card elevation="lifted" className="overflow-hidden rounded-2xl border-orange-100 shadow-2xl shadow-gray-100">
+                    <CardBody className="p-5 sm:p-7">
+                        <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3.5 py-3 text-xs font-medium text-emerald-800">
+                            <ShieldCheck className="h-4 w-4 shrink-0" />
+                            Secure administrator access
+                        </div>
                         <LoginForm />
 
-                        <div className="text-center">
+                        <div className="mt-4 text-center">
                             <ForgotPasswordModal />
-                        </div>
-                        <div className="text-center my-2">
-                            <a href="/" className="text-gray-500">Go  To Home Page</a>
                         </div>
                     </CardBody>
                 </Card>

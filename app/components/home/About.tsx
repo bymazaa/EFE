@@ -40,13 +40,13 @@ export function BrandAbout({
 
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
-                    Our Craft
+                    Our Brand
                 </p>
 
                 <p className="mt-2 max-w-xs font-serif text-2xl leading-tight text-white">
-                    Made slowly.
+                    More Than a Brand.
                     <br />
-                    Made with care.
+                    A Lifestyle of Excellence.
                 </p>
             </div>
         </div>
@@ -77,38 +77,27 @@ export function BrandAbout({
                 {/* Content */}
                 <div className="max-w-xl">
                     <span className="inline-flex rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700 shadow-sm">
-                        Our Story
+                        Discover EFE
                     </span>
 
                     <h2 className="mt-6 font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
-                        A little more warmth
+                        More Than a Brand.
                         <span className="block text-orange-600">
-                            in everyday life.
+                            A Lifestyle of EXCELLENCE!
                         </span>
                     </h2>
 
                     <div className="mt-6 space-y-4 text-[15px] leading-7 text-chocolate-soft">
                         <p>
-                            {brandName} started with a simple idea:
-                            everyday spaces can feel more special
-                            with the right light, scent, and a
-                            little intention.
+                            {brandName} is a modern streetwear brand that merges urban culture with upscale luxury. We create bold, high-quality apparel for people who value confidence, creativity, and style.
                         </p>
 
                         <p>
-                            Each {categoryName}  is hand-poured in small
-                            batches using carefully selected
-                            ingredients, premium soy wax, and
-                            fragrances chosen to create a warm and
-                            comfortable atmosphere.
+                            Everyday Fabric Essentials represents ambition, refinement, and everyday excellence. Our pieces make a statement while keeping timeless sophistication at the heart of every look.
                         </p>
 
                         <p>
-                            We&apos;re not here to make {categoryName}  that
-                            simply look beautiful on a shelf. We
-                            create pieces that become part of quiet
-                            mornings, slow evenings, celebrations,
-                            and the small moments in between.
+                            Our mission is to empower you to express your individual style through carefully designed clothing that reflects the energy of street culture.
                         </p>
                     </div>
 
@@ -123,31 +112,31 @@ export function BrandAbout({
                             </div>
 
                             <p className="mt-3 font-serif text-xl text-chocolate">
-                                Small
+                                Confidence
                             </p>
 
                             <p className="mt-1 text-xs text-chocolate-muted">
-                                Batch Crafted
+                                In Every Look
                             </p>
                         </div>
 
                         <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
                             <p className="font-serif text-2xl text-chocolate">
-                                100%
+                                Bold
                             </p>
 
                             <p className="mt-1 text-xs text-chocolate-muted">
-                                Soy Wax
+                                Creativity
                             </p>
                         </div>
 
                         <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
                             <p className="font-serif text-2xl text-chocolate">
-                                Clean
+                                Everyday
                             </p>
 
                             <p className="mt-1 text-xs text-chocolate-muted">
-                                Burning
+                                Excellence
                             </p>
                         </div>
                     </div>
@@ -162,7 +151,7 @@ export function BrandAbout({
                                     'group rounded-2xl shadow-lg shadow-orange-100',
                             })}
                         >
-                            Learn More About Us
+                            Explore Our Brand Story
 
                             <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                         </Link>

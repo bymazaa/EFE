@@ -31,14 +31,14 @@ export function Hero({
                     </div>
 
                     <h1 className="mt-6 text-balance font-serif text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
-                         Premium Streetwear for 
+                        Streetwear with a Refined Edge
                         <span className="block text-orange-600">
-                           Everyday Style
+                            Made for Everyday
                         </span>
                     </h1>
 
                     <p className="mt-6 max-w-lg text-[15px] leading-7 text-chocolate-soft sm:text-base">
-                       Crafted in limited batches with premium fabrics and refined finishing, thoughtfully designed to bring confidence, comfort, and style into your everyday moments.
+                        Discover bold, high-quality streetwear that brings urban culture together with upscale luxury. Designed for confidence, creativity, and everyday excellence.
                     </p>
 
                     <div className="mt-8 flex flex-col gap-3 sm:flex-row">
@@ -67,28 +67,28 @@ export function Hero({
                     <div className="mt-10 grid max-w-md grid-cols-3 border-t border-orange-100 pt-6">
                         <div>
                             <p className="font-serif text-xl text-chocolate">
-                                100%
+                                Bold
                             </p>
                             <p className="mt-1 text-xs text-chocolate-muted">
-                                Soy Wax
+                                Streetwear
                             </p>
                         </div>
 
                         <div className="border-l border-orange-100 pl-4">
                             <p className="font-serif text-xl text-chocolate">
-                                Small
+                                Refined
                             </p>
                             <p className="mt-1 text-xs text-chocolate-muted">
-                                Batch Made
+                                Everyday Style
                             </p>
                         </div>
 
                         <div className="border-l border-orange-100 pl-4">
                             <p className="font-serif text-xl text-chocolate">
-                                Clean
+                                EFE
                             </p>
                             <p className="mt-1 text-xs text-chocolate-muted">
-                                Burning
+                                Everyday Excellence
                             </p>
                         </div>
                     </div>

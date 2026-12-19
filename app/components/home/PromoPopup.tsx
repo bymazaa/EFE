@@ -22,44 +22,8 @@ const PROMO_IMAGES = {
 
 export function PromoPopup() {
     const [isOpen, setIsOpen] = useState(false);
-    const [isDesktop, setIsDesktop] = useState(false);
 
     useEffect(() => {
-        const mediaQuery = window.matchMedia(
-            '(min-width: 768px)',
-        );
-
-        const updateViewport = () => {
-            const desktop = mediaQuery.matches;
-
-            setIsDesktop(desktop);
-
-            if (!desktop) {
-                setIsOpen(false);
-                document.body.style.overflow = '';
-            }
-        };
-
-        updateViewport();
-
-        mediaQuery.addEventListener(
-            'change',
-            updateViewport,
-        );
-
-        return () => {
-            mediaQuery.removeEventListener(
-                'change',
-                updateViewport,
-            );
-        };
-    }, []);
-
-    useEffect(() => {
-        if (!isDesktop) {
-            return;
-        }
-
         const alreadyShown =
             sessionStorage.getItem(
                 'promo-popup-shown',
@@ -81,10 +45,10 @@ export function PromoPopup() {
         return () => {
             window.clearTimeout(timer);
         };
-    }, [isDesktop]);
+    }, []);
 
     useEffect(() => {
-        if (!isOpen || !isDesktop) {
+        if (!isOpen) {
             document.body.style.overflow = '';
             return;
         }
@@ -112,9 +76,9 @@ export function PromoPopup() {
 
             document.body.style.overflow = '';
         };
-    }, [isOpen, isDesktop]);
+    }, [isOpen]);
 
-    if (!isOpen || !isDesktop) {
+    if (!isOpen) {
         return null;
     }
 
@@ -126,13 +90,14 @@ export function PromoPopup() {
         <div
             className="
                 fixed inset-0 z-[100]
-                hidden md:flex
+                flex
                 items-center justify-center
-                bg-black/30
-                px-4 py-6
-                backdrop-blur-[3px]
+                overflow-y-auto
+                bg-black/40
+                px-3 py-4
+                backdrop-blur-sm
                 animate-in fade-in duration-300
-                lg:px-8
+                sm:px-5 sm:py-6 lg:px-8
             "
             onMouseDown={(event) => {
                 if (
@@ -150,8 +115,9 @@ export function PromoPopup() {
                 className="
                     relative
                     w-full
+                    max-h-[calc(100dvh-2rem)]
                     max-w-[960px]
-                    overflow-hidden
+                    overflow-y-auto
                     rounded-2xl
                     bg-white
                     shadow-2xl
@@ -208,7 +174,7 @@ export function PromoPopup() {
                     Content
                 ===================================================== */}
 
-                <div className="grid md:grid-cols-[0.9fr_1.1fr]">
+                <div className="grid grid-cols-1 md:grid-cols-[0.9fr_1.1fr]">
 
                     {/* =================================================
                         Left Content
@@ -217,16 +183,19 @@ export function PromoPopup() {
                     <div
                         className="
                             flex
-                            min-h-[430px]
+                            order-2
+                            min-h-0
                             flex-col
                             justify-center
                             bg-[#fffaf5]
-                            px-7
-                            py-10
-                            sm:px-10
-                            sm:py-12
+                            px-5
+                            py-7
+                            sm:px-8
+                            sm:py-9
+                            md:order-1
                             md:min-h-[500px]
                             md:px-10
+                            md:py-12
                             lg:px-12
                         "
                     >
@@ -240,11 +209,12 @@ export function PromoPopup() {
                                 mt-4
                                 max-w-[390px]
                                 font-serif
-                                text-[34px]
+                                text-[30px]
                                 leading-[1.05]
                                 tracking-[-0.02em]
                                 text-[#5a3924]
-                                sm:text-[42px]
+                                sm:text-[36px]
+                                md:text-[42px]
                                 lg:text-[48px]
                             "
                         >
@@ -312,12 +282,16 @@ export function PromoPopup() {
 
                     <div
                         className="
+                            order-1
                             relative
-                            min-h-[380px]
+                            min-h-[230px]
+                            max-h-[34dvh]
                             overflow-hidden
                             bg-[#e9e1d4]
-                            sm:min-h-[440px]
+                            sm:min-h-[280px]
+                            md:order-2
                             md:min-h-[500px]
+                            md:max-h-none
                         "
                     >
                         {/* Soft background glow */}

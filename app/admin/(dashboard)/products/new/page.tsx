@@ -330,7 +330,7 @@ export default function ProductCreateForm() {
                 className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-6"
             >
                 {/* Header */}
-                <div className="flex flex-col gap-4 rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0">
                         <div className="mb-2 inline-flex items-center rounded-full border border-amber-200/70 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
                             Product Management
@@ -374,7 +374,7 @@ export default function ProductCreateForm() {
                     {/* Left Content */}
                     <div className="min-w-0 space-y-5">
                         {/* Basic Information */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-6">
+                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5">
                                 <h2 className="text-base font-semibold text-chocolate sm:text-lg">
                                     Basic Information
@@ -518,7 +518,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Pricing */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-6">
+                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5">
                                 <h2 className="text-base font-semibold text-chocolate sm:text-lg">
                                     Pricing
@@ -544,7 +544,7 @@ export default function ProductCreateForm() {
                                             </p>
                                         </div>
 
-                                        <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-orange-600 shadow-sm">
+                                        <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-orange-600 shadow-2xl shadow-gray-50">
                                             {
                                                 form.currency
                                             }
@@ -609,7 +609,7 @@ export default function ProductCreateForm() {
                                             </p>
                                         </div>
 
-                                        <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-slate-500 shadow-sm">
+                                        <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-slate-500 shadow-2xl shadow-gray-50">
                                             Optional
                                         </span>
                                     </div>
@@ -712,7 +712,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Inventory */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-6">
+                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                 <div className="min-w-0">
                                     <h2 className="text-base font-semibold text-chocolate sm:text-lg">
@@ -834,7 +834,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Images */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-6">
+                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5 flex items-start justify-between gap-3">
                                 <div className="min-w-0">
                                     <h2 className="text-base font-semibold text-chocolate sm:text-lg">
@@ -946,13 +946,13 @@ export default function ProductCreateForm() {
                     {/* Right Sidebar */}
                     <aside className="min-w-0 space-y-5">
                         {/* Preview */}
-                        <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+                        <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
                             <div className="bg-gradient-to-br from-orange-100 via-orange-50 to-amber-50 p-4 sm:p-5">
                                 <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
                                     Product Preview
                                 </p>
 
-                                <div className="mt-4 rounded-xl bg-white p-4 shadow-sm">
+                                <div className="mt-4 rounded-xl bg-white p-4 shadow-2xl shadow-gray-50">
                                     <div className="flex h-48 items-center justify-center overflow-hidden rounded-lg bg-slate-100 sm:h-52">
                                         {form.images[0] ? (
                                             <img
@@ -970,7 +970,7 @@ export default function ProductCreateForm() {
                                             />
                                         ) : (
                                             <div className="text-center">
-                                                <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl text-orange-400 shadow-sm">
+                                                <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl text-orange-400 shadow-2xl shadow-gray-50">
                                                     +
                                                 </div>
 
@@ -1023,7 +1023,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Publish Settings */}
-                  <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-sm sm:p-5">
+                  <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5">
     <h2 className="text-base font-semibold text-chocolate">
         Publish Settings
     </h2>
@@ -1080,7 +1080,7 @@ export default function ProductCreateForm() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="rounded-2xl border border-orange-100 bg-white p-3 shadow-sm sm:p-4">
+                <div className="rounded-2xl border border-orange-100 bg-white p-3 shadow-2xl shadow-gray-50 sm:p-4">
                     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                         <button
                             type="button"

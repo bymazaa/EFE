@@ -412,8 +412,11 @@ export function WhatsAppChat({
                     rounded-full
                     bg-[#25D366]
                     text-white
-                    shadow-xl
-                    shadow-[#25D366]/25
+                    bg-gradient-to-br
+                    from-[#2be174]
+                    to-[#1fb95a]
+                    shadow-2xl
+                    shadow-[#128c4a]/35
                     transition-all
                     duration-200
                     hover:scale-105
@@ -423,6 +426,13 @@ export function WhatsAppChat({
                     sm:w-15
                 "
             >
+                {!isOpen && (
+                    <span
+                        className="absolute inset-0 rounded-full bg-[#25D366]/50 motion-reduce:animate-none animate-ping"
+                        style={{ animationDuration: '3.5s', animationDelay: '0.8s' }}
+                    />
+                )}
+
                 {isOpen ? (
                     <X className="h-6 w-6" />
                 ) : (
@@ -430,7 +440,9 @@ export function WhatsAppChat({
                 )}
 
                 {!isOpen && (
-                    <span className="absolute right-0 top-0 h-3 w-3 rounded-full border-2 border-white bg-orange-500" />
+                    <span className="absolute -right-0.5 -top-0.5 flex h-4 w-4 items-center justify-center rounded-full border-2 border-white bg-emerald-500">
+                        <span className="h-1.5 w-1.5 rounded-full bg-white" />
+                    </span>
                 )}
             </button>
         </div>

@@ -6,6 +6,7 @@ import { getSettings } from '@/services/settings.service';
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { PromoPopup } from '../components/home/PromoPopup';
+import { recordPublicVisit } from '@/services/visitor-analytics.service';
 
 const DEFAULT_SETTINGS: SiteSettingsDTO = {
     brandName: 'Quiet Flame Co.',
@@ -19,6 +20,7 @@ const DEFAULT_SETTINGS: SiteSettingsDTO = {
         facebook: '',
         instagram: '',
         twitter: '',
+        tiktok: '',
         whatsapp: '',
     },
     shippingCost: 0,
@@ -27,6 +29,7 @@ const DEFAULT_SETTINGS: SiteSettingsDTO = {
 };
 
 export default async function PublicLayout({ children }: { children: React.ReactNode }) {
+    await recordPublicVisit();
     let settings: SiteSettingsDTO;
 
     try {

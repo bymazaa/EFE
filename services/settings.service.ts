@@ -29,6 +29,7 @@ const DEFAULT_SETTINGS = {
         instagram: '',
         whatsapp: '',
         twitter: '',
+        tiktok: '',
     },
 };
 
@@ -46,6 +47,7 @@ export interface SiteSettingsDTO {
         instagram: string;
         whatsapp: string;
         twitter: string;
+        tiktok: string;
     };
     updatedAt: Date;
 }
@@ -65,6 +67,7 @@ function toDTO(doc: SiteSettingsDB): SiteSettingsDTO {
             instagram: doc.social?.instagram ?? '',
             whatsapp: doc.social?.whatsapp ?? '',
             twitter: doc.social?.twitter ?? '',
+            tiktok: doc.social?.tiktok ?? '',
         },
         updatedAt: doc.updatedAt as Date,
     };
@@ -93,6 +96,7 @@ export async function getSettings(): Promise<SiteSettingsDTO> {
             facebook: '',
             instagram: '',
             twitter: '',
+            tiktok: '',
             whatsapp: '',
         },
     };

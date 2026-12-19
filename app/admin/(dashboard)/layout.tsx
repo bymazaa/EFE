@@ -29,6 +29,7 @@ export default async function DashboardLayout({
         <div className="min-h-screen bg-cream md:flex">
             <Sidebar
                 brandName={settings.brandName}
+                logoUrl={settings.logoUrl}
                 adminName={admin.name}
                 adminEmail={admin.email}
             />

@@ -5,12 +5,13 @@ export default async function AccountPage() {
     const admin = (await getCurrentAdmin()) as CurrentAdmin;
 
     return (
-           <div className="max-w-6xl space-y-6">
+           <div className="w-full max-w-7xl space-y-6">
             <div>
-                <h1 className="text-xl font-semibold leading-7 text-slate-900">Account Manage</h1>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">Admin profile</p>
+                <h1 className="mt-1 font-serif text-2xl font-bold leading-7 text-chocolate sm:text-3xl">Account</h1>
 
-                <p className="mt-1 text-sm leading-5 text-slate-500">
-                    Manage your profile information, password, and account security.
+                <p className="mt-2 text-sm leading-5 text-chocolate-soft">
+                    Manage your profile, password, and administrator access.
                 </p>
             </div>
 

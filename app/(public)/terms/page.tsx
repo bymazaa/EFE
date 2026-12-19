@@ -13,6 +13,7 @@ const sections = [
     { id: 'overview', label: 'Overview' },
     { id: 'orders', label: 'Orders' },
     { id: 'pricing', label: 'Pricing' },
+    { id: 'promotions', label: 'Promotions' },
     { id: 'payment', label: 'Payment' },
     { id: 'shipping', label: 'Shipping & delivery' },
     { id: 'cancellations', label: 'Cancellations & changes' },
@@ -28,7 +29,7 @@ export default function TermsPage() {
         <LegalLayout
             eyebrow="Please read before ordering"
             title="Terms & Conditions"
-            intro={`These terms govern your use of the ${SITE_CONTACT.brandName} website and any streetwear product order you place with us.`}
+            intro={`These terms explain how orders, payments, promotions, and delivery work when you shop with ${SITE_CONTACT.brandName}.`}
             updatedDate={LAST_UPDATED}
             sections={sections}
         >
@@ -50,11 +51,21 @@ export default function TermsPage() {
                 </p>
 
                 <p>
-                    We reserve the right to cancel any order, including after
-                    confirmation, if a product listing contained an error, if we
-                    suspect fraud, or if we are otherwise unable to fulfil it. If this
-                    happens and payment was already collected, you will receive a full
-                    refund.
+                    We may cancel an order if a listing or price contains an error, we
+                    identify suspected fraud, or we cannot fulfil the order. If payment
+                    has already been collected for a cancelled order, we will arrange a
+                    refund through the original payment provider.
+                </p>
+            </LegalSection>
+
+            <LegalSection id="promotions" heading="Promotions">
+                <p>
+                    Discounts and offers, including bundle offers such as a free
+                    sweatshirt with an eligible jacket, apply only to the products and
+                    conditions shown on the relevant product page or at checkout.
+                    Offers depend on availability, may have size or quantity limits,
+                    and cannot be combined unless the offer says otherwise. The final
+                    price shown at checkout is the price for your order.
                 </p>
             </LegalSection>
 
@@ -75,20 +86,20 @@ export default function TermsPage() {
 
             <LegalSection id="payment" heading="Payment">
                 <p>
-                    At this time, orders are placed without online payment collection
-                    at checkout; payment is arranged separately as agreed with you.
-                    Where online payment is available (for example, through PayPal),
-                    your payment is processed securely by that provider, and we only
-                    receive confirmation of payment status, not your full payment
-                    details.
+                    Available payment methods are shown during checkout and may include
+                    PayPal and other supported payment options. Payments are handled by
+                    the selected provider under its terms. We receive payment status
+                    and transaction references, but do not store full payment card
+                    details on our servers.
                 </p>
             </LegalSection>
 
             <LegalSection id="shipping" heading="Shipping & delivery">
                 <p>
-                    We currently ship within the United States. Delivery times are
-                    estimates and are not guaranteed. Any shipping cost applicable to
-                    your order is shown during checkout before you place your order.
+                    We currently accept delivery addresses in the United States.
+                    Delivery times are estimates and are not guaranteed. Applicable
+                    shipping costs are shown during checkout before you place your
+                    order. Please check your address and contact details carefully.
                 </p>
             </LegalSection>
 

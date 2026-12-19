@@ -239,11 +239,11 @@ export default function AccountForm({
 
     return (
         <div className="w-full max-w-6xl">
-            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
                 {/* =====================================================
                     Header
                 ====================================================== */}
-                <header className="border-b border-orange-100 bg-[#fffaf6] px-4 py-5 sm:px-6 sm:py-6 lg:px-8">
+                <header className="border-b border-orange-100 bg-gradient-to-r from-[#fffaf6] via-white to-orange-50/50 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex min-w-0 items-center gap-3.5">
                             <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-200/70 bg-amber-50 text-lg font-bold text-amber-700 sm:h-14 sm:w-14 sm:text-xl">

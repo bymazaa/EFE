@@ -31,7 +31,8 @@ export function ProductTable({
     products: ProductDTO[];
 }) {
     return (
-        <div className="overflow-x-auto">
+        <div className="rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
+          <div className="overflow-x-auto rounded-2xl">
             <table className="w-full min-w-[1120px] text-left text-sm">
                 <thead>
                     <tr className="border-b border-orange-100 bg-orange-50/40">
@@ -254,6 +255,7 @@ export function ProductTable({
                     })}
                 </tbody>
             </table>
+          </div>
         </div>
     );
 }

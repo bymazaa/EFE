@@ -1,5 +1,3 @@
-import { CONTACT_RECEIVER_EMAIL } from './constants';
-
 import { sendEmail } from './email';
 
 /* =========================================================
@@ -787,11 +785,13 @@ export async function sendContactMessageEmail({
     email,
     subject,
     message,
+    recipientEmail,
 }: {
     name: string;
     email: string;
     subject: string;
     message: string;
+    recipientEmail: string;
 }): Promise<void> {
     const safeName = escapeHtml(name);
     const safeEmail = escapeHtml(email);
@@ -878,7 +878,7 @@ export async function sendContactMessageEmail({
     `;
 
     await sendEmail({
-        to: CONTACT_RECEIVER_EMAIL!,
+        to: recipientEmail,
         subject: `Contact: ${emailSubject}`,
         html,
         label: 'Support',

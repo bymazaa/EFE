@@ -16,7 +16,6 @@ export function ProductCard({
     const hasDiscount =
         product.compareAtPrice !== null &&
         product.compareAtPrice > product.price;
-
     const productHref = `/products/${product.slug}`;
 
     return (

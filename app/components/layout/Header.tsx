@@ -57,7 +57,7 @@ export function Header({
                     className="group flex items-center gap-2.5"
                 >
                     {logoUrl ? (
-                        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-full border border-orange-100 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-orange-100 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
                             <Image
                                 src={logoUrl}
                                 alt={brandName}
@@ -66,13 +66,12 @@ export function Header({
                                 className="object-cover"
                             />
                         </span>
-                    ) : (
-                        <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-100 font-serif text-sm text-orange-700 shadow-sm">
-                            {brandName.charAt(0)}
-                        </span>
-                    )}
+                    ) : null}
 
-                    <span className="font-serif text-xl tracking-tight text-chocolate transition-colors duration-200 group-hover:text-orange-600">
+                    <span
+                        className="text-xl font-bold tracking-[-0.04em] text-chocolate transition-colors duration-200 group-hover:text-orange-600"
+                        style={{ fontFamily: "'Manrope', sans-serif" }}
+                    >
                         {brandName}
                     </span>
                 </Link>

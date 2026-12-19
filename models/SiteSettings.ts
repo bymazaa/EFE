@@ -19,6 +19,7 @@ const siteSettingsSchema = new Schema(
             instagram: { type: String, default: '', trim: true },
             whatsapp: { type: String, default: '', trim: true },
             twitter: { type: String, default: '', trim: true },
+            tiktok: { type: String, default: '', trim: true },
         },
         shippingCost: { type: Number, default: 0, min: 0 },
     },
@@ -26,6 +27,19 @@ const siteSettingsSchema = new Schema(
 );
 
 export type SiteSettingsDB = InferSchemaType<typeof siteSettingsSchema>;
+
+const cachedSiteSettingsModel = models.SiteSettings as
+    | Model<SiteSettingsDB>
+    | undefined;
+
+// Next dev keeps compiled Mongoose models across hot reloads. If the settings
+// schema gains a field, discard the stale model so strict updates preserve it.
+if (
+    cachedSiteSettingsModel &&
+    !cachedSiteSettingsModel.schema.path('social.tiktok')
+) {
+    delete models.SiteSettings;
+}
 
 export const SiteSettings =
     (models.SiteSettings as Model<SiteSettingsDB>) ||

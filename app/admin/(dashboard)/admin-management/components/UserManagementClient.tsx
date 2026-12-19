@@ -363,7 +363,7 @@ export default function UserManagementClient({
             {/* =====================================================
                 Table
             ====================================================== */}
-            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
                 <div className="border-b border-orange-100 bg-[#fffaf6] px-4 py-4 sm:px-6">
                     <div className="flex items-center justify-between">
                         <div>
@@ -600,7 +600,7 @@ export default function UserManagementClient({
             ====================================================== */}
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-[2px]">
-                    <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl">
+                    <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-md shadow-gray-500/20">
                         {/* Header */}
                         <div className="flex items-center justify-between border-b border-orange-100 bg-[#fffaf6] px-5 py-4">
                             <div className="flex items-center gap-3">
@@ -788,7 +788,7 @@ export default function UserManagementClient({
             ====================================================== */}
             {deleteAdminTarget && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-[2px]">
-                    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl">
+                    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-md shadow-gray-500/20">
                         {/* Header */}
                         <div className="flex items-start justify-between border-b border-orange-100 bg-[#fffaf6] px-5 py-4">
                             <div className="flex items-start gap-3">
@@ -906,7 +906,7 @@ function StatCard({
     icon: React.ReactNode;
 }) {
     return (
-        <div className="rounded-xl border border-orange-100 bg-white p-4 shadow-sm">
+        <div className="rounded-xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
             <div className="flex items-center justify-between">
                 <div>
                     <p className="text-xs font-medium text-slate-500">

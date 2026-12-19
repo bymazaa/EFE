@@ -13,6 +13,7 @@ import {
 
 import {
     getDashboardSummary,
+    getDashboardStatusAnalytics,
     getInventoryAlertProducts,
     type DashboardRange,
 } from '@/services/dashboard.service';
@@ -125,6 +126,7 @@ export default async function AdminDashboardPage({
 
     const [
         summary,
+        statusAnalytics,
         inventoryProducts,
     ] = await Promise.all([
         getDashboardSummary({
@@ -139,11 +141,35 @@ export default async function AdminDashboardPage({
                     : undefined,
         }),
 
+        getDashboardStatusAnalytics({
+            range,
+            fromDate: range === 'custom' ? fromDate : undefined,
+            toDate: range === 'custom' ? toDate : undefined,
+        }),
+
         getInventoryAlertProducts(),
     ]);
 
+    const statusItems = [
+        { label: 'Pending', value: statusAnalytics.pending, color: 'bg-amber-400', hex: '#fbbf24' },
+        { label: 'Confirmed', value: statusAnalytics.confirmed, color: 'bg-sky-500', hex: '#0ea5e9' },
+        { label: 'Delivered', value: statusAnalytics.delivered, color: 'bg-emerald-500', hex: '#10b981' },
+        { label: 'Cancelled', value: statusAnalytics.cancelled, color: 'bg-rose-400', hex: '#fb7185' },
+    ] as const;
+    let chartProgress = 0;
+    const chartSegments = statusItems.map((item) => {
+        const start = chartProgress;
+        chartProgress += statusAnalytics.total
+            ? (item.value / statusAnalytics.total) * 100
+            : 0;
+        return `${item.hex} ${start}% ${chartProgress}%`;
+    });
+    const chartBackground = statusAnalytics.total
+        ? `conic-gradient(${chartSegments.join(', ')})`
+        : 'conic-gradient(#e5e7eb 0% 100%)';
+
     return (
-        <div className="w-full max-w-7xl space-y-7">
+        <div className="w-full max-w-7xl space-y-6">
             {/* =====================================================
                 Header
             ===================================================== */}
@@ -157,7 +183,7 @@ export default async function AdminDashboardPage({
                     </div>
 
                     <h1 className="font-serif text-3xl font-bold tracking-tight text-chocolate sm:text-4xl">
-                        Dashboard
+                        Store Dashboard
                     </h1>
 
                     <p className="mt-1.5 max-w-xl text-sm text-chocolate-soft">
@@ -213,6 +239,55 @@ export default async function AdminDashboardPage({
                     </p>
                 </div>
             </div>
+
+            <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
+                <div className="flex flex-col gap-3 border-b border-orange-100 bg-gradient-to-r from-[#fffaf6] to-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+                    <div>
+                        <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700">Store analytics</p>
+                        <h2 className="mt-1 font-serif text-xl font-bold text-chocolate">Order status overview</h2>
+                    </div>
+                    <span className="w-fit rounded-full border border-orange-100 bg-white px-3 py-1.5 text-[11px] font-semibold text-chocolate-soft">Updated during {summary.range.label.toLowerCase()}</span>
+                </div>
+
+                <div className="grid gap-7 p-5 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] md:items-center">
+                    <div className="flex flex-col items-center gap-3">
+                        <div
+                            className="relative flex h-48 w-48 items-center justify-center rounded-full p-3"
+                            style={{ background: chartBackground }}
+                            role="img"
+                            aria-label={`Order status distribution for ${summary.range.label}`}
+                        >
+                            <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-orange-50 bg-white shadow-inner">
+                                <span className="text-3xl font-bold tracking-tight text-chocolate">{statusAnalytics.total.toLocaleString()}</span>
+                                <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-chocolate-muted">Orders updated</span>
+                            </div>
+                        </div>
+                        {!statusAnalytics.total && <p className="text-center text-xs text-chocolate-muted">No order updates in this date range.</p>}
+                    </div>
+
+                    <div className="space-y-4">
+                        {statusItems.map((item) => {
+                            const percent = statusAnalytics.total
+                                ? Math.round((item.value / statusAnalytics.total) * 100)
+                                : 0;
+                            return (
+                                <div key={item.label}>
+                                    <div className="mb-1.5 flex items-center justify-between gap-3">
+                                        <span className="flex items-center gap-2 text-sm font-medium text-chocolate-soft">
+                                            <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />
+                                            {item.label}
+                                        </span>
+                                        <span className="text-sm font-semibold text-chocolate">{item.value.toLocaleString()} <span className="text-xs font-normal text-chocolate-muted">· {percent}%</span></span>
+                                    </div>
+                                    <div className="h-2 overflow-hidden rounded-full bg-gray-100" role="progressbar" aria-label={`${item.label} orders`} aria-valuenow={percent} aria-valuemin={0} aria-valuemax={100}>
+                                        <div className={`h-full rounded-full ${item.color} transition-[width] duration-500`} style={{ width: `${percent}%` }} />
+                                    </div>
+                                </div>
+                            );
+                        })}
+                    </div>
+                </div>
+            </section>
 
             {/* =====================================================
                 Inventory Alerts

@@ -30,20 +30,18 @@ export function FinalCTA({
                     </div>
 
                     <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
-                        Elevate your everyday wardrobe
+                        Step Into the World of EFE
                     </p>
 
                     <h2 className="mx-auto mt-4 max-w-2xl font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
-                        Make your everyday style
+                        More Than a Brand.
                         <span className="text-orange-600">
-                            {' '}feel a little more confident.
+                            {' '}A Lifestyle of EXCELLENCE!
                         </span>
                     </h2>
 
                     <p className="mx-auto mt-5 max-w-xl text-sm leading-7 text-chocolate-soft sm:text-[15px]">
-                        Discover thoughtfully designed streetwear
-                        made to bring confidence, comfort, and
-                        timeless style into your everyday wardrobe.
+                        EFE brings urban culture together with refined streetwear for people who value confidence, creativity, and everyday excellence.
                     </p>
 
                     <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
@@ -55,7 +53,7 @@ export function FinalCTA({
                                     'group rounded-2xl px-7 shadow-lg shadow-orange-200',
                             })}
                         >
-                            Shop Streetwear
+                            Discover Our Collection
 
                             <ArrowRight className="ml-2 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1" />
                         </Link>
@@ -69,7 +67,7 @@ export function FinalCTA({
                     </div>
 
                     <p className="mt-6 text-xs text-chocolate-muted">
-                        Crafted by {brandName}
+                        Everyday Fabric Essentials · {brandName}
                     </p>
                 </div>
             </div>

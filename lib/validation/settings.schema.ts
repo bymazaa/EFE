@@ -3,8 +3,18 @@ import { z } from 'zod';
 import {
     optionalEmailSchema,
     optionalHttpsUrlSchema,
-    optionalPhoneSchema,
+    optionalInternationalPhoneSchema,
 } from './common.schema';
+
+const optionalTikTokUrlSchema = z.preprocess((value) => {
+    if (typeof value !== 'string') return value;
+    const input = value.trim();
+    if (!input || input.startsWith('https://') || input.startsWith('http://')) return input;
+    const handle = input.replace(/^@/, '');
+    return /^[a-zA-Z0-9._]{2,24}$/.test(handle)
+        ? `https://www.tiktok.com/@${handle}`
+        : input;
+}, optionalHttpsUrlSchema);
 
 /*
  * Admin settings form + action.
@@ -35,7 +45,7 @@ export const siteSettingsSchema = z.object({
 
     websiteUrl: optionalHttpsUrlSchema,
 
-    phone: optionalPhoneSchema,
+    phone: optionalInternationalPhoneSchema,
 
     email: optionalEmailSchema,
 
@@ -59,46 +69,9 @@ export const siteSettingsSchema = z.object({
 
         twitter: optionalHttpsUrlSchema,
 
-        /**
-         * WhatsApp:
-         * US phone number only.
-         *
-         * Accepted:
-         * 2137920038
-         * +12137920038
-         * 12137920038
-         * (213) 792-0038
-         * +1 (213) 792-0038
-         */
-        whatsapp: z
-            .string()
-            .trim()
-            .max(
-                20,
-                'WhatsApp number is too long',
-            )
-            .refine(
-                (value) => {
-                    if (value === '') {
-                        return true;
-                    }
+        tiktok: optionalTikTokUrlSchema,
 
-                    const digits =
-                        value.replace(/\D/g, '');
-
-                    // US number:
-                    // 10 digits
-                    // OR 11 digits beginning with 1
-                    return (
-                        digits.length === 10 ||
-                        (
-                            digits.length === 11 &&
-                            digits.startsWith('1')
-                        )
-                    );
-                },
-                'Enter a valid US WhatsApp phone number',
-            ),
+        whatsapp: optionalInternationalPhoneSchema,
     }),
 });
 
