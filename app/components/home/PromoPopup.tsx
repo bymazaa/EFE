@@ -157,7 +157,7 @@ export function PromoPopup() {
                         transition-all
                         duration-200
                         hover:bg-white
-                        hover:text-orange-600
+                        hover:text-gray-700
                         sm:right-4
                         sm:top-4
                         sm:h-10
@@ -440,3 +440,4 @@ export function PromoPopup() {
         </div>
     );
 }
+

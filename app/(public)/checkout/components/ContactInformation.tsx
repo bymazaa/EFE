@@ -22,10 +22,10 @@ interface ContactInformationProps {
 }
 
 const inputClass = (error?: string) =>
-    `w-full rounded-2xl border bg-[#fffaf6] py-3 pl-10 pr-4 text-sm text-[#3b2419] outline-none transition placeholder:text-gray-400 sm:text-base ${
+    `w-full rounded-2xl border bg-[#f9fafb] py-3 pl-10 pr-4 text-sm text-[#3b2419] outline-none transition placeholder:text-gray-400 sm:text-base ${
         error
             ? 'border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100'
-            : 'border-orange-100 focus:border-orange-400 focus:ring-4 focus:ring-orange-100'
+            : 'border-gray-200 focus:border-gray-500 focus:ring-4 focus:ring-gray-200'
     }`;
 
 export function ContactInformation({
@@ -44,7 +44,7 @@ export function ContactInformation({
     };
 
     return (
-        <section className="w-full rounded-3xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+        <section className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
             <div className="mb-5 sm:mb-6">
                 <h2 className="font-serif text-xl font-bold text-[#3b2419] sm:text-2xl">
                     Contact Information
@@ -161,4 +161,5 @@ export function ContactInformation({
         </section>
     );
 }
+
 

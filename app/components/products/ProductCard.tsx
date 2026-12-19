@@ -19,7 +19,7 @@ export function ProductCard({
     const productHref = `/products/${product.slug}`;
 
     return (
-        <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl">
+        <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-50 transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-xl">
             {/* =========================================================
                 Product Image
             ========================================================= */}
@@ -28,7 +28,7 @@ export function ProductCard({
                 href={productHref}
                 className="block min-w-0"
             >
-                <div className="relative aspect-square w-full overflow-hidden bg-[#fff7f0]">
+                <div className="relative aspect-square w-full overflow-hidden bg-[#f9fafb]">
                     {product.images[0] ? (
                         <Image
                             src={product.images[0]}
@@ -45,7 +45,7 @@ export function ProductCard({
                     ) : (
                         <div className="flex h-full w-full items-center justify-center">
                             <Sparkles
-                                className="h-8 w-8 text-orange-300"
+                                className="h-8 w-8 text-gray-400"
                                 strokeWidth={1.5}
                             />
                         </div>
@@ -58,7 +58,7 @@ export function ProductCard({
                     {/* Sale badge */}
 
                     {hasDiscount ? (
-                        <span className="absolute left-3 top-3 rounded-full bg-orange-500 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg shadow-orange-200 sm:left-4 sm:top-4">
+                        <span className="absolute left-3 top-3 rounded-full bg-gray-700 px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wide text-white shadow-lg shadow-gray-300 sm:left-4 sm:top-4">
                             Sale
                         </span>
                     ) : null}
@@ -81,7 +81,7 @@ export function ProductCard({
                         href={productHref}
                         className="block min-w-0"
                     >
-                        <h3 className="line-clamp-2 font-serif text-base leading-tight text-chocolate transition-colors duration-200 group-hover:text-orange-600 sm:text-lg">
+                        <h3 className="line-clamp-2 font-serif text-base leading-tight text-chocolate transition-colors duration-200 group-hover:text-gray-700 sm:text-lg">
                             {product.name}
                         </h3>
                     </Link>
@@ -116,7 +116,7 @@ export function ProductCard({
                     Actions
                 ===================================================== */}
 
-                <div className="mt-4 min-w-0 border-t border-orange-100 pt-3 sm:mt-5 sm:pt-4">
+                <div className="mt-4 min-w-0 border-t border-gray-200 pt-3 sm:mt-5 sm:pt-4">
                     <div className="w-full min-w-0 overflow-hidden">
                         <AddToCartButtons
                             productId={product.id}
@@ -129,3 +129,4 @@ export function ProductCard({
         </article>
     );
 }
+

@@ -6,8 +6,6 @@ import { Toaster } from 'sonner';
 
 import './globals.css';
 import { SITE_NAME, SITE_URL } from '@/lib/constants';
-import { env } from 'process';
-import { config } from 'dotenv';
 
 
 /**
@@ -24,9 +22,11 @@ import { config } from 'dotenv';
 
 
 const SITE_DESCRIPTION =
-    'Shop premium streetwear, jackets, sweaters, sweatshirts, and everyday essentials designed with a modern approach to style, comfort, and quality.';
+    'Shop EFE Apparel for modern streetwear, premium jackets, sweatshirts, and everyday essentials. Explore distinctive styles made for confidence, comfort, and everyday wear.';
 
 const SITE_KEYWORDS = [
+    'EFE Apparel',
+    'EFE streetwear',
     'streetwear',
     'streetwear clothing',
     'premium clothing',
@@ -38,16 +38,16 @@ const SITE_KEYWORDS = [
     'fashion clothing',
     'casual clothing',
     'modern streetwear',
-    'online clothing store',
+    'streetwear online store',
+    'modern apparel',
 ];
 
 /**
  * Add only social URLs that actually belong to your brand.
  */
 const SOCIAL_URLS: string[] = [
-    // 'https://www.instagram.com/yourbrand',
-    // 'https://www.tiktok.com/@yourbrand',
-    // 'https://www.facebook.com/yourbrand',
+    'https://www.instagram.com/efe.apparel/',
+    'https://www.tiktok.com/@efe1n',
 ];
 
 /**
@@ -94,7 +94,7 @@ export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
 
     title: {
-        default: `${SITE_NAME} | Premium Streetwear & Clothing`,
+        default: `Premium Streetwear & Clothing | ${SITE_NAME}`,
         template: `%s | ${SITE_NAME}`,
     },
 
@@ -201,7 +201,7 @@ export const metadata: Metadata = {
 export const viewport: Viewport = {
     width: 'device-width',
     initialScale: 1,
-    themeColor: '#fff8f2',
+    themeColor: '#f9fafb',
     colorScheme: 'light',
 };
 
@@ -233,12 +233,6 @@ const jsonLd = {
             url: SITE_URL,
 
             description: SITE_DESCRIPTION,
-
-            logo: {
-                '@type': 'ImageObject',
-
-                url: `${SITE_URL}/logo.png`,
-            },
 
             image: `${SITE_URL}/og-image.jpg`,
 
@@ -332,3 +326,4 @@ export default function RootLayout({
         </html>
     );
 }
+

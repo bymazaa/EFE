@@ -14,7 +14,7 @@ import { ProductTable } from '@/app/components/admin/ProductTable';
 
 import { Pagination } from '@/app/components/admin/Pagination';
 
-import { SearchBox } from '@/app/components/admin/SearchBox';
+import { ProductFilters } from '@/app/components/admin/ProductFilters';
 
 import { Card } from '@/app/components/ui/Card';
 
@@ -30,6 +30,8 @@ export default async function AdminProductsPage({
     searchParams: Promise<{
         page?: string;
         search?: string;
+        status?: string;
+        inventory?: string;
     }>;
 }) {
     const params = await searchParams;
@@ -42,7 +44,7 @@ export default async function AdminProductsPage({
 
     const products = data?.products ?? [];
 
-    const hasSearch = Boolean(params.search);
+    const hasSearch = Boolean(params.search || params.status && params.status !== 'all' || params.inventory && params.inventory !== 'all');
 
     return (
         <div className="w-full max-w-7xl space-y-6">
@@ -85,17 +87,13 @@ export default async function AdminProductsPage({
             </div>
 
             {/* Toolbar */}
-            <div className="flex flex-col gap-3 rounded-2xl   p-3  sm:flex-row sm:items-center sm:justify-between sm:p-4">
-                <div className="w-full sm:max-w-md">
-                    <SearchBox
-                        basePath="/admin/products"
-                        placeholder="Search products..."
-                        defaultValue={params.search}
-                    />
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div className="w-full flex-1">
+                    <ProductFilters basePath="/admin/products" search={params.search} status={params.status} inventory={params.inventory} />
                 </div>
 
                 {data ? (
-                    <div className="flex items-center gap-2 self-start rounded-lg bg-[#fffaf6] px-3 py-2 sm:self-auto">
+                    <div className="flex items-center gap-2 self-start rounded-lg bg-[#f9fafb] px-3 py-2 sm:self-auto">
                         <span className="text-xs text-chocolate-muted">
                             Total
                         </span>
@@ -108,7 +106,7 @@ export default async function AdminProductsPage({
             </div>
 
             {/* Product table */}
-            <Card className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+            <Card className="overflow-hidden rounded-2xl border border-gray-100 bg-white">
                 {products.length > 0 ? (
                     <>
                         <ProductTable
@@ -117,7 +115,7 @@ export default async function AdminProductsPage({
 
                         {data &&
                         data.totalPages > 1 ? (
-                            <div className="border-t border-orange-100">
+                            <div className="border-t border-gray-200">
                                 <Pagination
                                     basePath="/admin/products"
                                     page={data.page}
@@ -126,6 +124,8 @@ export default async function AdminProductsPage({
                                     }
                                     searchParams={{
                                         search: params.search,
+                                        status: params.status,
+                                        inventory: params.inventory,
                                     }}
                                 />
                             </div>
@@ -147,9 +147,11 @@ export default async function AdminProductsPage({
                         </h2>
 
                         <p className="mt-1 max-w-sm text-xs leading-5 text-chocolate-muted">
-                           {hasSearch
-    ? `No products match "${params.search}". Try a different search term.`
-    : 'Your product catalog is empty. Add your first product to get started.'}
+                            {params.search
+                                ? `No products match "${params.search}" with the selected filters.`
+                                : hasSearch
+                                  ? 'No products match the selected filters. Try changing or clearing them.'
+                                  : 'Your product catalog is empty. Add your first product to get started.'}
                         </p>
 
                         {hasSearch ? (

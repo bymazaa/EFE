@@ -13,19 +13,19 @@ export async function FeaturedProducts() {
     const featuredProducts = products.slice(0, 4);
 
     return (
-        <section className="border-b border-orange-100 bg-white">
+        <section className="border-b border-gray-200 bg-white">
             <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
                 {/* Header */}
                 <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
                     <div className="max-w-2xl">
-                        <span className="inline-flex items-center gap-1.5 rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700">
+                        <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-300 bg-gray-100 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800">
                             <Sparkles className="h-3 w-3" />
                             Explore Our Essentials
                         </span>
 
                         <h2 className="mt-5 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
                             Streetwear made for
-                            <span className="text-orange-600">
+                            <span className="text-gray-700">
                                 {' '}your moments
                             </span>
                         </h2>
@@ -37,7 +37,7 @@ export async function FeaturedProducts() {
 
                     <Link
                         href="/products"
-                        className="group inline-flex w-fit items-center gap-2 rounded-2xl border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-chocolate shadow-2xl shadow-gray-50 transition hover:border-orange-300 hover:bg-orange-50"
+                        className="group inline-flex w-fit items-center gap-2 rounded-2xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-chocolate shadow-2xl shadow-gray-50 transition hover:border-gray-400 hover:bg-gray-100"
                     >
                         View All {categoryName}
 
@@ -57,7 +57,7 @@ export async function FeaturedProducts() {
                     <div className="mt-10 flex justify-center sm:hidden">
                         <Link
                             href="/products"
-                            className="inline-flex items-center gap-2 rounded-2xl bg-orange-500 px-6 py-3 text-sm font-bold text-white shadow-lg shadow-orange-100 transition hover:bg-orange-600"
+                            className="inline-flex items-center gap-2 rounded-2xl bg-button-primary px-6 py-3 text-sm font-bold text-button-primary-text shadow-lg shadow-gray-200 transition hover:bg-button-primary-hover"
                         >
                             Explore All Products
 
@@ -69,3 +69,4 @@ export async function FeaturedProducts() {
         </section>
     );
 }
+

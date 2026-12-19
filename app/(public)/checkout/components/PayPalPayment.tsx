@@ -1006,3 +1006,4 @@ function PaymentError({ message }: { message: string }) {
         </div>
     );
 }
+

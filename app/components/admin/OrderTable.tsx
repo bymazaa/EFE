@@ -334,7 +334,7 @@ export function OrderTable({ orders }: OrderTableProps) {
                         <article
                             key={order.id}
                             onClick={(event) => openOrder(event, order.id)}
-                            className="cursor-pointer rounded-2xl border border-orange-100 bg-white p-4 shadow-sm transition hover:border-amber-300 hover:shadow-md"
+                            className="cursor-pointer rounded-2xl border border-gray-200 bg-white p-4 shadow-sm transition hover:border-amber-300 hover:shadow-md"
                         >
                             {/* =================================================
                                     Top
@@ -384,7 +384,7 @@ export function OrderTable({ orders }: OrderTableProps) {
                                     Customer
                                 ================================================= */}
 
-                            <div className="mt-4 border-t border-orange-100 pt-3">
+                            <div className="mt-4 border-t border-gray-200 pt-3">
                                 <p className="text-sm font-medium text-chocolate">
                                     {order.customer.name}
                                 </p>
@@ -444,7 +444,7 @@ export function OrderTable({ orders }: OrderTableProps) {
                                     Product
                                 ================================================= */}
 
-                            <div className="mt-3 rounded-xl bg-[#fffaf6] px-3 py-2.5">
+                            <div className="mt-3 rounded-xl bg-[#f9fafb] px-3 py-2.5">
                                 <p className="text-[10px] font-medium uppercase tracking-wide text-chocolate-muted">
                                     Product
                                 </p>
@@ -514,7 +514,7 @@ export function OrderTable({ orders }: OrderTableProps) {
                                     Date
                                 ================================================= */}
 
-                            <div className="mt-3 border-t border-orange-100 pt-2.5">
+                            <div className="mt-3 border-t border-gray-200 pt-2.5">
                                 <p className="text-[11px] text-chocolate-muted">
                                     {formatDate(order.createdAt)}
                                 </p>
@@ -526,3 +526,4 @@ export function OrderTable({ orders }: OrderTableProps) {
         </>
     );
 }
+

@@ -7,7 +7,7 @@ export default async function AccountPage() {
     return (
            <div className="w-full max-w-7xl space-y-6">
             <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-amber-700">Admin profile</p>
+                <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-700">Admin profile</p>
                 <h1 className="mt-1 font-serif text-2xl font-bold leading-7 text-chocolate sm:text-3xl">Account</h1>
 
                 <p className="mt-2 text-sm leading-5 text-chocolate-soft">
@@ -24,3 +24,4 @@ export default async function AccountPage() {
         </div>
     );
 }
+

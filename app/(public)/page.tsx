@@ -7,22 +7,24 @@ import { WhyChooseUs } from "../components/home/WhyChoosUs";
 import { BrandAbout } from "../components/home/About";
 import { FinalCTA } from "../components/home/CTA";
 import { FeaturedProducts } from "../components/home/FeaturedProducts";
+import { redirect } from 'next/navigation';
+import { isInitialSetupComplete } from '@/services/setup.service';
 
 export const metadata: Metadata = {
-    title: 'Welcome to EFE | Luxury Streetwear',
+    title: 'Premium Streetwear for Everyday',
 
     description:
-        'Discover EFE: modern streetwear merging urban culture with upscale luxury. Explore bold, high-quality apparel designed for confidence, creativity, and everyday excellence.',
+        'Explore EFE Apparel for modern streetwear, distinctive jackets, and everyday essentials. Shop refined, comfortable styles designed for confidence and self-expression.',
 
     alternates: {
         canonical: '/',
     },
 
     openGraph: {
-        title: 'Welcome to EFE | Luxury Streetwear',
+        title: 'EFE Apparel | Premium Streetwear for Everyday',
 
         description:
-            'Explore the latest EFE collection: bold streetwear inspired by urban culture and refined luxury.',
+            'Explore modern streetwear, distinctive jackets, and everyday essentials from EFE Apparel.',
 
         url: '/',
 
@@ -37,6 +39,7 @@ export const metadata: Metadata = {
     },
 };
 export default async function HomePage() {
+  if (!(await isInitialSetupComplete())) redirect('/setup');
   const settings = await getSettings();
 
   return (
@@ -50,3 +53,4 @@ export default async function HomePage() {
     </>
   );
 }
+

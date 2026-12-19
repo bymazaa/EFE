@@ -31,11 +31,11 @@ export function ProductTable({
     products: ProductDTO[];
 }) {
     return (
-        <div className="rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
+        <div className="rounded-2xl border border-gray-100 bg-white">
           <div className="overflow-x-auto rounded-2xl">
             <table className="w-full min-w-[1120px] text-left text-sm">
                 <thead>
-                    <tr className="border-b border-orange-100 bg-orange-50/40">
+                    <tr className="border-b border-gray-200 bg-gray-100/40">
                         {/* Image */}
                         <th className="w-20 py-4 pl-5 pr-3 text-xs font-semibold uppercase tracking-wide text-chocolate-muted">
                             Image
@@ -78,7 +78,7 @@ export function ProductTable({
                     </tr>
                 </thead>
 
-                <tbody className="divide-y divide-orange-50">
+                <tbody className="divide-y divide-gray-100">
                     {products.map((product) => {
                         const discounted =
                             hasDiscount(
@@ -89,14 +89,14 @@ export function ProductTable({
                         return (
                             <tr
                                 key={product.id}
-                                className="group bg-white transition-colors duration-200 hover:bg-orange-50/30"
+                                className="group bg-white transition-colors duration-200 hover:bg-gray-100/30"
                             >
                                 {/* =================================================
                                     Image
                                 ================================================= */}
 
                                 <td className="py-4 pl-5 pr-3">
-                                    <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-orange-100 bg-orange-50 shadow-sm">
+                                    <div className="relative h-12 w-12 overflow-hidden rounded-xl border border-gray-100 bg-gray-100">
                                         {product.images[0] ? (
                                             <Image
                                                 src={
@@ -110,7 +110,7 @@ export function ProductTable({
                                                 className="object-cover transition duration-300 group-hover:scale-105"
                                             />
                                         ) : (
-                                            <div className="flex h-full w-full items-center justify-center text-[10px] font-semibold uppercase tracking-wide text-orange-400">
+                                            <div className="flex h-full w-full items-center justify-center text-[10px] font-semibold uppercase tracking-wide text-gray-500">
                                                 No image
                                             </div>
                                         )}
@@ -160,7 +160,7 @@ export function ProductTable({
                                             </span>
 
                                             {discounted ? (
-                                                <span className="rounded-full bg-orange-100 px-2 py-0.5 text-[10px] font-bold text-orange-600">
+                                                <span className="rounded-full bg-gray-200 px-2 py-0.5 text-[10px] font-bold text-gray-700">
                                                     SALE
                                                 </span>
                                             ) : null}
@@ -235,7 +235,7 @@ export function ProductTable({
 
                                 <td className="py-4 pl-3 pr-5 align-middle">
                                     <div className="flex justify-end">
-                                        <div className="rounded-xl border border-orange-100 bg-white p-1 shadow-sm transition group-hover:border-orange-200 group-hover:shadow-md">
+                                        <div className="rounded-xl border border-gray-100 bg-white p-1 transition group-hover:border-gray-200">
                                             <ProductActions
                                                 id={
                                                     product.id
@@ -246,6 +246,15 @@ export function ProductTable({
                                                 name={
                                                     product.name
                                                 }
+                                                slug={product.slug}
+                                                description={product.description}
+                                                price={product.price}
+                                                compareAtPrice={product.compareAtPrice}
+                                                currency={product.currency}
+                                                images={product.images}
+                                                variants={product.variants}
+                                                createdAt={product.createdAt.toISOString()}
+                                                updatedAt={product.updatedAt.toISOString()}
                                             />
                                         </div>
                                     </div>
@@ -259,3 +268,4 @@ export function ProductTable({
         </div>
     );
 }
+

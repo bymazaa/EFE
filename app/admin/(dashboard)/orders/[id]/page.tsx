@@ -242,7 +242,7 @@ export default async function OrderDetailsPage({
                 SCREEN / ADMIN ORDER DETAILS
             ===================================================== */}
 
-            <main className="min-h-screen bg-[#fff8f2] p-4 print:hidden sm:p-6 lg:p-8">
+            <main className="min-h-screen bg-[#f9fafb] p-4 print:hidden sm:p-6 lg:p-8">
                 <div className="mx-auto max-w-7xl space-y-6">
                     {/* =================================================
                         Header
@@ -254,7 +254,7 @@ export default async function OrderDetailsPage({
                         <div className="min-w-0">
                             <Link
                                 href="/admin/orders"
-                                className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-orange-100 bg-white px-3 py-2 text-sm font-semibold text-chocolate-soft shadow-2xl shadow-gray-50 transition hover:border-orange-200 hover:bg-orange-50 hover:text-chocolate"
+                                className="mb-4 inline-flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-chocolate-soft shadow-2xl shadow-gray-50 transition hover:border-gray-300 hover:bg-gray-100 hover:text-chocolate"
                             >
                                 <ArrowLeft className="h-4 w-4" />
 
@@ -263,7 +263,7 @@ export default async function OrderDetailsPage({
 
                             <div className="flex min-w-0 flex-wrap items-center gap-3">
                                 <div className="min-w-0">
-                                    <p className="text-xs font-bold uppercase tracking-wider text-orange-600">
+                                    <p className="text-xs font-bold uppercase tracking-wider text-gray-700">
                                         Order Details
                                     </p>
 
@@ -317,7 +317,7 @@ export default async function OrderDetailsPage({
                                 <PrintOrderButton />
                             </div>
 
-                            <div className="w-full rounded-2xl border border-orange-100 bg-white px-5 py-4 shadow-2xl shadow-gray-50 sm:w-auto">
+                            <div className="w-full rounded-2xl border border-gray-200 bg-white px-5 py-4 shadow-2xl shadow-gray-50 sm:w-auto">
                                 <p className="text-xs font-medium uppercase tracking-wide text-chocolate-muted">
                                     Order total
                                 </p>
@@ -339,7 +339,7 @@ export default async function OrderDetailsPage({
                     <div className="grid gap-4 md:grid-cols-3">
                         {/* Customer */}
 
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0 flex-1">
                                     <p className="text-xs font-semibold uppercase tracking-wide text-chocolate-muted">
@@ -398,7 +398,7 @@ export default async function OrderDetailsPage({
                                     </div>
                                 </div>
 
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                     <User
                                         className="h-5 w-5"
                                         strokeWidth={
@@ -411,7 +411,7 @@ export default async function OrderDetailsPage({
 
                         {/* Payment */}
 
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
                                     <p className="text-xs font-semibold uppercase tracking-wide text-chocolate-muted">
@@ -450,7 +450,7 @@ export default async function OrderDetailsPage({
 
                         {/* Date */}
 
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50">
                             <div className="flex items-start justify-between gap-3">
                                 <div className="min-w-0">
                                     <p className="text-xs font-semibold uppercase tracking-wide text-chocolate-muted">
@@ -495,7 +495,7 @@ export default async function OrderDetailsPage({
                         <div className="min-w-0 space-y-6">
                             {/* Order Items */}
 
-                            <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                            <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                                 <div className="mb-6 flex items-center justify-between gap-3">
                                     <div>
                                         <h2 className="text-lg font-bold text-chocolate">
@@ -518,7 +518,7 @@ export default async function OrderDetailsPage({
                                         </p>
                                     </div>
 
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                         <Package
                                             className="h-5 w-5"
                                             strokeWidth={
@@ -536,11 +536,11 @@ export default async function OrderDetailsPage({
                                         ) => (
                                             <div
                                                 key={`${item.productId}-${item.size}-${index}`}
-                                                className="flex min-w-0 flex-col gap-4 rounded-2xl border border-orange-50 bg-[#fffaf6] p-4 sm:flex-row sm:items-center"
+                                                className="flex min-w-0 flex-col gap-4 rounded-2xl border border-gray-100 bg-[#f9fafb] p-4 sm:flex-row sm:items-center"
                                             >
                                                 {/* Image */}
 
-                                                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-orange-100 bg-white">
+                                                <div className="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gray-200 bg-white">
                                                     {item.productImage ? (
                                                         // eslint-disable-next-line @next/next/no-img-element
                                                         <img
@@ -554,7 +554,7 @@ export default async function OrderDetailsPage({
                                                         />
                                                     ) : (
                                                         <Package
-                                                            className="h-6 w-6 text-orange-300"
+                                                            className="h-6 w-6 text-gray-400"
                                                             strokeWidth={
                                                                 1.6
                                                             }
@@ -631,7 +631,7 @@ export default async function OrderDetailsPage({
                                 Shipping Address
                             ================================================= */}
 
-                            <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                            <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                                 <div className="mb-6 flex items-center justify-between gap-3">
                                     <div>
                                         <h2 className="text-lg font-bold text-chocolate">
@@ -643,7 +643,7 @@ export default async function OrderDetailsPage({
                                         </p>
                                     </div>
 
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                         <MapPin
                                             className="h-5 w-5"
                                             strokeWidth={
@@ -653,7 +653,7 @@ export default async function OrderDetailsPage({
                                     </div>
                                 </div>
 
-                                <div className="rounded-2xl border border-orange-100 bg-[#fffaf6] p-5">
+                                <div className="rounded-2xl border border-gray-200 bg-[#f9fafb] p-5">
                                     <div className="flex items-start justify-between gap-3">
                                         <div className="min-w-0 flex-1">
                                             <p className="break-words text-sm font-semibold leading-6 text-chocolate">
@@ -711,9 +711,9 @@ export default async function OrderDetailsPage({
                         <aside className="min-w-0 space-y-6 lg:sticky lg:top-6 lg:self-start">
                             {/* Order Summary */}
 
-                            <section className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
+                            <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-50">
                                 <div className="mb-6 flex items-center gap-3">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                         <ReceiptText
                                             className="h-5 w-5"
                                             strokeWidth={
@@ -785,7 +785,7 @@ export default async function OrderDetailsPage({
 
                                     {/* Total */}
 
-                                    <div className="border-t border-orange-100 pt-4">
+                                    <div className="border-t border-gray-200 pt-4">
                                         <div className="flex items-end justify-between gap-4">
                                             <div>
                                                 <p className="text-xs font-medium uppercase tracking-wide text-chocolate-muted">
@@ -800,7 +800,7 @@ export default async function OrderDetailsPage({
                                                 </p>
                                             </div>
 
-                                            <span className="shrink-0 rounded-full bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-600">
+                                            <span className="shrink-0 rounded-full bg-gray-100 px-3 py-1.5 text-xs font-bold text-gray-700">
                                                 {
                                                     order.currency
                                                 }
@@ -814,7 +814,7 @@ export default async function OrderDetailsPage({
                                 Payment Details
                             ================================================= */}
 
-                            <section className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
+                            <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-50">
                                 <div className="mb-5">
                                     <h2 className="text-lg font-bold text-chocolate">
                                         Payment Details
@@ -864,7 +864,7 @@ export default async function OrderDetailsPage({
 
                                     {/* Provider Order ID */}
 
-                                    <div className="border-t border-orange-100 pt-4">
+                                    <div className="border-t border-gray-200 pt-4">
                                         <div className="flex items-center justify-between gap-2">
                                             <p className="text-xs font-medium uppercase tracking-wide text-chocolate-muted">
                                                 Provider Order ID
@@ -920,7 +920,7 @@ export default async function OrderDetailsPage({
                                 Order Status
                             ================================================= */}
 
-                            <section className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
+                            <section className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-50">
                                 <div className="mb-5">
                                     <h2 className="text-lg font-bold text-chocolate">
                                         Order Status

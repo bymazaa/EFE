@@ -190,10 +190,10 @@ function getOrderStatusConfig(
                 label: formatStatus(status),
                 icon: Package,
                 wrapper:
-                    'border-orange-200 bg-orange-50',
+                    'border-gray-300 bg-gray-100',
                 iconWrapper:
-                    'bg-orange-100 text-orange-700',
-                text: 'text-orange-900',
+                    'bg-gray-200 text-gray-800',
+                text: 'text-gray-900',
                 description:
                     'Current order status.',
             };
@@ -314,7 +314,7 @@ function PaymentDetailsCard({
     return (
         <div className="rounded-2xl border border-slate-200 bg-white p-4 sm:p-5">
             <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
                     <CreditCard className="h-5 w-5" />
                 </div>
 
@@ -360,7 +360,7 @@ function SectionHeading({
 }) {
     return (
         <div className="flex items-center gap-3">
-            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
                 {icon}
             </div>
 
@@ -394,7 +394,7 @@ function InfoItem({
 }) {
     return (
         <div className="flex items-start gap-3">
-            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+            <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-700">
                 {icon}
             </div>
 
@@ -428,7 +428,7 @@ function SearchForm({
         <section className="mt-8 sm:mt-10">
             <form
                 method="GET"
-                className="mx-auto max-w-3xl rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6"
+                className="mx-auto max-w-3xl rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6"
             >
                 <div className="grid gap-4 sm:grid-cols-2">
                     <div>
@@ -448,7 +448,7 @@ function SearchForm({
                             }
                             placeholder="e.g. CND-10024"
                             autoComplete="off"
-                            className="mt-2 block w-full rounded-xl border border-orange-100 bg-[#fffaf6] px-3.5 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10"
+                            className="mt-2 block w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-3.5 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10"
                         />
                     </div>
 
@@ -469,7 +469,7 @@ function SearchForm({
                             }
                             placeholder="you@example.com"
                             autoComplete="email"
-                            className="mt-2 block w-full rounded-xl border border-orange-100 bg-[#fffaf6] px-3.5 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10"
+                            className="mt-2 block w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-3.5 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10"
                         />
                     </div>
                 </div>
@@ -482,7 +482,7 @@ function SearchForm({
 
                 <button
                     type="submit"
-                    className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600"
+                    className="mt-4 inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700"
                 >
                     <Search className="h-4 w-4" />
                     Search Order
@@ -507,13 +507,13 @@ function OrderResult({
                 Order Header
             ===================================================== */}
 
-            <section className="overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
-                <div className="relative overflow-hidden bg-[#fff8f2] px-5 py-6 sm:px-7 sm:py-7">
-                    <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-orange-100/50 blur-3xl" />
+            <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-2xl shadow-gray-50">
+                <div className="relative overflow-hidden bg-[#f9fafb] px-5 py-6 sm:px-7 sm:py-7">
+                    <div className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full bg-gray-200/50 blur-3xl" />
 
                     <div className="relative flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="min-w-0">
-                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-orange-600">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-gray-700">
                                 Order details
                             </p>
 
@@ -532,8 +532,8 @@ function OrderResult({
                             </p>
                         </div>
 
-                        <div className="flex w-fit items-center gap-2 rounded-full border border-orange-100 bg-white px-3.5 py-2 text-xs font-medium text-[#765b47] shadow-sm">
-                            <CalendarDays className="h-3.5 w-3.5 text-orange-500" />
+                        <div className="flex w-fit items-center gap-2 rounded-full border border-gray-200 bg-white px-3.5 py-2 text-xs font-medium text-[#765b47] shadow-sm">
+                            <CalendarDays className="h-3.5 w-3.5 text-gray-700" />
 
                             {formatDate(
                                 order.createdAt,
@@ -579,7 +579,7 @@ function OrderResult({
             <section className="grid gap-5 lg:grid-cols-2">
                 {/* Customer */}
 
-                <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                     <SectionHeading
                         icon={
                             <User className="h-4 w-4" />
@@ -626,7 +626,7 @@ function OrderResult({
 
                 {/* Shipping */}
 
-                <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                     <SectionHeading
                         icon={
                             <MapPin className="h-4 w-4" />
@@ -636,7 +636,7 @@ function OrderResult({
                     />
 
                     <div className="mt-6 flex gap-3">
-                        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
+                        <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gray-700" />
 
                         <div className="text-sm leading-6 text-gray-600">
                             <p className="font-medium text-gray-800">
@@ -685,7 +685,7 @@ function OrderResult({
                 Order Items
             ===================================================== */}
 
-            <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+            <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                 <SectionHeading
                     icon={
                         <Package className="h-4 w-4" />
@@ -698,7 +698,7 @@ function OrderResult({
                     } in this order.`}
                 />
 
-                <div className="mt-5 divide-y divide-orange-100">
+                <div className="mt-5 divide-y divide-gray-200">
                     {order.items.map(
                         (item) => (
                             <div
@@ -707,7 +707,7 @@ function OrderResult({
                             >
                                 {/* Product Image */}
 
-                                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#fff7f0] sm:h-20 sm:w-20">
+                                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-2xl bg-[#f9fafb] sm:h-20 sm:w-20">
                                     {item.productImage ? (
                                         <Image
                                             src={
@@ -722,7 +722,7 @@ function OrderResult({
                                         />
                                     ) : (
                                         <div className="flex h-full w-full items-center justify-center">
-                                            <Package className="h-5 w-5 text-orange-300" />
+                                            <Package className="h-5 w-5 text-gray-400" />
                                         </div>
                                     )}
                                 </div>
@@ -788,8 +788,8 @@ function OrderResult({
 
                 {/* Total */}
 
-                <div className="mt-5 border-t border-orange-100 pt-5">
-                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#fff8f2] px-4 py-4">
+                <div className="mt-5 border-t border-gray-200 pt-5">
+                    <div className="flex items-center justify-between gap-4 rounded-2xl bg-[#f9fafb] px-4 py-4">
                         <div>
                             <p className="text-[10px] font-semibold uppercase tracking-[0.15em] text-gray-400">
                                 Order total
@@ -814,7 +814,7 @@ function OrderResult({
                 Footer Actions
             ===================================================== */}
 
-            <div className="flex flex-col items-center justify-between gap-4 border-t border-orange-100 pt-5 pb-2 sm:flex-row">
+            <div className="flex flex-col items-center justify-between gap-4 border-t border-gray-200 pt-5 pb-2 sm:flex-row">
                 <p className="text-center text-[11px] leading-5 text-gray-400 sm:text-left">
                     Order information last updated{' '}
                     {formatDateTime(
@@ -825,7 +825,7 @@ function OrderResult({
                 <div className="flex w-full flex-col gap-2 sm:w-auto sm:flex-row">
                     <Link
                         href="/order-status"
-                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-5 py-2.5 text-sm font-semibold text-[#3b2419] transition hover:border-orange-300 hover:bg-orange-50 sm:w-auto"
+                        className="inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 py-2.5 text-sm font-semibold text-[#3b2419] transition hover:border-gray-400 hover:bg-gray-100 sm:w-auto"
                     >
                         <Search className="h-4 w-4" />
                         Search another order
@@ -833,7 +833,7 @@ function OrderResult({
 
                     <Link
                         href="/products"
-                        className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-orange-600 sm:w-auto"
+                        className="inline-flex w-full cursor-pointer items-center justify-center rounded-xl bg-gray-700 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-gray-700 sm:w-auto"
                     >
                         Continue Shopping
                     </Link>
@@ -892,7 +892,7 @@ export default async function OrderStatusPage({
 
     if (order) {
         return (
-            <main className="min-h-screen bg-[#fff8f2]">
+            <main className="min-h-screen bg-[#f9fafb]">
                 <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 sm:py-10">
                     <OrderResult
                         order={order}
@@ -907,14 +907,14 @@ export default async function OrderStatusPage({
     ========================================================== */
 
     return (
-        <main className="min-h-screen bg-[#fff8f2]">
+        <main className="min-h-screen bg-[#f9fafb]">
             <div className="mx-auto max-w-5xl px-4 py-14 sm:px-6 sm:py-20">
                 <div className="mx-auto max-w-2xl text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-orange-100 text-orange-500">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-gray-200 text-gray-700">
                         <Package className="h-8 w-8" />
                     </div>
 
-                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-orange-500">
+                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.2em] text-gray-700">
                         Order lookup
                     </p>
 

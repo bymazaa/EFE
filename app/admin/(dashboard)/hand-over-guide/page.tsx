@@ -265,7 +265,7 @@ function ExternalLinkButton({
 
     if (isPlaceholder) {
         return (
-            <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-orange-200 bg-orange-50 px-2.5 py-1.5 text-xs font-medium text-orange-700">
+            <span className="inline-flex items-center gap-1.5 rounded-lg border border-dashed border-gray-300 bg-gray-100 px-2.5 py-1.5 text-xs font-medium text-gray-800">
                 <ExternalLink className="h-3.5 w-3.5" />
 
                 Add URL
@@ -278,7 +278,7 @@ function ExternalLinkButton({
             href={href}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-orange-100 bg-white px-2.5 py-1.5 text-xs font-semibold text-orange-600 transition hover:border-orange-200 hover:bg-orange-50"
+            className="inline-flex cursor-pointer items-center gap-1.5 rounded-lg border border-gray-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-gray-300 hover:bg-gray-100"
         >
             {label}
 
@@ -300,7 +300,7 @@ function SectionTitle({
 }) {
     return (
         <div className="mb-6">
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-orange-600">
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-gray-700">
                 {icon}
 
                 {eyebrow}
@@ -319,18 +319,18 @@ function SectionTitle({
 
 export default function ProjectHandoverPage() {
     return (
-        <main className="min-h-screen bg-[#fff8f2] text-chocolate">
+        <main className="min-h-screen bg-[#f9fafb] text-chocolate">
             <div className="mx-auto w-full max-w-7xl px-4 py-8 sm:px-6 sm:py-10 lg:px-8 lg:py-14">
                 {/* =====================================================
                     Hero
                 ===================================================== */}
 
-                <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
+                <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
                     <div className="relative p-6 sm:p-8 lg:p-10">
-                        <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-orange-100/50 blur-3xl" />
+                        <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-gray-200/50 blur-3xl" />
 
                         <div className="relative max-w-4xl">
-                            <div className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-orange-700">
+                            <div className="inline-flex items-center gap-2 rounded-full border border-gray-300 bg-gray-100 px-3 py-1.5 text-xs font-semibold uppercase tracking-[0.12em] text-gray-800">
                                 <ShieldCheck className="h-3.5 w-3.5" />
 
                                 Project Handover
@@ -338,7 +338,7 @@ export default function ProjectHandoverPage() {
 
                             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-chocolate sm:text-4xl lg:text-5xl">
                                 Ecommerce Website
-                                <span className="block text-orange-600">
+                                <span className="block text-gray-700">
                                     Technology & Access Guide
                                 </span>
                             </h1>
@@ -353,7 +353,7 @@ export default function ProjectHandoverPage() {
                             </p>
 
                             <div className="mt-6 grid gap-3 sm:grid-cols-3">
-                                <div className="rounded-xl border border-orange-100 bg-[#fffaf6] p-4">
+                                <div className="rounded-xl border border-gray-200 bg-[#f9fafb] p-4">
                                     <p className="text-xs text-chocolate-muted">
                                         Application
                                     </p>
@@ -363,7 +363,7 @@ export default function ProjectHandoverPage() {
                                     </p>
                                 </div>
 
-                                <div className="rounded-xl border border-orange-100 bg-[#fffaf6] p-4">
+                                <div className="rounded-xl border border-gray-200 bg-[#f9fafb] p-4">
                                     <p className="text-xs text-chocolate-muted">
                                         Frontend
                                     </p>
@@ -373,7 +373,7 @@ export default function ProjectHandoverPage() {
                                     </p>
                                 </div>
 
-                                <div className="rounded-xl border border-orange-100 bg-[#fffaf6] p-4">
+                                <div className="rounded-xl border border-gray-200 bg-[#f9fafb] p-4">
                                     <p className="text-xs text-chocolate-muted">
                                         Database
                                     </p>
@@ -405,10 +405,10 @@ export default function ProjectHandoverPage() {
                         {features.map((feature) => (
                             <article
                                 key={feature.title}
-                                className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm"
+                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
                             >
                                 <div className="flex items-center gap-3">
-                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
                                         {feature.icon}
                                     </div>
 
@@ -452,8 +452,8 @@ export default function ProjectHandoverPage() {
                         description="Modern technologies used to build and operate the ecommerce application."
                     />
 
-                    <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm">
-                        <div className="grid divide-y divide-orange-100 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-3">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                        <div className="grid divide-y divide-gray-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-3">
                             {technologies.map((technology) => (
                                 <div
                                     key={technology.name}
@@ -492,11 +492,11 @@ export default function ProjectHandoverPage() {
                         {services.map((service) => (
                             <article
                                 key={service.name}
-                                className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm sm:p-6"
+                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
                             >
                                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                                     <div className="flex min-w-0 gap-4">
-                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+                                        <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
                                             {service.icon}
                                         </div>
 
@@ -547,7 +547,7 @@ export default function ProjectHandoverPage() {
                                     </div>
                                 </div>
 
-                                <div className="mt-5 grid gap-4 border-t border-orange-100 pt-5 md:grid-cols-2">
+                                <div className="mt-5 grid gap-4 border-t border-gray-200 pt-5 md:grid-cols-2">
                                     <div>
                                         <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-chocolate-muted">
                                             <UserRound className="h-3.5 w-3.5" />
@@ -586,7 +586,7 @@ export default function ProjectHandoverPage() {
                 ===================================================== */}
 
                 <section className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-                    <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm sm:p-6">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                         <SectionTitle
                             icon={
                                 <LockKeyhole className="h-4 w-4" />
@@ -601,7 +601,7 @@ export default function ProjectHandoverPage() {
                                 (item) => (
                                     <div
                                         key={item}
-                                        className="flex items-start gap-3 rounded-xl bg-[#fffaf6] px-4 py-3"
+                                        className="flex items-start gap-3 rounded-xl bg-[#f9fafb] px-4 py-3"
                                     >
                                         <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-500" />
 
@@ -614,7 +614,7 @@ export default function ProjectHandoverPage() {
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm sm:p-6">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                         <SectionTitle
                             icon={
                                 <Server className="h-4 w-4" />
@@ -629,7 +629,7 @@ export default function ProjectHandoverPage() {
                                 (variable) => (
                                     <div
                                         key={variable.name}
-                                        className="rounded-xl border border-orange-100 bg-[#fffaf6] p-4"
+                                        className="rounded-xl border border-gray-200 bg-[#f9fafb] p-4"
                                     >
                                         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
                                             <code className="text-xs font-semibold text-chocolate">
@@ -711,9 +711,9 @@ export default function ProjectHandoverPage() {
                         ].map((item) => (
                             <div
                                 key={item.step}
-                                className="rounded-2xl border border-orange-100 bg-white p-5 shadow-sm"
+                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
                             >
-                                <span className="text-xs font-bold tracking-[0.14em] text-orange-600">
+                                <span className="text-xs font-bold tracking-[0.14em] text-gray-700">
                                     {item.step}
                                 </span>
 
@@ -733,7 +733,7 @@ export default function ProjectHandoverPage() {
                     Deployment / ownership
                 ===================================================== */}
 
-                <section className="mt-12 rounded-2xl border border-orange-100 bg-white p-5 shadow-sm sm:p-6">
+                <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
                     <SectionTitle
                         icon={
                             <Globe2 className="h-4 w-4" />
@@ -776,9 +776,9 @@ export default function ProjectHandoverPage() {
                         ].map((item) => (
                             <div
                                 key={item.title}
-                                className="rounded-xl border border-orange-100 bg-[#fffaf6] p-4"
+                                className="rounded-xl border border-gray-200 bg-[#f9fafb] p-4"
                             >
-                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-orange-600">
+                                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-white text-gray-700">
                                     {item.icon}
                                 </div>
 
@@ -798,11 +798,11 @@ export default function ProjectHandoverPage() {
                     Support
                 ===================================================== */}
 
-                <section className="mt-8 overflow-hidden rounded-2xl border border-orange-100 bg-[#fffaf6] shadow-sm">
+                <section className="mt-8 overflow-hidden rounded-2xl border border-gray-200 bg-[#f9fafb] shadow-sm">
                     <div className="p-5 sm:p-6">
                         <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                             <div className="flex gap-4">
-                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-orange-600">
+                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-white text-gray-700">
                                     <Mail className="h-5 w-5" />
                                 </div>
 

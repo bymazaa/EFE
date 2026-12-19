@@ -330,7 +330,7 @@ export default function ProductCreateForm() {
                 className="mx-auto w-full max-w-7xl space-y-5 sm:space-y-6"
             >
                 {/* Header */}
-                <div className="flex flex-col gap-4 rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
+                <div className="flex flex-col gap-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5 lg:flex-row lg:items-center lg:justify-between">
                     <div className="min-w-0">
                         <div className="mb-2 inline-flex items-center rounded-full border border-amber-200/70 bg-amber-50 px-2.5 py-1 text-[11px] font-semibold text-amber-700">
                             Product Management
@@ -346,7 +346,7 @@ export default function ProductCreateForm() {
                         </p>
                     </div>
 
-                    <div className="w-full rounded-xl border border-orange-100 bg-[#fffaf6] px-4 py-3 sm:w-fit">
+                    <div className="w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-4 py-3 sm:w-fit">
                         <p className="text-[11px] font-medium uppercase tracking-wide text-chocolate-muted">
                             Status
                         </p>
@@ -374,7 +374,7 @@ export default function ProductCreateForm() {
                     {/* Left Content */}
                     <div className="min-w-0 space-y-5">
                         {/* Basic Information */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5">
                                 <h2 className="text-base font-semibold text-chocolate sm:text-lg">
                                     Basic Information
@@ -412,7 +412,7 @@ export default function ProductCreateForm() {
                                                 'name',
                                             )
                                                 ? 'border-red-400 focus:border-red-500'
-                                                : 'border-slate-200 focus:border-orange-400'
+                                                : 'border-slate-200 focus:border-gray-500'
                                         }`}
                                     />
 
@@ -500,7 +500,7 @@ export default function ProductCreateForm() {
                                                 'description',
                                             )
                                                 ? 'border-red-400 focus:border-red-500'
-                                                : 'border-slate-200 focus:border-orange-400'
+                                                : 'border-slate-200 focus:border-gray-500'
                                         }`}
                                     />
 
@@ -518,7 +518,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Pricing */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5">
                                 <h2 className="text-base font-semibold text-chocolate sm:text-lg">
                                     Pricing
@@ -532,10 +532,10 @@ export default function ProductCreateForm() {
 
                             <div className="grid gap-4 sm:grid-cols-2">
                                 {/* Selling Price */}
-                                <div className="rounded-xl border border-orange-200 bg-orange-50/70 p-4 sm:p-5">
+                                <div className="rounded-xl border border-gray-300 bg-gray-100/70 p-4 sm:p-5">
                                     <div className="mb-4 flex items-start justify-between gap-3">
                                         <div className="min-w-0">
-                                            <p className="text-xs font-semibold uppercase tracking-wide text-orange-600">
+                                            <p className="text-xs font-semibold uppercase tracking-wide text-gray-700">
                                                 Selling Price
                                             </p>
 
@@ -544,7 +544,7 @@ export default function ProductCreateForm() {
                                             </p>
                                         </div>
 
-                                        <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-orange-600 shadow-2xl shadow-gray-50">
+                                        <span className="shrink-0 rounded-lg bg-white px-2 py-1 text-[11px] font-bold text-gray-700 shadow-2xl shadow-gray-50">
                                             {
                                                 form.currency
                                             }
@@ -580,7 +580,7 @@ export default function ProductCreateForm() {
                                                     'price',
                                                 )
                                                     ? 'border-red-400'
-                                                    : 'border-orange-200 focus:border-orange-400'
+                                                    : 'border-gray-300 focus:border-gray-500'
                                             }`}
                                         />
                                     </div>
@@ -643,7 +643,7 @@ export default function ProductCreateForm() {
                                                     'compareAtPrice',
                                                 )
                                                     ? 'border-red-400'
-                                                    : 'border-slate-200 focus:border-orange-400'
+                                                    : 'border-slate-200 focus:border-gray-500'
                                             }`}
                                         />
                                     </div>
@@ -712,7 +712,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Inventory */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
                                 <div className="min-w-0">
                                     <h2 className="text-base font-semibold text-chocolate sm:text-lg">
@@ -758,7 +758,7 @@ export default function ProductCreateForm() {
                                                         }
                                                         disabled={isPending}
                                                         placeholder="e.g. M"
-                                                        className={`w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-400 ${
+                                                        className={`w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-gray-500 ${
                                                             getFieldError(`variants.${index}.size`)
                                                                 ? 'border-red-400'
                                                                 : 'border-slate-200'
@@ -790,7 +790,7 @@ export default function ProductCreateForm() {
                                                         }
                                                         disabled={isPending}
                                                         placeholder="0"
-                                                        className={`w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-orange-400 ${
+                                                        className={`w-full rounded-lg border bg-white px-3 py-2.5 text-sm text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-gray-500 ${
                                                             getFieldError(`variants.${index}.stock`)
                                                                 ? 'border-red-400'
                                                                 : 'border-slate-200'
@@ -827,14 +827,14 @@ export default function ProductCreateForm() {
                                 type="button"
                                 onClick={addVariant}
                                 disabled={form.variants.length >= 20 || isPending}
-                                className="mt-4 w-full cursor-pointer rounded-xl border border-dashed border-orange-200 bg-orange-50/50 px-4 py-2.5 text-sm font-semibold text-orange-600 transition hover:border-orange-300 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+                                className="mt-4 w-full cursor-pointer rounded-xl border border-dashed border-gray-300 bg-gray-100/50 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-gray-400 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
                             >
                                 + Add size
                             </button>
                         </section>
 
                         {/* Images */}
-                        <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="mb-5 flex items-start justify-between gap-3">
                                 <div className="min-w-0">
                                     <h2 className="text-base font-semibold text-chocolate sm:text-lg">
@@ -847,7 +847,7 @@ export default function ProductCreateForm() {
                                     </p>
                                 </div>
 
-                                <span className="shrink-0 rounded-full bg-orange-50 px-2.5 py-1 text-[11px] font-semibold text-orange-600">
+                                <span className="shrink-0 rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-semibold text-gray-700">
                                     {form.images.length}/8
                                 </span>
                             </div>
@@ -863,7 +863,7 @@ export default function ProductCreateForm() {
                                             className="rounded-xl border border-slate-200 bg-slate-50 p-3"
                                         >
                                             <div className="flex items-center gap-3">
-                                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-50 text-xs font-bold text-orange-500">
+                                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-xs font-bold text-gray-700">
                                                     {index +
                                                         1}
                                                 </div>
@@ -883,7 +883,7 @@ export default function ProductCreateForm() {
                                                         )
                                                     }
                                                     placeholder="https://example.com/product-image.jpg"
-                                                    className={`min-w-0 flex-1 rounded-lg border bg-white px-3 py-2.5 text-sm outline-none transition focus:border-orange-400 ${
+                                                    className={`min-w-0 flex-1 rounded-lg border bg-white px-3 py-2.5 text-sm outline-none transition focus:border-gray-500 ${
                                                         getFieldError(
                                                             'images',
                                                         )
@@ -936,7 +936,7 @@ export default function ProductCreateForm() {
                                         8 ||
                                     isPending
                                 }
-                                className="mt-4 w-full cursor-pointer rounded-xl border border-dashed border-orange-200 bg-orange-50/50 px-4 py-2.5 text-sm font-semibold text-orange-600 transition hover:border-orange-300 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
+                                className="mt-4 w-full cursor-pointer rounded-xl border border-dashed border-gray-300 bg-gray-100/50 px-4 py-2.5 text-sm font-semibold text-gray-700 transition hover:border-gray-400 hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40 sm:w-auto"
                             >
                                 + Add another image
                             </button>
@@ -946,9 +946,9 @@ export default function ProductCreateForm() {
                     {/* Right Sidebar */}
                     <aside className="min-w-0 space-y-5">
                         {/* Preview */}
-                        <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
-                            <div className="bg-gradient-to-br from-orange-100 via-orange-50 to-amber-50 p-4 sm:p-5">
-                                <p className="text-[11px] font-bold uppercase tracking-wider text-orange-600">
+                        <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-50">
+                            <div className="bg-gradient-to-br from-gray-200 via-gray-100 to-amber-50 p-4 sm:p-5">
+                                <p className="text-[11px] font-bold uppercase tracking-wider text-gray-700">
                                     Product Preview
                                 </p>
 
@@ -970,7 +970,7 @@ export default function ProductCreateForm() {
                                             />
                                         ) : (
                                             <div className="text-center">
-                                                <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl text-orange-400 shadow-2xl shadow-gray-50">
+                                                <div className="mx-auto mb-2 flex h-11 w-11 items-center justify-center rounded-full bg-white text-xl text-gray-500 shadow-2xl shadow-gray-50">
                                                     +
                                                 </div>
 
@@ -1023,7 +1023,7 @@ export default function ProductCreateForm() {
                         </section>
 
                         {/* Publish Settings */}
-                  <section className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5">
+                  <section className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-5">
     <h2 className="text-base font-semibold text-chocolate">
         Publish Settings
     </h2>
@@ -1060,9 +1060,9 @@ export default function ProductCreateForm() {
                     : 'Enable product'
             }
             aria-pressed={form.isActive}
-            className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-orange-300 focus-visible:ring-offset-2 ${
+            className={`relative h-8 w-14 shrink-0 cursor-pointer rounded-full transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-gray-400 focus-visible:ring-offset-2 ${
                 form.isActive
-                    ? 'bg-orange-500'
+                    ? 'bg-gray-700'
                     : 'bg-slate-300'
             } disabled:cursor-not-allowed disabled:opacity-60`}
         >
@@ -1080,7 +1080,7 @@ export default function ProductCreateForm() {
                 </div>
 
                 {/* Bottom Actions */}
-                <div className="rounded-2xl border border-orange-100 bg-white p-3 shadow-2xl shadow-gray-50 sm:p-4">
+                <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-2xl shadow-gray-50 sm:p-4">
                     <div className="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
                         <button
                             type="button"
@@ -1098,7 +1098,7 @@ export default function ProductCreateForm() {
                         <button
                             type="submit"
                             disabled={isPending}
-                            className="w-full cursor-pointer rounded-xl bg-orange-500 px-7 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                            className="w-full cursor-pointer rounded-xl bg-button-primary px-7 py-3 text-sm font-bold text-button-primary-text shadow-sm transition hover:bg-button-primary-hover disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:opacity-60 sm:w-auto"
                         >
                             {isPending
                                 ? 'Creating Product...'
@@ -1110,3 +1110,4 @@ export default function ProductCreateForm() {
         </div>
     );
 }
+

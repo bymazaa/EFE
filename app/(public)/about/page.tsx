@@ -91,26 +91,26 @@ export default async function AboutPage() {
     const brandName = settings.brandName;
 
     return (
-        <main className="min-h-screen bg-[#fff8f2]">
+        <main className="min-h-screen bg-[#f9fafb]">
             {/* ================================================== */}
             {/* Hero */}
             {/* ================================================== */}
 
-            <section className="relative overflow-hidden border-b border-orange-100">
+            <section className="relative overflow-hidden border-b border-gray-200">
                 <div className="pointer-events-none absolute inset-0">
-                    <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-orange-200/30 blur-3xl" />
+                    <div className="absolute left-1/2 top-0 h-96 w-96 -translate-x-1/2 rounded-full bg-gray-300/30 blur-3xl" />
 
-                    <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-amber-100/50 blur-3xl" />
+                    <div className="absolute -left-24 bottom-0 h-72 w-72 rounded-full bg-gray-200/60 blur-3xl" />
                 </div>
 
                 <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-                    <span className="inline-flex rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700 shadow-sm">
+                    <span className="inline-flex rounded-full border border-gray-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800 shadow-sm">
                         Our Story 
                     </span>
 
                     <h1 className="mx-auto mt-6 max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
                         We believe everyday style
-                        <span className="text-orange-600">
+                        <span className="text-gray-700">
                             {' '}deserves a little more character.
                         </span>
                     </h1>
@@ -127,14 +127,14 @@ export default async function AboutPage() {
             {/* Brand Story */}
             {/* ================================================== */}
 
-            <section className="border-b border-orange-100 bg-white">
+            <section className="border-b border-gray-200 bg-white">
                 <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-20 lg:px-8">
                     {/* Image */}
                  <div className="relative">
-    <div className="absolute -inset-5 rounded-[3rem] bg-orange-200/30 blur-2xl" />
+    <div className="absolute -inset-5 rounded-[3rem] bg-gray-300/30 blur-2xl" />
 
-    <div className="relative overflow-hidden rounded-[2rem] border border-orange-100 bg-white p-2 shadow-2xl shadow-gray-100">
-        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-orange-50">
+    <div className="relative overflow-hidden rounded-[2rem] border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-100">
+        <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-gray-100">
             <Image
                 src="/0445b4_05aad7afa7084f70abef792b88dad929~mv2.avif"
                 alt={`${brandName} streetwear collection`}
@@ -157,9 +157,9 @@ export default async function AboutPage() {
         </div>
     </div>
 
-    <div className="absolute -bottom-5 -right-3 rounded-2xl border border-orange-100 bg-white px-4 py-3 shadow-xl shadow-gray-100 sm:-right-5">
+    <div className="absolute -bottom-5 -right-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-2xl shadow-gray-100 sm:-right-5">
         <div className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+            <div className="flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-700">
                 <Heart
                     className="h-4 w-4"
                     fill="currentColor"
@@ -168,7 +168,7 @@ export default async function AboutPage() {
             </div>
 
             <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-orange-500">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-700">
                     Crafted
                 </p>
 
@@ -181,13 +181,13 @@ export default async function AboutPage() {
 </div>
                     {/* Story */}
                     <div className="max-w-xl">
-                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                             Why we started
                         </span>
 
                         <h2 className="mt-4 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
                             More than clothing.
-                            <span className="block text-orange-600">
+                            <span className="block text-gray-700">
                                 A feeling.
                             </span>
                         </h2>
@@ -214,7 +214,7 @@ export default async function AboutPage() {
                             </p>
                         </div>
 
-                        <div className="mt-8 grid grid-cols-3 border-t border-orange-100 pt-6">
+                        <div className="mt-8 grid grid-cols-3 border-t border-gray-200 pt-6">
                             <div>
                                 <p className="font-serif text-2xl text-chocolate">
                                     Quality
@@ -225,7 +225,7 @@ export default async function AboutPage() {
                                 </p>
                             </div>
 
-                            <div className="border-l border-orange-100 pl-4">
+                            <div className="border-l border-gray-200 pl-4">
                                 <p className="font-serif text-2xl text-chocolate">
                                     Small
                                 </p>
@@ -235,7 +235,7 @@ export default async function AboutPage() {
                                 </p>
                             </div>
 
-                            <div className="border-l border-orange-100 pl-4">
+                            <div className="border-l border-gray-200 pl-4">
                                 <p className="font-serif text-2xl text-chocolate">
                                     Everyday
                                 </p>
@@ -253,16 +253,16 @@ export default async function AboutPage() {
             {/* Values */}
             {/* ================================================== */}
 
-            <section className="border-b border-orange-100 bg-[#fff8f2]">
+            <section className="border-b border-gray-200 bg-[#f9fafb]">
                 <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
                     <div className="mx-auto max-w-2xl text-center">
-                        <span className="inline-flex rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700">
+                        <span className="inline-flex rounded-full border border-gray-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800">
                             What matters to us
                         </span>
 
                         <h2 className="mt-5 font-serif text-3xl text-chocolate sm:text-4xl">
                             Made with purpose,
-                            <span className="text-orange-600">
+                            <span className="text-gray-700">
                                 {' '}not just appearance.
                             </span>
                         </h2>
@@ -283,9 +283,9 @@ export default async function AboutPage() {
                             }) => (
                                 <div
                                     key={title}
-                                    className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50 transition hover:-translate-y-1 hover:border-orange-200 hover:shadow-xl"
+                                    className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100 transition hover:-translate-y-1 hover:border-gray-300 hover:shadow-2xl"
                                 >
-                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                    <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                         <Icon
                                             className="h-5 w-5"
                                             strokeWidth={1.7}
@@ -310,18 +310,18 @@ export default async function AboutPage() {
             {/* Process */}
             {/* ================================================== */}
 
-            <section className="border-b border-orange-100 bg-white">
+            <section className="border-b border-gray-200 bg-white">
                 <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
                     <div className="grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:items-start">
                         {/* Heading */}
                         <div className="max-w-md">
-                            <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                            <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                                 Our process
                             </span>
 
                             <h2 className="mt-4 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
                                 From the first idea
-                                <span className="block text-orange-600">
+                                <span className="block text-gray-700">
                                     to the final piece.
                                 </span>
                             </h2>
@@ -344,9 +344,9 @@ export default async function AboutPage() {
                                 }) => (
                                     <div
                                         key={number}
-                                        className="flex gap-5 rounded-3xl border border-orange-100 bg-[#fffaf6] p-5 shadow-2xl shadow-gray-50 sm:p-6"
+                                        className="flex gap-5 rounded-2xl border border-gray-200 bg-[#f9fafb] p-5 shadow-2xl shadow-gray-100 sm:p-6"
                                     >
-                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-orange-500 shadow-sm">
+                                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-gray-700 shadow-sm">
                                             <Icon
                                                 className="h-5 w-5"
                                                 strokeWidth={1.7}
@@ -355,7 +355,7 @@ export default async function AboutPage() {
 
                                         <div className="min-w-0 flex-1">
                                             <div className="flex items-center gap-3">
-                                                <span className="text-xs font-bold text-orange-500">
+                                                <span className="text-xs font-bold text-gray-700">
                                                     {number}
                                                 </span>
 
@@ -380,14 +380,14 @@ export default async function AboutPage() {
             {/* Brand Promise */}
             {/* ================================================== */}
 
-            <section className="bg-[#fff8f2]">
+            <section className="bg-[#f9fafb]">
                 <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-                    <div className="relative overflow-hidden rounded-[2rem] border border-orange-200 bg-gradient-to-br from-orange-100 via-orange-50 to-amber-50 px-6 py-14 text-center shadow-2xl shadow-orange-100/40 sm:px-10 sm:py-16">
-                        <div className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full border border-orange-200/70 bg-white/30" />
+                    <div className="relative overflow-hidden rounded-[2rem] border border-gray-200 bg-gradient-to-br from-gray-100 via-white to-gray-200 px-6 py-14 text-center shadow-2xl shadow-gray-100 sm:px-10 sm:py-16">
+                        <div className="pointer-events-none absolute -left-10 -top-10 h-28 w-28 rounded-full border border-gray-300/70 bg-white/30" />
 
-                        <div className="pointer-events-none absolute -bottom-14 -right-8 h-36 w-36 rounded-full border border-orange-200/70 bg-white/20" />
+                        <div className="pointer-events-none absolute -bottom-14 -right-8 h-36 w-36 rounded-full border border-gray-300/70 bg-white/20" />
 
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-orange-500 shadow-lg shadow-orange-100">
+                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gray-700 shadow-lg shadow-gray-200">
                             <Heart
                                 className="h-5 w-5"
                                 fill="currentColor"
@@ -395,7 +395,7 @@ export default async function AboutPage() {
                             />
                         </div>
 
-                        <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                        <p className="mt-6 text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                             Our promise
                         </p>
 
@@ -412,7 +412,7 @@ export default async function AboutPage() {
 
                         <Link
                             href="/products"
-                            className="mt-8 inline-flex items-center justify-center rounded-2xl bg-orange-500 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-200 transition hover:bg-orange-600"
+                            className="mt-8 inline-flex items-center justify-center rounded-2xl bg-gray-700 px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-gray-300 transition hover:bg-gray-700"
                         >
                             Explore Our Collection
                             <ArrowRight className="ml-2 h-4 w-4" />

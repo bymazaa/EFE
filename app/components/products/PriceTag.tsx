@@ -33,3 +33,4 @@ export function PriceTag({
     </div>
   );
 }
+

@@ -28,3 +28,4 @@ export function CardHeader({ className, ...props }: HTMLAttributes<HTMLDivElemen
 export function CardBody({ className, ...props }: HTMLAttributes<HTMLDivElement>) {
     return <div className={cn('px-5 py-4', className)} {...props} />;
 }
+

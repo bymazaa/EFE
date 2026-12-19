@@ -93,6 +93,14 @@ const adminSchema = new Schema(
 
 adminSchema.index({ status: 1 });
 adminSchema.index({ createdAt: -1 });
+adminSchema.index(
+    { isSuperAdmin: 1 },
+    {
+        unique: true,
+        partialFilterExpression: { isSuperAdmin: true },
+        name: 'one_super_admin',
+    },
+);
 
 export type AdminDB =
     InferSchemaType<typeof adminSchema>;

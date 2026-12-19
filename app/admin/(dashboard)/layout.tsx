@@ -26,7 +26,7 @@ export default async function DashboardLayout({
     const settings = await getSettings();
 
     return (
-        <div className="min-h-screen bg-cream md:flex">
+        <div className="min-h-screen bg-gray-50 md:flex">
             <Sidebar
                 brandName={settings.brandName}
                 logoUrl={settings.logoUrl}
@@ -40,3 +40,4 @@ export default async function DashboardLayout({
         </div>
     );
 }
+

@@ -239,19 +239,19 @@ export default function AccountForm({
 
     return (
         <div className="w-full max-w-6xl">
-            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-50">
                 {/* =====================================================
                     Header
                 ====================================================== */}
-                <header className="border-b border-orange-100 bg-gradient-to-r from-[#fffaf6] via-white to-orange-50/50 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+                <header className="border-b border-gray-200 bg-gradient-to-r from-[#f9fafb] via-white to-gray-100/50 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
                     <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                         <div className="flex min-w-0 items-center gap-3.5">
-                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-amber-200/70 bg-amber-50 text-lg font-bold text-amber-700 sm:h-14 sm:w-14 sm:text-xl">
+                            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-100 text-lg font-bold text-gray-700 sm:h-14 sm:w-14 sm:text-xl">
                                 {initials}
                             </div>
 
                             <div className="min-w-0">
-                                <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-amber-200/70 bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-amber-700">
+                                <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-700">
                                     <UserRound className="h-3 w-3" />
                                     Admin account
                                 </div>
@@ -270,13 +270,13 @@ export default function AccountForm({
                         <div className="flex flex-wrap items-center gap-2">
                             <Link
                                 href="/admin/admin-management"
-                                className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-3 py-2.5 text-xs font-semibold text-orange-700 shadow-sm transition-colors hover:border-orange-300 hover:bg-orange-50"
+                                className="inline-flex items-center gap-2 rounded-xl border border-gray-300 bg-white px-3 py-2.5 text-xs font-semibold text-gray-800 shadow-sm transition-colors hover:border-gray-400 hover:bg-gray-100"
                             >
                                 <UserRound className="h-4 w-4" />
                                 Admin management
                             </Link>
 
-                            <div className="flex w-fit items-center gap-2 rounded-xl border border-amber-200/70 bg-white px-3 py-2.5 shadow-sm">
+                            <div className="flex w-fit items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 shadow-sm">
                                 <ShieldCheck className="h-4 w-4 text-emerald-600" />
 
                                 <div>
@@ -374,7 +374,7 @@ export default function AccountForm({
                             </Field>
                         </div>
 
-                        <div className="flex justify-end border-t border-orange-100 pt-4">
+                        <div className="flex justify-end border-t border-gray-200 pt-4">
                             <button
                                 type="submit"
                                 disabled={isProfilePending}
@@ -488,16 +488,16 @@ export default function AccountForm({
                         </div>
 
                         {/* Password reset note */}
-                        <div className="rounded-lg border border-amber-200 bg-amber-50/60 px-3.5 py-3">
+                        <div className="rounded-xl border border-gray-300 bg-gray-50 px-3.5 py-3">
                             <div className="flex items-start gap-2.5">
-                                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
+                                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-gray-600" />
 
                                 <p className="text-xs leading-5 text-slate-600">
                                     Forgot your password?
                                     <span className="font-medium text-slate-700">
                                         {' '}
                                         Log out first, then use{' '}
-                                        <span className="font-semibold text-amber-700">
+                                        <span className="font-semibold text-gray-700">
                                             Forgot password
                                         </span>{' '}
                                         on the login page. We’ll send
@@ -507,7 +507,7 @@ export default function AccountForm({
                             </div>
                         </div>
 
-                        <div className="flex justify-end border-t border-orange-100 pt-4">
+                        <div className="flex justify-end border-t border-gray-200 pt-4">
                             <button
                                 type="submit"
                                 disabled={isPasswordPending}
@@ -558,9 +558,9 @@ export default function AccountForm({
                 {/* =====================================================
                     Footer
                 ====================================================== */}
-                <div className="border-t border-orange-100 bg-[#fffaf6] px-4 py-4 sm:px-6 lg:px-8">
+                <div className="border-t border-gray-200 bg-[#f9fafb] px-4 py-4 sm:px-6 lg:px-8">
                     <div className="flex items-start gap-2 text-xs leading-5 text-slate-500">
-                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+                        <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-gray-600" />
 
                         <span>
                             Your account settings are protected
@@ -579,10 +579,10 @@ export default function AccountForm({
 ============================================================ */
 
 const inputClass =
-    'block w-full rounded-xl border border-orange-100 bg-[#fffaf6] px-3 py-2.5 text-sm leading-5 text-slate-900 outline-none placeholder:text-slate-400 transition-all duration-200 hover:border-orange-200 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10';
+    'block w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-3 py-2.5 text-sm leading-5 text-slate-900 outline-none placeholder:text-slate-400 transition-all duration-200 hover:border-gray-300 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10';
 
 const buttonClass =
-    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold leading-5 text-white shadow-sm transition-all duration-200 hover:bg-orange-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:opacity-60';
+    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-button-primary px-5 py-2.5 text-sm font-semibold leading-5 text-button-primary-text shadow-sm transition-all duration-200 hover:bg-button-primary-hover hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-700/20 disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:opacity-60';
 
 function AccountSection({
     icon,
@@ -596,9 +596,9 @@ function AccountSection({
     children: ReactNode;
 }) {
     return (
-        <section className="grid gap-6 border-b border-orange-100 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:px-8">
+        <section className="grid gap-6 border-b border-gray-200 px-4 py-7 sm:px-6 sm:py-8 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:px-8">
             <div className="flex items-start gap-3">
-                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-amber-200/70 bg-amber-50 text-amber-700">
+                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-gray-100 text-gray-700">
                     {icon}
                 </div>
 
@@ -663,7 +663,7 @@ function SecurityItem({
     description: string;
 }) {
     return (
-        <div className="rounded-xl border border-orange-100 bg-[#fffaf6] p-3.5 transition-colors duration-200 hover:border-orange-200">
+        <div className="rounded-xl border border-gray-200 bg-[#f9fafb] p-3.5 transition-colors duration-200 hover:border-gray-300">
             <div className="flex items-start gap-3">
                 <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-emerald-50 text-emerald-600">
                     <CheckCircle2 className="h-3.5 w-3.5" />
@@ -708,3 +708,4 @@ function Spinner() {
         </svg>
     );
 }
+

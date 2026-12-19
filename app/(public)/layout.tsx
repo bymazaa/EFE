@@ -1,5 +1,4 @@
 import type { SiteSettingsDTO } from '@/services/settings.service';
-import { WhatsAppChat } from '@/app/components/home/WhatsAppChat';
 
 import { getSettings } from '@/services/settings.service';
 
@@ -7,9 +6,10 @@ import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
 import { PromoPopup } from '../components/home/PromoPopup';
 import { VisitorAnalyticsTracker } from '@/app/components/layout/VisitorAnalyticsTracker';
+import { FloatingCart } from '@/app/components/layout/FloatingCart';
 
 const DEFAULT_SETTINGS: SiteSettingsDTO = {
-    brandName: 'Quiet Flame Co.',
+    brandName: 'EFE Apparel',
     logoUrl: '',
     description:
         'Premium streetwear essentials, jackets, sweaters, and sweatshirts designed for modern everyday style.',
@@ -43,13 +43,14 @@ export default async function PublicLayout({ children }: { children: React.React
         <div className="flex min-h-screen flex-col bg-cream">
             <VisitorAnalyticsTracker />
             <Header brandName={settings.brandName} logoUrl={settings.logoUrl} />
+            <FloatingCart />
 
             <main className="flex-1">{children}</main>
 
             <PromoPopup />
 
-            <WhatsAppChat whatsappNumber={settings.social.whatsapp} />
             <Footer settings={settings} />
         </div>
     );
 }
+

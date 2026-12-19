@@ -11,3 +11,4 @@ export function Label({ className, children, ...props }: LabelHTMLAttributes<HTM
         </label>
     );
 }
+

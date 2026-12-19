@@ -54,7 +54,7 @@ export function CopyButton({
                     ? 'Copied'
                     : `Copy ${label}`
             }
-            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-orange-100 bg-orange-50 px-2.5 py-1.5 text-xs font-semibold text-orange-600 transition hover:border-orange-200 hover:bg-orange-100 disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex shrink-0 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-gray-100 px-2.5 py-1.5 text-xs font-semibold text-gray-700 transition hover:border-gray-300 hover:bg-gray-200 disabled:cursor-not-allowed disabled:opacity-50"
         >
             {copied ? (
                 <>

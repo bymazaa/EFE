@@ -87,7 +87,7 @@ export function DashboardDateFilter({
         (!from || !to || from <= to);
 
     return (
-        <div className="rounded-2xl border border-orange-100 bg-white p-3 shadow-2xl shadow-gray-50 sm:p-4">
+        <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-2xl shadow-gray-50 sm:p-4">
             <div className="flex flex-col gap-4 xl:flex-row xl:items-end xl:justify-between">
                 {/* =====================================================
                     Presets
@@ -95,7 +95,7 @@ export function DashboardDateFilter({
 
                 <div className="min-w-0">
                     <div className="mb-2.5 flex items-center gap-2">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-orange-50 text-orange-600">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gray-100 text-gray-700">
                             <CalendarDays className="h-4 w-4" />
                         </div>
 
@@ -126,8 +126,8 @@ export function DashboardDateFilter({
                                         className={[
                                             'inline-flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2 text-xs font-medium transition-all',
                                             isActive
-                                                ? 'border-orange-500 bg-orange-500 text-white shadow-sm'
-                                                : 'border-orange-100 bg-white text-chocolate-soft hover:border-orange-200 hover:bg-orange-50 hover:text-chocolate',
+                                                ? 'border-gray-700 bg-gray-700 text-white shadow-sm'
+                                                : 'border-gray-200 bg-white text-chocolate-soft hover:border-gray-300 hover:bg-gray-100 hover:text-chocolate',
                                         ].join(
                                             ' ',
                                         )}
@@ -180,7 +180,7 @@ export function DashboardDateFilter({
                                             .value,
                                     )
                                 }
-                                className="mt-1.5 block h-10 w-full rounded-lg border border-orange-100 bg-[#fffaf6] px-3 text-xs text-chocolate outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10"
+                                className="mt-1.5 block h-10 w-full rounded-lg border border-gray-200 bg-[#f9fafb] px-3 text-xs text-chocolate outline-none transition focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10"
                             />
                         </div>
 
@@ -209,7 +209,7 @@ export function DashboardDateFilter({
                                             .value,
                                     )
                                 }
-                                className="mt-1.5 block h-10 w-full rounded-lg border border-orange-100 bg-[#fffaf6] px-3 text-xs text-chocolate outline-none transition focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:opacity-70 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10"
+                                className="mt-1.5 block h-10 w-full rounded-lg border border-gray-200 bg-[#f9fafb] px-3 text-xs text-chocolate outline-none transition focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:opacity-70 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10"
                             />
 
                             {/* {!from ? (
@@ -239,7 +239,7 @@ export function DashboardDateFilter({
 
                         <Link
                             href="?range=7d"
-                            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-orange-100 bg-white px-3 text-xs font-medium text-chocolate-soft transition hover:border-orange-200 hover:bg-orange-50 hover:text-chocolate"
+                            className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-chocolate-soft transition hover:border-gray-300 hover:bg-gray-100 hover:text-chocolate"
                         >
                             <RotateCcw className="h-3.5 w-3.5" />
 

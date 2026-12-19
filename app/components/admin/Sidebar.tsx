@@ -210,14 +210,14 @@ export function Sidebar({
                                     ? 'justify-center px-0'
                                     : 'gap-3 px-3',
                                 active
-                                    ? 'bg-amber-100/70 text-amber-800 shadow-sm'
-                                    : 'text-slate-600 hover:bg-amber-50/70 hover:text-slate-900',
+                                    ? 'bg-gray-200 text-gray-900 shadow-sm'
+                                    : 'text-slate-600 hover:bg-gray-100 hover:text-slate-900',
                             )}
                         >
                             {/* Active indicator */}
                             <span
                                 className={cn(
-                                    'absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-amber-600 transition-opacity',
+                                    'absolute left-0 top-1/2 h-5 w-[3px] -translate-y-1/2 rounded-r-full bg-gray-600 transition-opacity',
                                     active
                                         ? 'opacity-100'
                                         : 'opacity-0',
@@ -228,8 +228,8 @@ export function Sidebar({
                                 className={cn(
                                     'h-[17px] w-[17px] shrink-0 transition-transform duration-200',
                                     active
-                                        ? 'text-amber-700'
-                                        : 'text-slate-500 group-hover:text-amber-700',
+                                        ? 'text-gray-700'
+                                        : 'text-slate-500 group-hover:text-gray-700',
                                     'group-hover:scale-105',
                                 )}
                                 strokeWidth={
@@ -259,9 +259,9 @@ export function Sidebar({
             {/* =====================================================
                 Mobile top bar
             ===================================================== */}
-            <div className="print:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-amber-200/60 bg-[#fffaf4]/95 px-4 backdrop-blur-md md:hidden">
+            <div className="print:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-gray-200 bg-gray-100/95 px-4 backdrop-blur-md md:hidden">
                 <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-amber-200 bg-white text-xs font-semibold text-amber-700 shadow-sm">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 shadow-sm">
                         {brandName
                             .trim()
                             .charAt(0)
@@ -277,7 +277,7 @@ export function Sidebar({
                     type="button"
                     onClick={() => setIsOpen(true)}
                     aria-label="Open menu"
-                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200/70 bg-white text-slate-600 transition-all hover:border-amber-300 hover:text-amber-700 active:scale-95"
+                    className="flex h-9 w-9 items-center justify-center rounded-lg border border-gray-200/70 bg-white text-slate-600 transition-all hover:border-gray-300 hover:text-gray-700 active:scale-95"
                 >
                     <Menu
                         className="h-[17px] w-[17px]"
@@ -305,7 +305,7 @@ export function Sidebar({
             ===================================================== */}
             <aside
                 className={cn(
-                    'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-amber-200/60 bg-[#fffaf4] transition-all duration-300 ease-in-out',
+                    'fixed inset-y-0 left-0 z-50 flex flex-col border-r border-gray-200 bg-gray-100 transition-all duration-300 ease-in-out',
                     isCollapsed
                         ? 'w-[68px]'
                         : 'w-[218px]',
@@ -320,7 +320,7 @@ export function Sidebar({
                 ================================================= */}
                 <div
                     className={cn(
-                        'flex h-[68px] shrink-0 items-center border-b border-amber-100',
+                        'flex h-[68px] shrink-0 items-center border-b border-gray-200',
                         isCollapsed
                             ? 'justify-center px-2'
                             : 'justify-between px-3.5',
@@ -339,7 +339,7 @@ export function Sidebar({
                         className="flex min-w-0 items-center gap-2.5"
                     >
                         {logoUrl ? (
-                            <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-orange-100 bg-white shadow-sm">
+                            <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm">
                                 <Image
                                     src={logoUrl}
                                     alt={brandName}
@@ -370,7 +370,7 @@ export function Sidebar({
                             setIsOpen(false)
                         }
                         aria-label="Close menu"
-                        className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-amber-50 hover:text-amber-700 md:hidden"
+                        className="flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition-colors hover:bg-gray-100 hover:text-gray-700 md:hidden"
                     >
                         <X
                             className="h-4 w-4"
@@ -395,7 +395,7 @@ export function Sidebar({
                 {/* =================================================
                     Desktop collapse toggle
                 ================================================= */}
-                <div className="hidden border-t border-amber-100 px-2.5 py-2.5 md:block">
+                <div className="hidden border-t border-gray-200 px-2.5 py-2.5 md:block">
                     <button
                         type="button"
                         onClick={() =>
@@ -414,7 +414,7 @@ export function Sidebar({
                                 : 'Collapse sidebar (Ctrl+B)'
                         }
                         className={cn(
-                            'flex h-9 w-full items-center rounded-lg text-slate-500 transition-all duration-200 hover:bg-amber-50 hover:text-amber-700',
+                            'flex h-9 w-full items-center rounded-lg text-slate-500 transition-all duration-200 hover:bg-gray-100 hover:text-gray-700',
                             isCollapsed
                                 ? 'justify-center'
                                 : 'gap-2.5 px-3',
@@ -443,7 +443,7 @@ export function Sidebar({
                 {/* =================================================
                     User
                 ================================================= */}
-                <div className="border-t border-amber-100 px-2.5 py-3">
+                <div className="border-t border-gray-200 px-2.5 py-3">
                     <div
                         className={cn(
                             'flex items-center rounded-lg',
@@ -458,7 +458,7 @@ export function Sidebar({
                                     ? adminName
                                     : undefined
                             }
-                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-amber-100 text-[11px] font-semibold text-amber-800"
+                            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-gray-200 text-[11px] font-semibold text-gray-800"
                         >
                             {initials}
                         </div>
@@ -500,7 +500,7 @@ export function Sidebar({
                                     : undefined
                             }
                             className={cn(
-                                'flex h-9 items-center rounded-lg text-[12px] font-medium text-slate-500 transition-all duration-200 hover:bg-amber-50 hover:text-amber-700',
+                                'flex h-9 items-center rounded-lg text-[12px] font-medium text-slate-500 transition-all duration-200 hover:bg-gray-100 hover:text-gray-700',
                                 isCollapsed
                                     ? 'w-9 justify-center'
                                     : 'px-3',
@@ -525,3 +525,5 @@ export function Sidebar({
         </>
     );
 }
+
+

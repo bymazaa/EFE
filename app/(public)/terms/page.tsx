@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    title: `Terms & Conditions | ${SITE_CONTACT.brandName}`,
+    title: 'Terms & Conditions',
     description: `The terms that apply when you order streetwear products from ${SITE_CONTACT.brandName}.`,
     alternates: { canonical: '/terms' },
 };
@@ -158,7 +158,7 @@ export default function TermsPage() {
                         <span className="text-[#B0703A]">Email: </span>
                         <a
                             href={`mailto:${SITE_CONTACT.email}`}
-                            className="text-[#E8751A] underline underline-offset-2"
+                            className="text-[#374151] underline underline-offset-2"
                         >
                             {SITE_CONTACT.email}
                         </a>
@@ -184,7 +184,7 @@ export default function TermsPage() {
                     See also our{' '}
                     <Link
                         href="/privacy-policy"
-                        className="text-[#E8751A] underline underline-offset-2"
+                        className="text-[#374151] underline underline-offset-2"
                     >
                         Privacy Policy
                     </Link>
@@ -194,3 +194,4 @@ export default function TermsPage() {
         </LegalLayout>
     );
 }
+

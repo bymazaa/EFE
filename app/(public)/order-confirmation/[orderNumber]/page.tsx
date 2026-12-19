@@ -46,10 +46,10 @@ export default async function OrderConfirmationPage({
 
     if (!order) {
         return (
-            <main className="min-h-screen bg-[#fff8f2]">
+            <main className="min-h-screen bg-[#f9fafb]">
                 <div className="mx-auto max-w-2xl px-4 py-16 sm:px-6">
-                    <div className="rounded-3xl border border-orange-100 bg-white p-8 text-center shadow-2xl shadow-gray-50">
-                        <Package className="mx-auto h-12 w-12 text-orange-500" />
+                    <div className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-2xl shadow-gray-50">
+                        <Package className="mx-auto h-12 w-12 text-gray-700" />
 
                         <h1 className="mt-5 font-serif text-3xl font-bold text-[#3b2419]">
                             Order Not Found
@@ -62,7 +62,7 @@ export default async function OrderConfirmationPage({
 
                         <Link
                             href="/products"
-                            className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-2xl bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
+                            className="mt-6 inline-flex cursor-pointer items-center justify-center rounded-2xl bg-gray-700 px-5 py-3 font-semibold text-white transition hover:bg-gray-700"
                         >
                             Continue Shopping
                         </Link>
@@ -77,7 +77,7 @@ export default async function OrderConfirmationPage({
     ========================================================== */
 
     return (
-        <main className="min-h-screen bg-[#fff8f2]">
+        <main className="min-h-screen bg-[#f9fafb]">
             <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 sm:py-14">
                 {/* ==================================================
                     Success Header
@@ -98,7 +98,7 @@ export default async function OrderConfirmationPage({
                         processing it shortly.
                     </p>
 
-                    <div className="mt-5 inline-flex items-center rounded-full border border-orange-100 bg-white px-5 py-2 text-sm shadow-sm">
+                    <div className="mt-5 inline-flex items-center rounded-full border border-gray-200 bg-white px-5 py-2 text-sm shadow-sm">
                         <span className="text-gray-500">
                             Order
                         </span>
@@ -119,7 +119,7 @@ export default async function OrderConfirmationPage({
                             Customer Information
                         ================================================== */}
 
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                             <h2 className="font-serif text-xl font-bold text-[#3b2419]">
                                 Customer Information
                             </h2>
@@ -128,7 +128,7 @@ export default async function OrderConfirmationPage({
                                 {/* Name */}
 
                                 <div className="flex items-start gap-3">
-                                    <Package className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+                                    <Package className="mt-0.5 h-4 w-4 shrink-0 text-gray-700" />
 
                                     <div className="min-w-0">
                                         <p className="text-xs text-gray-400">
@@ -144,7 +144,7 @@ export default async function OrderConfirmationPage({
                                 {/* Email */}
 
                                 <div className="flex items-start gap-3">
-                                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+                                    <Mail className="mt-0.5 h-4 w-4 shrink-0 text-gray-700" />
 
                                     <div className="min-w-0">
                                         <p className="text-xs text-gray-400">
@@ -164,7 +164,7 @@ export default async function OrderConfirmationPage({
                                 {/* Phone */}
 
                                 <div className="flex items-start gap-3">
-                                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+                                    <Phone className="mt-0.5 h-4 w-4 shrink-0 text-gray-700" />
 
                                     <div>
                                         <p className="text-xs text-gray-400">
@@ -187,13 +187,13 @@ export default async function OrderConfirmationPage({
                             Shipping Address
                         ================================================== */}
 
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                             <h2 className="font-serif text-xl font-bold text-[#3b2419]">
                                 Shipping Address
                             </h2>
 
                             <div className="mt-5 flex gap-3">
-                                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-orange-500" />
+                                <MapPin className="mt-0.5 h-5 w-5 shrink-0 text-gray-700" />
 
                                 <div className="text-sm leading-6 text-gray-600">
                                     <p className="font-medium text-gray-800">
@@ -241,7 +241,7 @@ export default async function OrderConfirmationPage({
                             Order Items
                         ================================================== */}
 
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="flex items-center justify-between gap-4">
                                 <div>
                                     <h2 className="font-serif text-xl font-bold text-[#3b2419]">
@@ -259,7 +259,7 @@ export default async function OrderConfirmationPage({
                                 </div>
                             </div>
 
-                            <div className="mt-5 divide-y divide-orange-100">
+                            <div className="mt-5 divide-y divide-gray-200">
                                 {order.items.map(
                                     (item) => (
                                         <div
@@ -268,7 +268,7 @@ export default async function OrderConfirmationPage({
                                         >
                                             {/* Product image */}
 
-                                            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#fff7f0] sm:h-20 sm:w-20">
+                                            <div className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-[#f9fafb] sm:h-20 sm:w-20">
                                                 {item.productImage ? (
                                                     <img
                                                         src={
@@ -280,7 +280,7 @@ export default async function OrderConfirmationPage({
                                                         className="h-full w-full object-cover"
                                                     />
                                                 ) : (
-                                                    <Package className="h-5 w-5 text-orange-300" />
+                                                    <Package className="h-5 w-5 text-gray-400" />
                                                 )}
                                             </div>
 
@@ -348,7 +348,7 @@ export default async function OrderConfirmationPage({
                     ================================================== */}
 
                     <div className="lg:sticky lg:top-24 lg:self-start">
-                        <section className="rounded-3xl border border-orange-100 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
+                        <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                             <h2 className="font-serif text-xl font-bold text-[#3b2419]">
                                 Order Summary
                             </h2>
@@ -409,7 +409,7 @@ export default async function OrderConfirmationPage({
 
                             {/* Divider */}
 
-                            <div className="my-5 border-t border-orange-100" />
+                            <div className="my-5 border-t border-gray-200" />
 
                             {/* Total */}
 
@@ -428,7 +428,7 @@ export default async function OrderConfirmationPage({
 
                             {/* Order meta */}
 
-                            <div className="mt-6 space-y-3 rounded-2xl bg-[#fff8f2] p-4 text-sm">
+                            <div className="mt-6 space-y-3 rounded-2xl bg-[#f9fafb] p-4 text-sm">
                                 <div className="flex items-start justify-between gap-4">
                                     <span className="text-gray-500">
                                         Order Status
@@ -468,7 +468,7 @@ export default async function OrderConfirmationPage({
 
                             <Link
                                 href="/products"
-                                className="mt-6 flex w-full cursor-pointer items-center justify-center rounded-2xl bg-orange-500 px-5 py-3 font-semibold text-white transition hover:bg-orange-600"
+                                className="mt-6 flex w-full cursor-pointer items-center justify-center rounded-2xl bg-gray-700 px-5 py-3 font-semibold text-white transition hover:bg-gray-700"
                             >
                                 Continue Shopping
                             </Link>
@@ -477,7 +477,7 @@ export default async function OrderConfirmationPage({
 
                             <Link
                                 href="/order-status"
-                                className="mt-2 flex w-full cursor-pointer items-center justify-center rounded-2xl border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-[#3b2419] transition hover:border-orange-300 hover:bg-orange-50"
+                                className="mt-2 flex w-full cursor-pointer items-center justify-center rounded-2xl border border-gray-300 bg-white px-5 py-3 text-sm font-semibold text-[#3b2419] transition hover:border-gray-400 hover:bg-gray-100"
                             >
                                 Track Order
                             </Link>

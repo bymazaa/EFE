@@ -30,8 +30,8 @@ export function ProductGallery({
         <div className="space-y-4">
             {/* Main Image */}
 
-            <div className="relative overflow-hidden rounded-3xl border border-orange-100 bg-white p-2 shadow-2xl shadow-gray-50">
-                <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-[#fff7f0]">
+            <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-50">
+                <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-[#f9fafb]">
                     {activeImage ? (
                         <ProductImageZoom
                             src={activeImage}
@@ -44,7 +44,7 @@ export function ProductGallery({
                         />
                     ) : (
                         <div className="flex h-full w-full flex-col items-center justify-center text-center">
-                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-orange-300 shadow-2xl shadow-gray-50">
+                            <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-gray-400 shadow-2xl shadow-gray-50">
                                 <ImageIcon
                                     className="h-7 w-7"
                                     strokeWidth={1.5}
@@ -96,8 +96,8 @@ export function ProductGallery({
                                     className={cn(
                                         'group relative h-20 w-20 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 bg-white shadow-2xl shadow-gray-50 transition-all duration-200',
                                         isActive
-                                            ? 'border-orange-500 ring-4 ring-orange-100'
-                                            : 'border-orange-100 hover:border-orange-300',
+                                            ? 'border-gray-700 ring-4 ring-gray-200'
+                                            : 'border-gray-200 hover:border-gray-400',
                                     )}
                                 >
                                     <Image

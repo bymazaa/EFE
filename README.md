@@ -117,7 +117,7 @@ Brand reference: [EFE Apparel](https://www.efeapparel.net/) — modern streetwea
 * Node.js 20+
 * pnpm
 * MongoDB Atlas cluster
-* Geoapify API key
+* Optional Geoapify API key for address suggestions
 
 ### 1. Install dependencies
 
@@ -133,46 +133,17 @@ Copy the example environment file:
 cp .env.example .env.local
 ```
 
-Then configure:
-
-```env
-MONGODB_URI=
-
-AUTH_SECRET=
-
-SEED_ADMIN_EMAIL=
-SEED_ADMIN_PASSWORD=
-
-GEOAPIFY_API_KEY=
-
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-
-# Future payment integration
-PAYPAL_CLIENT_ID=
-PAYPAL_CLIENT_SECRET=
-```
-
-Generate a secure `AUTH_SECRET`:
+Fill the required values in `.env.local`. Generate private secrets:
 
 ```bash
 openssl rand -base64 32
 ```
 
+Use a separate random value for `SETUP_SECRET`. Optional keys enable Geoapify address suggestions, Resend emails, and PayPal checkout.
+
 > ⚠️ Never commit `.env.local`. Never expose your MongoDB URI, authentication secret, or API keys publicly.
 
-### 3. Seed the database
-
-Creates:
-
-* Initial admin account
-* Sample apparel products
-* Default site settings
-
-```bash
-pnpm seed
-```
-
-### 4. Run the development server
+### 3. Run the development server
 
 ```bash
 pnpm dev
@@ -190,6 +161,8 @@ Admin:
 http://localhost:3000/admin
 ```
 
+When the database has no super administrator, the homepage redirects to `/setup`. Enter `SETUP_SECRET`, create the first administrator, and configure the store profile. The setup screen locks after the first super administrator is created.
+
 ---
 
 ## 📜 Scripts
@@ -200,7 +173,6 @@ http://localhost:3000/admin
 | `pnpm build` | Create production build                 |
 | `pnpm start` | Run production build                    |
 | `pnpm lint`  | Run ESLint                              |
-| `pnpm seed`  | Seed admin, products, and site settings |
 
 ---
 
@@ -210,6 +182,7 @@ http://localhost:3000/admin
 
 ```text
 /                                  Home
+/setup                             Initial store setup when no super admin exists
 /products                          All active products
 /products/[slug]                   Product details
 /cart                              Shopping cart
@@ -371,9 +344,9 @@ src/
 └── proxy.ts
     Admin route protection and request-level session gate
 
-scripts/
+app/setup/
 
-└── seed.ts
+└── First-run super admin and store setup
 ```
 
 ### Architecture Rule
@@ -602,13 +575,9 @@ Configure all production environment variables in Vercel.
 NEXT_PUBLIC_SITE_URL=https://www.efeapparel.net
 ```
 
-### 6. Seed the production database
+### 6. Complete the first-run setup
 
-Run the seed process once against the production database if required:
-
-```bash
-pnpm seed
-```
+Set `SETUP_SECRET` in the production environment, deploy, then visit the site and complete the `/setup` wizard. Store settings and the first super administrator are created there; no seed command is needed.
 
 ### 7. Connect the domain
 

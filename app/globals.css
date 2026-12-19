@@ -1,36 +1,43 @@
 @import "tailwindcss";
 
 /*
- * Design tokens for Quiet Flame.
+ * Design tokens for EFE Apparel.
  * Tailwind v4 (CSS-first). If this project uses Tailwind v3 instead,
  * move these values into tailwind.config.ts under theme.extend — see the
  * note at the bottom of this file.
  *
- * Palette intent: warm, restrained, professional. One accent color
- * (burnt orange) used sparingly for actions and emphasis only — not for
- * backgrounds, not repeated on every element. Everything else is neutral
- * warm cream/chocolate so the products (and their photos) stay the focus.
+ * Palette intent: clean, restrained, and neutral. Primary actions use
+ * charcoal; surfaces and borders use light gray.
  */
 @theme {
   /* ---- Brand colors ---- */
-  --color-cream: #fff8f0; /* page background */
+  --color-cream: #f9fafb; /* page background */
   --color-surface: #ffffff; /* cards, panels, inputs */
-  --color-surface-muted: #fbf0e4; /* subtle alternate section background */
+  --color-surface-muted: #f3f4f6; /* subtle alternate section background */
 
-  --color-chocolate: #3b2314; /* headings, primary text */
-  --color-chocolate-soft: #6b4a35; /* body text, secondary copy */
-  --color-chocolate-muted: #b0703a; /* eyebrows, quiet accents, placeholders */
+  --color-chocolate: #292524; /* headings, primary text */
+  --color-chocolate-soft: #57534e; /* body text, secondary copy */
+  --color-chocolate-muted: #78716c; /* secondary labels and placeholders */
 
-  --color-primary: #e8751a; /* buttons, links, active states */
-  --color-primary-dark: #c85f0f; /* hover/pressed */
-  --color-primary-soft: #fdeada; /* tinted backgrounds behind the accent, badges */
+  --color-primary: #374151; /* buttons, links, active states */
+  --color-primary-dark: #1f2937; /* hover/pressed */
+  --color-primary-soft: #f3f4f6; /* tinted backgrounds behind the accent, badges */
 
-  --color-border: #eadbcb; /* hairlines, dividers, input borders */
-  --color-border-strong: #ddc7ab; /* borders that need slightly more contrast */
+  /* ---- Primary action buttons (change here to retheme app CTAs) ---- */
+  --color-button-primary: #292524;
+  --color-button-primary-hover: #1c1917;
+  --color-button-primary-disabled: #a8a29e;
+  --color-button-primary-text: #ffffff;
+  --color-button-light: #f3f4f6;
+  --color-button-light-hover: #e5e7eb;
+  --color-button-light-text: #292524;
+
+  --color-border: #e5e7eb; /* hairlines, dividers, input borders */
+  --color-border-strong: #d1d5db; /* borders that need slightly more contrast */
 
   /* ---- Status colors (admin badges: order & payment status) ---- */
-  --color-status-pending: #b0703a;
-  --color-status-pending-bg: #fbf0e4;
+  --color-status-pending: #6b7280;
+  --color-status-pending-bg: #f3f4f6;
   --color-status-confirmed: #2f5d9c;
   --color-status-confirmed-bg: #e8f0fb;
   --color-status-delivered: #2f7a4f;
@@ -126,3 +133,4 @@ body {
         page-break-after: auto;
     }
 }
+

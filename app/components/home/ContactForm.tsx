@@ -82,7 +82,7 @@ export function ContactForm() {
                     autoComplete="name"
                     required
                     disabled={isPending}
-                    className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-4 focus:ring-gray-200 disabled:cursor-not-allowed disabled:opacity-60"
                 />
             </div>
 
@@ -103,7 +103,7 @@ export function ContactForm() {
                     autoComplete="email"
                     required
                     disabled={isPending}
-                    className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-4 focus:ring-gray-200 disabled:cursor-not-allowed disabled:opacity-60"
                 />
             </div>
 
@@ -123,7 +123,7 @@ export function ContactForm() {
                     placeholder="How can we help?"
                     required
                     disabled={isPending}
-                    className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-4 focus:ring-gray-200 disabled:cursor-not-allowed disabled:opacity-60"
                 />
             </div>
 
@@ -150,7 +150,7 @@ export function ContactForm() {
                     required
                     maxLength={2000}
                     disabled={isPending}
-                    className="w-full resize-none rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm leading-6 text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-orange-400 focus:ring-4 focus:ring-orange-100 disabled:cursor-not-allowed disabled:opacity-60"
+                    className="w-full resize-none rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm leading-6 text-gray-900 shadow-2xl shadow-gray-50 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:ring-4 focus:ring-gray-200 disabled:cursor-not-allowed disabled:opacity-60"
                 />
             </div>
 
@@ -158,7 +158,7 @@ export function ContactForm() {
             <button
                 type="submit"
                 disabled={isPending}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-100 transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-button-primary px-6 py-3.5 text-sm font-bold text-button-primary-text shadow-lg shadow-gray-200 transition hover:bg-button-primary-hover disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:opacity-60"
             >
                 {isPending
                     ? 'Sending...'
@@ -174,3 +174,4 @@ export function ContactForm() {
         </form>
     );
 }
+

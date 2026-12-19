@@ -177,7 +177,7 @@ export default async function AdminDashboardPage({
             <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div className="min-w-0">
                     <div className="mb-2 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-amber-700">
-                        <span className="h-1.5 w-1.5 rounded-full bg-amber-500" />
+                        <span className="h-1.5 w-1.5 rounded-full bg-gray-500" />
 
                         Store Overview
                     </div>
@@ -192,8 +192,8 @@ export default async function AdminDashboardPage({
                     </p>
                 </div>
 
-                <div className="flex items-center gap-2 self-start rounded-full border border-orange-100 bg-white px-3.5 py-2 shadow-2xl shadow-gray-100 sm:self-auto">
-                    <span className="h-2 w-2 rounded-full bg-emerald-500" />
+                <div className="flex items-center gap-2 self-start rounded-full border border-gray-200 bg-white px-3.5 py-2 shadow-2xl shadow-gray-100 sm:self-auto">
+                    <span className="h-2 w-2 rounded-full bg-gray-500" />
 
                     <span className="text-xs font-medium text-chocolate-soft">
                         Store activity
@@ -223,7 +223,7 @@ export default async function AdminDashboardPage({
                 Active Period
             ===================================================== */}
 
-            <div className="rounded-xl border border-orange-100 bg-[#fffaf6] px-4 py-3">
+            <div className="rounded-xl border border-gray-200 bg-gray-100 px-4 py-3">
                 <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
                     <p className="text-xs font-medium text-chocolate-soft">
                         Showing metrics for{' '}
@@ -240,13 +240,13 @@ export default async function AdminDashboardPage({
                 </div>
             </div>
 
-            <section className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
-                <div className="flex flex-col gap-3 border-b border-orange-100 bg-gradient-to-r from-[#fffaf6] to-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+            <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
+                <div className="flex flex-col gap-3 border-b border-gray-200 bg-gradient-to-r from-gray-100 to-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                     <div>
                         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700">Store analytics</p>
                         <h2 className="mt-1 font-serif text-xl font-bold text-chocolate">Order status overview</h2>
                     </div>
-                    <span className="w-fit rounded-full border border-orange-100 bg-white px-3 py-1.5 text-[11px] font-semibold text-chocolate-soft">Updated during {summary.range.label.toLowerCase()}</span>
+                    <span className="w-fit rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-chocolate-soft">Updated during {summary.range.label.toLowerCase()}</span>
                 </div>
 
                 <div className="grid gap-7 p-5 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] md:items-center">
@@ -257,7 +257,7 @@ export default async function AdminDashboardPage({
                             role="img"
                             aria-label={`Order status distribution for ${summary.range.label}`}
                         >
-                            <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-orange-50 bg-white shadow-inner">
+                            <div className="flex h-full w-full flex-col items-center justify-center rounded-full border border-gray-100 bg-white shadow-inner">
                                 <span className="text-3xl font-bold tracking-tight text-chocolate">{statusAnalytics.total.toLocaleString()}</span>
                                 <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.14em] text-chocolate-muted">Orders updated</span>
                             </div>
@@ -300,7 +300,7 @@ export default async function AdminDashboardPage({
 
             <section className="space-y-3">
                 <div className="flex items-center gap-3">
-                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-amber-50 text-amber-700">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-100 text-gray-700">
                         <ShoppingBag
                             className="h-4.5 w-4.5"
                             strokeWidth={1.8}
@@ -513,3 +513,4 @@ export default async function AdminDashboardPage({
         </div>
     );
 }
+

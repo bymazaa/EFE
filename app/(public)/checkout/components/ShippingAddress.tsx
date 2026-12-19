@@ -96,10 +96,10 @@ type GeoapifyResponse = {
  */
 
 const inputClass = (error?: string) =>
-    `w-full rounded-2xl border bg-[#fffaf6] px-4 py-3 text-sm text-[#3b2419] outline-none transition placeholder:text-gray-400 sm:text-base ${
+    `w-full rounded-2xl border bg-[#f9fafb] px-4 py-3 text-sm text-[#3b2419] outline-none transition placeholder:text-gray-400 sm:text-base ${
         error
             ? 'border-red-300 focus:border-red-400 focus:ring-4 focus:ring-red-100'
-            : 'border-orange-100 focus:border-orange-400 focus:ring-4 focus:ring-orange-100'
+            : 'border-gray-200 focus:border-gray-500 focus:ring-4 focus:ring-gray-200'
     }`;
 
 /*
@@ -913,7 +913,7 @@ export function ShippingAddress({
      */
 
     return (
-        <section className="w-full rounded-3xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+        <section className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
 
             {/* =================================================
                 Header
@@ -1012,7 +1012,7 @@ export function ShippingAddress({
 
                         <div className="pointer-events-none absolute right-3 top-1/2 z-10 -translate-y-1/2">
                             {suggestionsLoading ? (
-                                <Loader2 className="h-4 w-4 animate-spin text-orange-500" />
+                                <Loader2 className="h-4 w-4 animate-spin text-gray-700" />
                             ) : (
                                 <Search className="h-4 w-4 text-gray-400" />
                             )}
@@ -1028,13 +1028,13 @@ export function ShippingAddress({
                             <div
                                 id="shipping-address-suggestions"
                                 role="listbox"
-                                className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-200/50"
+                                className="absolute left-0 right-0 top-[calc(100%+0.5rem)] z-50 overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-200/50"
                             >
 
                                 {/* Header */}
 
-                                <div className="border-b border-orange-50 px-4 py-2.5">
-                                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-orange-600">
+                                <div className="border-b border-gray-100 px-4 py-2.5">
+                                    <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-700">
                                         Address Suggestions
                                     </p>
                                 </div>
@@ -1108,14 +1108,14 @@ export function ShippingAddress({
                                                     }
                                                     className={`flex w-full min-w-0 items-start gap-3 px-4 py-3 text-left transition ${
                                                         isHighlighted
-                                                            ? 'bg-orange-50'
-                                                            : 'hover:bg-orange-50/60'
+                                                            ? 'bg-gray-100'
+                                                            : 'hover:bg-gray-100/60'
                                                     }`}
                                                 >
 
                                                     {/* Icon */}
 
-                                                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-500">
+                                                    <div className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
                                                         <MapPin className="h-4 w-4" />
                                                     </div>
 
@@ -1142,7 +1142,7 @@ export function ShippingAddress({
                                                     {/* Check */}
 
                                                     {isHighlighted ? (
-                                                        <Check className="mt-1 h-4 w-4 shrink-0 text-orange-500" />
+                                                        <Check className="mt-1 h-4 w-4 shrink-0 text-gray-700" />
                                                     ) : null}
 
                                                 </button>
@@ -1154,7 +1154,7 @@ export function ShippingAddress({
 
                                 {/* Attribution */}
 
-                                <div className="border-t border-orange-50 bg-[#fffaf6] px-4 py-2">
+                                <div className="border-t border-gray-100 bg-[#f9fafb] px-4 py-2">
                                     <p className="text-[10px] text-gray-400">
                                         Powered by
                                         Geoapify
@@ -1371,8 +1371,8 @@ export function ShippingAddress({
                 Helper
             ===================================================== */}
 
-            <div className="mt-5 flex items-start gap-2 rounded-2xl border border-orange-100 bg-orange-50/60 px-3.5 py-3">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-orange-500" />
+            <div className="mt-5 flex items-start gap-2 rounded-2xl border border-gray-200 bg-gray-100/60 px-3.5 py-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-gray-700" />
 
                 <p className="text-xs leading-5 text-gray-500">
                     Start typing at least 3 characters
@@ -1398,3 +1398,4 @@ export function ShippingAddress({
         </section>
     );
 }
+

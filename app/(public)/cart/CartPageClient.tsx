@@ -568,8 +568,8 @@ export default function CartPageClient() {
         return (
             <main className="min-h-[70vh]">
                 <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center px-4 py-16 sm:px-6">
-                    <div className="w-full rounded-[2rem] border border-orange-100 bg-gray-50 px-6 py-14 text-center shadow-2xl shadow-gray-50 sm:px-10">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                    <div className="w-full rounded-[2rem] border border-gray-200 bg-gray-50 px-6 py-14 text-center shadow-2xl shadow-gray-50 sm:px-10">
+                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                             <ShoppingBag
                                 className="h-7 w-7"
                                 strokeWidth={1.6}
@@ -590,7 +590,7 @@ export default function CartPageClient() {
 
                         <Link
                             href="/products"
-                            className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-orange-500 px-6 py-3.5 text-sm font-bold text-white shadow-lg shadow-orange-100 transition hover:bg-orange-600"
+                            className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-button-primary px-6 py-3.5 text-sm font-bold text-button-primary-text shadow-lg shadow-gray-200 transition hover:bg-button-primary-hover"
                         >
                             Explore {categoryName}
 
@@ -607,7 +607,7 @@ export default function CartPageClient() {
     ====================================================================== */
 
     return (
-        <main className="min-h-screen bg-[#fff8f2] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+        <main className="min-h-screen bg-[#f9fafb] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <div className="mx-auto max-w-7xl">
                 {/* ==========================================================
                     Header
@@ -616,7 +616,7 @@ export default function CartPageClient() {
                 <div className="mb-8">
                     <Link
                         href="/products"
-                        className="mb-4 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-chocolate-soft transition hover:text-orange-600"
+                        className="mb-4 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-chocolate-soft transition hover:text-gray-700"
                     >
                         <ArrowLeft className="h-4 w-4" />
 
@@ -625,7 +625,7 @@ export default function CartPageClient() {
 
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                         <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                            <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                                 Shopping Cart
                             </p>
 
@@ -692,8 +692,8 @@ export default function CartPageClient() {
                 ========================================================== */}
 
                 {validation.loading ? (
-                    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-orange-100 bg-gray-50 px-5 py-4 text-sm text-chocolate-soft shadow-2xl shadow-gray-50">
-                        <RefreshCw className="h-4 w-4 animate-spin text-orange-500" />
+                    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-5 py-4 text-sm text-chocolate-soft shadow-2xl shadow-gray-50">
+                        <RefreshCw className="h-4 w-4 animate-spin text-gray-700" />
 
                         Checking latest product
                         prices and availability...
@@ -789,8 +789,8 @@ export default function CartPageClient() {
                         currentValidatedItems.length ===
                             0 &&
                         items.length > 0 ? (
-                            <div className="rounded-3xl border border-orange-100 bg-gray-50 px-6 py-16 text-center shadow-2xl shadow-gray-50">
-                                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                            <div className="rounded-3xl border border-gray-200 bg-gray-50 px-6 py-16 text-center shadow-2xl shadow-gray-50">
+                                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                     <ShoppingBag className="h-6 w-6" />
                                 </div>
 
@@ -807,7 +807,7 @@ export default function CartPageClient() {
 
                                 <Link
                                     href="/products"
-                                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-orange-500 px-5 py-3 text-sm font-bold text-white transition hover:bg-orange-600"
+                                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-button-primary px-5 py-3 text-sm font-bold text-button-primary-text transition hover:bg-button-primary-hover"
                                 >
                                     Shop {categoryName}
 
@@ -822,13 +822,13 @@ export default function CartPageClient() {
                     ====================================================== */}
 
                     <aside className="lg:sticky lg:top-24 lg:self-start">
-                        <div className="rounded-3xl border border-orange-100 bg-gray-50 p-6 shadow-2xl shadow-gray-50">
+                        <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6 shadow-2xl shadow-gray-50">
                             {/* ------------------------------------------------
                                 Summary Header
                             ------------------------------------------------ */}
 
                             <div className="mb-6">
-                                <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange-600">
+                                <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-700">
                                     Order Summary
                                 </p>
 
@@ -872,7 +872,7 @@ export default function CartPageClient() {
 
                                 {/* Total */}
 
-                                <div className="border-t border-orange-100 pt-4">
+                                <div className="border-t border-gray-200 pt-4">
                                     <div className="flex items-end justify-between">
                                         <div>
                                             <p className="text-xs font-medium uppercase tracking-wide text-chocolate-muted">
@@ -937,7 +937,7 @@ export default function CartPageClient() {
                                 }}
                                 className={`mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold shadow-lg transition ${
                                     canCheckout
-                                        ? 'cursor-pointer bg-orange-500 text-white shadow-orange-100 hover:bg-orange-600'
+                                        ? 'cursor-pointer bg-button-primary text-button-primary-text shadow-gray-200 hover:bg-button-primary-hover'
                                         : 'cursor-not-allowed bg-gray-100 text-gray-400 shadow-none'
                                 }`}
                             >
@@ -1013,7 +1013,7 @@ function CartItemCard({
             className={`rounded-3xl border bg-gray-50 p-4 shadow-2xl shadow-gray-50 sm:p-5 ${
                 unavailable
                     ? 'border-amber-200'
-                    : 'border-orange-100'
+                    : 'border-gray-200'
             }`}
         >
             {/* ==========================================================
@@ -1067,7 +1067,7 @@ function CartItemCard({
                     href={`/products/${item.slug}`}
                     className="shrink-0 cursor-pointer"
                 >
-                    <div className="relative h-24 w-24 overflow-hidden rounded-2xl border border-orange-100 bg-[#fff7f0] sm:h-28 sm:w-28">
+                    <div className="relative h-24 w-24 overflow-hidden rounded-2xl border border-gray-200 bg-[#f9fafb] sm:h-28 sm:w-28">
                         {item.image ? (
                             <Image
                                 src={item.image}
@@ -1136,7 +1136,7 @@ function CartItemCard({
                             <span
                                 className={`text-[11px] font-medium ${
                                     showLowStock
-                                        ? 'text-orange-600'
+                                        ? 'text-gray-700'
                                         : 'text-emerald-600'
                                 }`}
                             >
@@ -1165,7 +1165,7 @@ function CartItemCard({
                                 )}
                             </span>
 
-                            <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-600">
+                            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-700">
                                 Sale
                             </span>
                         </div>
@@ -1189,7 +1189,7 @@ function CartItemCard({
                                 Quantity
                             </p>
 
-                            <div className="inline-flex items-center rounded-xl border border-orange-100 bg-[#fffaf6]">
+                            <div className="inline-flex items-center rounded-xl border border-gray-200 bg-[#f9fafb]">
                                 {/* Decrease */}
 
                                 <button
@@ -1201,7 +1201,7 @@ function CartItemCard({
                                         item.quantity <=
                                         1
                                     }
-                                    className="flex h-8 w-8 cursor-pointer items-center justify-center text-chocolate-soft transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="flex h-8 w-8 cursor-pointer items-center justify-center text-chocolate-soft transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                                     aria-label="Decrease quantity"
                                 >
                                     <Minus className="h-3.5 w-3.5" />
@@ -1209,7 +1209,7 @@ function CartItemCard({
 
                                 {/* Quantity Value */}
 
-                                <span className="flex h-8 min-w-9 items-center justify-center border-x border-orange-100 px-2 text-sm font-bold text-chocolate">
+                                <span className="flex h-8 min-w-9 items-center justify-center border-x border-gray-200 px-2 text-sm font-bold text-chocolate">
                                     {item.quantity}
                                 </span>
 
@@ -1224,7 +1224,7 @@ function CartItemCard({
                                         stockLimitReached ||
                                         maxQuantity <= 0
                                     }
-                                    className="flex h-8 w-8 cursor-pointer items-center justify-center text-chocolate-soft transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-40"
+                                    className="flex h-8 w-8 cursor-pointer items-center justify-center text-chocolate-soft transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
                                     aria-label={
                                         maxQuantity <=
                                         0
@@ -1255,7 +1255,7 @@ function CartItemCard({
                                 <p
                                     className={`mt-1.5 text-[10px] ${
                                         stockLimitReached
-                                            ? 'font-semibold text-orange-600'
+                                            ? 'font-semibold text-gray-700'
                                             : 'text-chocolate-muted'
                                     }`}
                                 >
@@ -1288,3 +1288,4 @@ function CartItemCard({
         </article>
     );
 }
+

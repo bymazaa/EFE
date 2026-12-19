@@ -21,7 +21,7 @@ export default async function EditProductPage({
     }
 
     return (
-        <main className="min-h-screen bg-[#fff8f2] p-4 sm:p-6 lg:p-8">
+        <main className="min-h-screen bg-[#f9fafb] p-4 sm:p-6 lg:p-8">
             <div className="mx-auto max-w-6xl">
                 <EditProductForm product={product} />
             </div>

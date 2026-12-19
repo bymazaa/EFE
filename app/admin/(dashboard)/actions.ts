@@ -7,3 +7,4 @@ export async function logoutAction(): Promise<void> {
     await logout();
     redirect('/admin/login');
 }
+

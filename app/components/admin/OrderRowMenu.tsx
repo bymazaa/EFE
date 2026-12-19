@@ -55,7 +55,7 @@ interface MenuPosition {
 
 const STATUS_DOT_CLASS: Record<OrderStatus, string> = {
     pending: 'bg-gray-400',
-    confirmed: 'bg-orange-500',
+    confirmed: 'bg-gray-700',
     delivered: 'bg-emerald-500',
     cancelled: 'bg-red-500',
 };
@@ -455,13 +455,13 @@ export function OrderRowMenu({
                                             outline-none
                                             transition-all
                                             duration-150
-                                            hover:border-orange-200
-                                            hover:bg-orange-50/60
+                                            hover:border-gray-300
+                                            hover:bg-gray-100/60
                                             hover:text-chocolate
-                                            focus:border-orange-300
-                                            focus:bg-orange-50/60
+                                            focus:border-gray-400
+                                            focus:bg-gray-100/60
                                             focus:ring-2
-                                            focus:ring-orange-100
+                                            focus:ring-gray-200
                                             disabled:cursor-not-allowed
                                             disabled:opacity-50
                                         "
@@ -521,3 +521,4 @@ export function OrderRowMenu({
         </>
     );
 }
+

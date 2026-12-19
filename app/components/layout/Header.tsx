@@ -35,7 +35,6 @@ export function Header({
 
     const [isMenuOpen, setIsMenuOpen] =
         useState(false);
-
     const cartCount = useCartCount();
 
     const isActive = (href: string) =>
@@ -44,7 +43,7 @@ export function Header({
             : pathname.startsWith(href);
 
     return (
-        <header className="sticky top-0 z-40 border-b border-orange-100/80 bg-[#fffaf6]/90 shadow-sm shadow-orange-100/30 backdrop-blur-xl">
+        <header className="sticky top-0 z-40 border-b border-gray-200/80 bg-[#f9fafb]/90 shadow-sm shadow-gray-200/30 backdrop-blur-xl">
             <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
 
                 {/* ================================================== */}
@@ -57,7 +56,7 @@ export function Header({
                     className="group flex items-center gap-2.5"
                 >
                     {logoUrl ? (
-                        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-orange-100 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
                             <Image
                                 src={logoUrl}
                                 alt={brandName}
@@ -69,7 +68,7 @@ export function Header({
                     ) : null}
 
                     <span
-                        className="text-xl font-bold tracking-[-0.04em] text-chocolate transition-colors duration-200 group-hover:text-orange-600"
+                        className="text-xl font-bold tracking-[-0.04em] text-chocolate transition-colors duration-200 group-hover:text-gray-700"
                         style={{ fontFamily: "'Manrope', sans-serif" }}
                     >
                         {brandName}
@@ -101,7 +100,7 @@ export function Header({
 
                                     <span
                                         className={cn(
-                                            'absolute bottom-0 left-0 h-0.5 rounded-full bg-orange-500 transition-all duration-300',
+                                            'absolute bottom-0 left-0 h-0.5 rounded-full bg-gray-700 transition-all duration-300',
                                             active
                                                 ? 'w-full'
                                                 : 'w-0 group-hover:w-1/2',
@@ -122,7 +121,7 @@ export function Header({
                     {/* Go Admin */}
                     <Link
                         href="/admin"
-                        className="hidden rounded-xl px-3 py-2 text-[14px] font-semibold text-chocolate-soft transition-all duration-200 hover:bg-orange-50 hover:text-chocolate sm:flex"
+                        className="hidden rounded-xl px-3 py-2 text-[14px] font-semibold text-chocolate-soft transition-all duration-200 hover:bg-gray-100 hover:text-chocolate sm:flex"
                     >
                         Go Admin
                     </Link>
@@ -130,19 +129,13 @@ export function Header({
                     {/* Cart */}
                     <Link
                         href="/cart"
-                        aria-label="View cart"
-                        className="group relative flex h-10 w-10 items-center justify-center rounded-xl text-chocolate-soft transition-all duration-200 hover:bg-orange-50 hover:text-chocolate"
+                        aria-label={`View cart${cartCount > 0 ? `, ${cartCount} items` : ''}`}
+                        className="group relative flex h-10 w-10 items-center justify-center rounded-xl text-chocolate-soft transition-all duration-200 hover:bg-gray-100 hover:text-chocolate"
                     >
-                        <ShoppingBag
-                            className="h-5 w-5 transition-transform duration-200 group-hover:scale-105"
-                            strokeWidth={1.75}
-                        />
-
+                        <ShoppingBag className="h-5 w-5 transition-transform duration-200 group-hover:scale-105" strokeWidth={1.75} />
                         {cartCount > 0 ? (
-                            <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-orange-500 px-1 text-[10px] font-bold leading-none text-white shadow-sm">
-                                {cartCount > 9
-                                    ? '9+'
-                                    : cartCount}
+                            <span className="absolute -right-0.5 -top-0.5 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-gray-800 px-1 text-[10px] font-bold leading-none text-white shadow-sm">
+                                {cartCount > 9 ? '9+' : cartCount}
                             </span>
                         ) : null}
                     </Link>
@@ -163,7 +156,7 @@ export function Header({
                         aria-expanded={
                             isMenuOpen
                         }
-                        className="flex h-10 w-10 items-center justify-center rounded-xl text-chocolate-soft transition-all duration-200 hover:bg-orange-50 hover:text-chocolate md:hidden"
+                        className="flex h-10 w-10 items-center justify-center rounded-xl text-chocolate-soft transition-all duration-200 hover:bg-gray-100 hover:text-chocolate md:hidden"
                     >
                         {isMenuOpen ? (
                             <X
@@ -186,14 +179,14 @@ export function Header({
 
             <div
                 className={cn(
-                    'overflow-hidden border-t border-orange-100/80 bg-[#fffaf6] transition-all duration-300 md:hidden',
+                    'overflow-hidden border-t border-gray-200/80 bg-[#f9fafb] transition-all duration-300 md:hidden',
                     isMenuOpen
                         ? 'max-h-96 opacity-100'
                         : 'max-h-0 border-transparent opacity-0',
                 )}
             >
                 <nav className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
-                    <div className="rounded-2xl border border-orange-100 bg-white p-2 shadow-2xl shadow-gray-50">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-50">
 
                         {NAV_ITEMS.map(
                             ({
@@ -215,7 +208,7 @@ export function Header({
                                         className={cn(
                                             'flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200',
                                             active
-                                                ? 'bg-orange-50 text-orange-700'
+                                                ? 'bg-gray-100 text-gray-800'
                                                 : 'text-chocolate-soft hover:bg-gray-50 hover:text-chocolate',
                                         )}
                                     >
@@ -224,7 +217,7 @@ export function Header({
                                         </span>
 
                                         {active ? (
-                                            <span className="h-1.5 w-1.5 rounded-full bg-orange-500" />
+                                            <span className="h-1.5 w-1.5 rounded-full bg-gray-700" />
                                         ) : null}
                                     </Link>
                                 );
@@ -247,3 +240,4 @@ export function Header({
         </header>
     );
 }
+

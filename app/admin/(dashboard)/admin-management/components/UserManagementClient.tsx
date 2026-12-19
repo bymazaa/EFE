@@ -311,7 +311,7 @@ export default function UserManagementClient({
                     onClick={
                         openCreateModal
                     }
-                    className="inline-flex min-h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-orange-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500/20"
+                    className="inline-flex min-h-10 w-fit cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-gray-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-700/20"
                 >
                     <Plus className="h-4 w-4" />
 
@@ -363,8 +363,8 @@ export default function UserManagementClient({
             {/* =====================================================
                 Table
             ====================================================== */}
-            <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
-                <div className="border-b border-orange-100 bg-[#fffaf6] px-4 py-4 sm:px-6">
+            <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-50">
+                <div className="border-b border-gray-200 bg-[#f9fafb] px-4 py-4 sm:px-6">
                     <div className="flex items-center justify-between">
                         <div>
                             <h2 className="text-sm font-semibold text-slate-900">
@@ -377,7 +377,7 @@ export default function UserManagementClient({
                             </p>
                         </div>
 
-                        <span className="rounded-full border border-orange-200 bg-white px-2.5 py-1 text-[11px] font-semibold text-orange-700">
+                        <span className="rounded-full border border-gray-300 bg-white px-2.5 py-1 text-[11px] font-semibold text-gray-800">
                             {admins.length}{' '}
                             users
                         </span>
@@ -394,7 +394,7 @@ export default function UserManagementClient({
                     <div className="overflow-x-auto">
                         <table className="w-full min-w-[900px] text-left">
                             <thead>
-                                <tr className="border-b border-orange-100 bg-[#fffaf6]">
+                                <tr className="border-b border-gray-200 bg-[#f9fafb]">
                                     <th className={thClass}>
                                         Admin
                                     </th>
@@ -423,7 +423,7 @@ export default function UserManagementClient({
                                 </tr>
                             </thead>
 
-                            <tbody className="divide-y divide-orange-50">
+                            <tbody className="divide-y divide-gray-100">
                                 {admins.map(
                                     (admin) => {
                                         const isProtected =
@@ -444,12 +444,12 @@ export default function UserManagementClient({
                                                 key={
                                                     admin.id
                                                 }
-                                                className="transition-colors hover:bg-orange-50/30"
+                                                className="transition-colors hover:bg-gray-100/30"
                                             >
                                                 {/* Admin */}
                                                 <td className="px-4 py-4 sm:px-6">
                                                     <div className="flex items-center gap-3">
-                                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-orange-100 bg-[#fffaf6] text-xs font-bold text-orange-700">
+                                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-[#f9fafb] text-xs font-bold text-gray-800">
                                                             {admin.name
                                                                 .trim()
                                                                 .charAt(
@@ -600,9 +600,9 @@ export default function UserManagementClient({
             ====================================================== */}
             {isCreateOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-[2px]">
-                    <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-md shadow-gray-500/20">
+                    <div className="w-full max-w-lg overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md shadow-gray-500/20">
                         {/* Header */}
-                        <div className="flex items-center justify-between border-b border-orange-100 bg-[#fffaf6] px-5 py-4">
+                        <div className="flex items-center justify-between border-b border-gray-200 bg-[#f9fafb] px-5 py-4">
                             <div className="flex items-center gap-3">
                                 <div className="flex h-9 w-9 items-center justify-center rounded-lg border border-amber-200/70 bg-amber-50 text-amber-700">
                                     <UserRoundPlus className="h-4 w-4" />
@@ -628,7 +628,7 @@ export default function UserManagementClient({
                                 disabled={
                                     isCreatePending
                                 }
-                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-orange-50 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-gray-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <X className="h-4 w-4" />
                             </button>
@@ -742,7 +742,7 @@ export default function UserManagementClient({
                                 </div>
                             </div>
 
-                            <div className="flex justify-end gap-2 border-t border-orange-100 px-5 py-4">
+                            <div className="flex justify-end gap-2 border-t border-gray-200 px-5 py-4">
                                 <button
                                     type="button"
                                     onClick={
@@ -788,9 +788,9 @@ export default function UserManagementClient({
             ====================================================== */}
             {deleteAdminTarget && (
                 <div className="fixed inset-0 z-[60] flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-[2px]">
-                    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-md shadow-gray-500/20">
+                    <div className="w-full max-w-md overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-md shadow-gray-500/20">
                         {/* Header */}
-                        <div className="flex items-start justify-between border-b border-orange-100 bg-[#fffaf6] px-5 py-4">
+                        <div className="flex items-start justify-between border-b border-gray-200 bg-[#f9fafb] px-5 py-4">
                             <div className="flex items-start gap-3">
                                 <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-red-200 bg-red-50 text-red-600">
                                     <Trash2 className="h-4 w-4" />
@@ -815,7 +815,7 @@ export default function UserManagementClient({
                                 disabled={
                                     isActionPending
                                 }
-                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-orange-50 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-lg text-slate-400 transition-colors hover:bg-gray-100 hover:text-slate-700 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 <X className="h-4 w-4" />
                             </button>
@@ -848,7 +848,7 @@ export default function UserManagementClient({
                         </div>
 
                         {/* Actions */}
-                        <div className="flex justify-end gap-2 border-t border-orange-100 px-5 py-4">
+                        <div className="flex justify-end gap-2 border-t border-gray-200 px-5 py-4">
                             <button
                                 type="button"
                                 onClick={
@@ -906,7 +906,7 @@ function StatCard({
     icon: React.ReactNode;
 }) {
     return (
-        <div className="rounded-xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
+        <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50">
             <div className="flex items-center justify-between">
                 <div>
                     <p className="text-xs font-medium text-slate-500">
@@ -999,7 +999,7 @@ function EmptyState({
             <button
                 type="button"
                 onClick={onAdd}
-                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-orange-600"
+                className="mt-4 inline-flex items-center gap-2 rounded-xl bg-gray-700 px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-gray-700"
             >
                 <Plus className="h-4 w-4" />
 
@@ -1040,7 +1040,7 @@ function Spinner() {
 ============================================================ */
 
 const inputClass =
-    'block w-full rounded-xl border border-orange-100 bg-[#fffaf6] px-3 py-2.5 text-sm leading-5 text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-orange-200 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10 disabled:cursor-not-allowed disabled:opacity-60';
+    'block w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-3 py-2.5 text-sm leading-5 text-slate-900 outline-none transition-all duration-200 placeholder:text-slate-400 hover:border-gray-300 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10 disabled:cursor-not-allowed disabled:opacity-60';
 
 const thClass =
     'px-4 py-3 text-[11px] font-semibold uppercase tracking-wide text-slate-500 sm:px-6';
@@ -1055,7 +1055,8 @@ const actionDeleteClass =
     'inline-flex h-8 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 text-[11px] font-semibold text-slate-600 transition-colors hover:border-red-200 hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-50';
 
 const primaryButtonClass =
-    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-orange-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:opacity-60';
+    'inline-flex min-h-10 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-gray-700 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-700/20 disabled:cursor-not-allowed disabled:opacity-60';
 
 const cancelButtonClass =
     'inline-flex min-h-10 cursor-pointer items-center justify-center rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50';
+

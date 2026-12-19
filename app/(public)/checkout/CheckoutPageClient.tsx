@@ -469,9 +469,9 @@ export function CheckoutPageClient() {
 
     if (cartItems.length === 0) {
         return (
-            <main className="min-h-screen bg-[#fff8f2]">
+            <main className="min-h-screen bg-[#f9fafb]">
                 <div className="mx-auto flex min-h-[70vh] w-full max-w-3xl items-center px-3 py-10 sm:px-6 sm:py-16">
-                    <div className="w-full rounded-3xl border border-orange-100 bg-white p-6 text-center shadow-2xl shadow-gray-50 sm:p-8">
+                    <div className="w-full rounded-3xl border border-gray-200 bg-white p-6 text-center shadow-2xl shadow-gray-50 sm:p-8">
                         <h1 className="font-serif text-2xl font-bold text-[#3b2419] sm:text-3xl">
                             Your cart is empty
                         </h1>
@@ -482,7 +482,7 @@ export function CheckoutPageClient() {
 
                         <Link
                             href="/products"
-                            className="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-2xl bg-orange-500 px-5 py-3 text-sm font-semibold text-white transition hover:bg-orange-600 sm:w-auto"
+                            className="mt-6 inline-flex w-full cursor-pointer items-center justify-center rounded-2xl bg-gray-700 px-5 py-3 text-sm font-semibold text-white transition hover:bg-gray-700 sm:w-auto"
                         >
                             Shop {categoryName}
                         </Link>
@@ -497,7 +497,7 @@ export function CheckoutPageClient() {
      * ====================================================================== */
 
     return (
-        <main className="min-h-screen bg-[#fff8f2]">
+        <main className="min-h-screen bg-[#f9fafb]">
             <div className="mx-auto w-full max-w-7xl px-3 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
                 {/* ==========================================================
                  * Header
@@ -506,7 +506,7 @@ export function CheckoutPageClient() {
                 <div className="mb-6 sm:mb-8">
                     <Link
                         href="/cart"
-                        className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-orange-600"
+                        className="inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-gray-500 transition hover:text-gray-700"
                     >
                         <ArrowLeft className="h-4 w-4" />
                         Back to Cart
@@ -560,7 +560,7 @@ export function CheckoutPageClient() {
                  * ========================================================== */}
 
                 {loading ? (
-                    <div className="rounded-3xl border border-orange-100 bg-white p-8 text-center shadow-2xl shadow-gray-50 sm:p-10">
+                    <div className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-2xl shadow-gray-50 sm:p-10">
                         <p className="text-sm text-gray-500 sm:text-base">Checking your cart...</p>
                     </div>
                 ) : summary ? (
@@ -608,11 +608,11 @@ export function CheckoutPageClient() {
 
                             <div
                                 ref={paymentSectionRef}
-                                className="w-full rounded-3xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6"
+                                className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6"
                             >
                                 <div className="mb-5 sm:mb-6">
                                     <div className="flex items-center gap-3">
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-600 sm:h-11 sm:w-11 sm:rounded-2xl">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700 sm:h-11 sm:w-11 sm:rounded-2xl">
                                             <CreditCard className="h-5 w-5" />
                                         </div>
 
@@ -641,7 +641,7 @@ export function CheckoutPageClient() {
                                         onError={handlePaymentError}
                                     />
                                 ) : (
-                                    <div className="rounded-2xl border border-orange-100 bg-[#fffaf6] p-4 text-sm leading-6 text-gray-500">
+                                    <div className="rounded-2xl border border-gray-200 bg-[#f9fafb] p-4 text-sm leading-6 text-gray-500">
                                         Complete your contact and shipping information, then click
                                         the checkout button to continue to secure payment.
                                     </div>
@@ -678,3 +678,4 @@ export function CheckoutPageClient() {
         </main>
     );
 }
+

@@ -22,9 +22,9 @@ export function StatCard({
     return (
         <Card
             className={cn(
-                'rounded-xl border border-orange-100 bg-white p-4',
+                'rounded-xl border border-gray-200 bg-white p-4',
                 'shadow-2xl shadow-gray-100 transition-colors duration-200',
-                'hover:border-orange-200',
+                'hover:border-gray-300',
             )}
         >
             <div className="flex items-start justify-between gap-3">
@@ -60,7 +60,7 @@ export function StatCard({
                                 'var(--color-chocolate-muted)',
                             backgroundColor: accent
                                 ? `color-mix(in srgb, ${accent} 10%, white)`
-                                : '#fff7ed',
+                                : '#f3f4f6',
                         }}
                     >
                         {icon}
@@ -70,3 +70,4 @@ export function StatCard({
         </Card>
     );
 }
+

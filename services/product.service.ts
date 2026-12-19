@@ -7,8 +7,10 @@ import { Product, type ProductDB } from '@/models/Product';
 import {
     productInputSchema,
     productListQuerySchema,
+    publicProductListQuerySchema,
     setProductActiveSchema,
 } from '@/lib/validation/product.schema';
+import { LOW_STOCK_THRESHOLD } from '@/lib/constants';
 
 import { objectIdSchema } from '@/lib/validation/common.schema';
 
@@ -116,6 +118,46 @@ export async function getActiveProducts(): Promise<ProductDTO[]> {
     return products.map(toDTO);
 }
 
+export async function getFilteredActiveProducts(query: unknown): Promise<ProductDTO[]> {
+    const parsed = publicProductListQuerySchema.safeParse(query);
+    const { search, sort } = parsed.success
+        ? parsed.data
+        : { search: undefined, sort: 'newest' as const };
+
+    await connectDB();
+    const criteria: Record<string, unknown> = { isActive: true, deletedAt: null };
+
+    if (search) {
+        const expression = { $regex: escapeRegex(search), $options: 'i' };
+        criteria.$or = [{ name: expression }, { description: expression }];
+    }
+
+    const sortOrder = sort === 'price-low'
+        ? { price: 1 as const, createdAt: -1 as const }
+        : sort === 'price-high'
+          ? { price: -1 as const, createdAt: -1 as const }
+          : sort === 'name'
+            ? { name: 1 as const }
+            : { createdAt: -1 as const };
+
+    const products = await Product.find(criteria).sort(sortOrder).lean<LeanProduct[]>();
+    return products.map(toDTO);
+}
+
+export async function getSuggestedProducts(currentSlug: string, limit = 4): Promise<ProductDTO[]> {
+    await connectDB();
+    const products = await Product.find({
+        slug: { $ne: currentSlug.toLowerCase() },
+        isActive: true,
+        deletedAt: null,
+    })
+        .sort({ createdAt: -1 })
+        .limit(limit)
+        .lean<LeanProduct[]>();
+
+    return products.map(toDTO);
+}
+
 /**
  * /products/[slug] page.
  * Returns null if not found, inactive, or deleted.
@@ -162,7 +204,7 @@ export async function getAdminProducts(
     try {
         await connectDB();
 
-        const { page, search } = parsed.data;
+        const { page, search, status, inventory } = parsed.data;
 
         const filter: Record<string, unknown> = {
             deletedAt: null,
@@ -173,6 +215,24 @@ export async function getAdminProducts(
                 $regex: escapeRegex(search),
                 $options: 'i',
             };
+        }
+
+        if (status === 'active') filter.isActive = true;
+        if (status === 'inactive') filter.isActive = false;
+
+        if (inventory !== 'all') {
+            const totalStock = {
+                $sum: {
+                    $map: {
+                        input: { $ifNull: ['$variants', []] },
+                        as: 'variant',
+                        in: '$$variant.stock',
+                    },
+                },
+            };
+            if (inventory === 'in-stock') filter.$expr = { $gte: [totalStock, LOW_STOCK_THRESHOLD] };
+            if (inventory === 'low-stock') filter.$expr = { $and: [{ $gt: [totalStock, 0] }, { $lt: [totalStock, LOW_STOCK_THRESHOLD] }] };
+            if (inventory === 'out-of-stock') filter.$expr = { $eq: [totalStock, 0] };
         }
 
         const { skip, limit } = getPagination(

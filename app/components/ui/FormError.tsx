@@ -5,3 +5,4 @@ export function FormError({ message }: { message?: string | string[] }) {
 
     return <p className="mt-1.5 text-[13px] text-status-cancelled">{text}</p>;
 }
+

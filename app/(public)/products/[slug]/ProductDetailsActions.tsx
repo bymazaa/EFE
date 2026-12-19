@@ -347,7 +347,7 @@ export function ProductDetailsActions({
                                         isOutOfStock
                                             ? 'font-medium text-red-500'
                                             : stock <= 9
-                                              ? 'font-medium text-orange-600'
+                                              ? 'font-medium text-gray-700'
                                               : 'text-chocolate-soft'
                                     }`}
                                 >
@@ -362,7 +362,7 @@ export function ProductDetailsActions({
 
                         <a
                             href="/size-guide"
-                            className="cursor-pointer text-xs font-semibold text-orange-600 underline decoration-orange-200 underline-offset-4 transition hover:text-orange-700 hover:decoration-orange-400"
+                            className="cursor-pointer text-xs font-semibold text-gray-700 underline decoration-gray-300 underline-offset-4 transition hover:text-gray-800 hover:decoration-gray-500"
                         >
                             Size Guide
                         </a>
@@ -425,10 +425,10 @@ export function ProductDetailsActions({
                                             active:scale-[0.98]
                                             ${
                                                 isSelected
-                                                    ? 'border-orange-500 bg-orange-500 text-white shadow-md shadow-orange-100'
+                                                    ? 'border-gray-700 bg-gray-700 text-white shadow-md shadow-gray-200'
                                                     : variantOutOfStock
                                                       ? 'cursor-not-allowed border-slate-200 bg-slate-100 text-slate-400 line-through'
-                                                      : 'border-orange-100 bg-white text-chocolate hover:border-orange-300 hover:bg-orange-50'
+                                                      : 'border-gray-200 bg-white text-chocolate hover:border-gray-400 hover:bg-gray-100'
                                             }
                                         `}
                                     >
@@ -460,7 +460,7 @@ export function ProductDetailsActions({
                             isOutOfStock
                                 ? 'font-medium text-red-500'
                                 : stock <= 9
-                                  ? 'font-medium text-orange-600'
+                                  ? 'font-medium text-gray-700'
                                   : 'text-emerald-600'
                         }`}
                     >
@@ -503,7 +503,7 @@ export function ProductDetailsActions({
                             ${
                                 isOutOfStock
                                     ? 'border-red-100'
-                                    : 'border-orange-200'
+                                    : 'border-gray-300'
                             }
                         `}
                     >
@@ -513,7 +513,7 @@ export function ProductDetailsActions({
                                 handleDecrease
                             }
                             aria-label={`Decrease ${productName} size ${selectedSize} quantity`}
-                            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-chocolate-soft transition hover:bg-orange-50 hover:text-chocolate active:scale-95"
+                            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-chocolate-soft transition hover:bg-gray-100 hover:text-chocolate active:scale-95"
                         >
                             <Minus
                                 className="h-4 w-4"
@@ -544,7 +544,7 @@ export function ProductDetailsActions({
                                 !canIncrease
                             }
                             aria-label={`Increase ${productName} size ${selectedSize} quantity`}
-                            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-chocolate-soft transition hover:bg-orange-50 hover:text-chocolate active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
+                            className="flex h-11 w-11 cursor-pointer items-center justify-center rounded-lg text-chocolate-soft transition hover:bg-gray-100 hover:text-chocolate active:scale-95 disabled:cursor-not-allowed disabled:opacity-35"
                         >
                             <Plus
                                 className="h-4 w-4"
@@ -562,7 +562,7 @@ export function ProductDetailsActions({
                             !selectedVariant ||
                             isOutOfStock
                         }
-                        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-orange-200 bg-white px-5 text-sm font-bold text-chocolate shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-orange-300 hover:bg-orange-50 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
+                        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-chocolate shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-400 hover:bg-gray-100 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
                     >
                         <ShoppingBag
                             className="h-4.5 w-4.5"
@@ -586,7 +586,7 @@ export function ProductDetailsActions({
                         !selectedVariant ||
                         isOutOfStock
                     }
-                    className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-bold text-white shadow-lg shadow-orange-100 transition-all duration-200 hover:-translate-y-0.5 hover:bg-orange-600 hover:shadow-xl active:translate-y-0 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none"
+                    className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-button-primary px-5 text-sm font-bold text-button-primary-text shadow-lg shadow-gray-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-button-primary-hover hover:shadow-xl active:translate-y-0 disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:shadow-none"
                 >
                     <Zap
                         className="h-4.5 w-4.5"
@@ -614,3 +614,4 @@ export function ProductDetailsActions({
         </div>
     );
 }
+

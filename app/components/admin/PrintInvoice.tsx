@@ -151,7 +151,7 @@ export function PrintInvoice({
 
                         <div className="min-w-0">
                             <div className="flex items-center gap-2.5">
-                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-orange-100 text-orange-600">
+                                <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-200 text-gray-700">
                                     <Package className="h-4 w-4" />
                                 </div>
 
@@ -210,7 +210,7 @@ export function PrintInvoice({
                         {/* Invoice */}
 
                         <div className="shrink-0 text-right">
-                            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-orange-600">
+                            <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-gray-700">
                                 Invoice
                             </p>
 
@@ -242,7 +242,7 @@ export function PrintInvoice({
 
                     <div className="min-w-0">
                         <div className="mb-1.5 flex items-center gap-1.5">
-                            <User className="h-3.5 w-3.5 text-orange-500" />
+                            <User className="h-3.5 w-3.5 text-gray-700" />
 
                             <h2 className="text-[8px] font-bold uppercase tracking-[0.12em] text-gray-500">
                                 Bill To
@@ -277,7 +277,7 @@ export function PrintInvoice({
 
                     <div className="min-w-0">
                         <div className="mb-1.5 flex items-center gap-1.5">
-                            <MapPin className="h-3.5 w-3.5 text-orange-500" />
+                            <MapPin className="h-3.5 w-3.5 text-gray-700" />
 
                             <h2 className="text-[8px] font-bold uppercase tracking-[0.12em] text-gray-500">
                                 Ship To
@@ -327,7 +327,7 @@ export function PrintInvoice({
 
                     <div className="min-w-0">
                         <div className="mb-1.5 flex items-center gap-1.5">
-                            <ReceiptText className="h-3.5 w-3.5 text-orange-500" />
+                            <ReceiptText className="h-3.5 w-3.5 text-gray-700" />
 
                             <h2 className="text-[8px] font-bold uppercase tracking-[0.12em] text-gray-500">
                                 Order Info
@@ -380,7 +380,7 @@ export function PrintInvoice({
 
                 <section className="py-4">
                     <div className="mb-2 flex items-center gap-1.5">
-                        <ReceiptText className="h-3.5 w-3.5 text-orange-500" />
+                        <ReceiptText className="h-3.5 w-3.5 text-gray-700" />
 
                         <h2 className="text-[10px] font-bold uppercase tracking-[0.12em] text-[#3b2419]">
                             Order Items
@@ -480,7 +480,7 @@ export function PrintInvoice({
 
                     <div className="min-w-0">
                         <div className="flex items-center gap-1.5">
-                            <CreditCard className="h-3.5 w-3.5 text-orange-500" />
+                            <CreditCard className="h-3.5 w-3.5 text-gray-700" />
 
                             <p className="text-[8px] font-bold uppercase tracking-[0.12em] text-gray-500">
                                 Payment Details
@@ -507,7 +507,7 @@ export function PrintInvoice({
                                     ${
                                         isPaymentSuccessful
                                             ? 'bg-green-50 text-green-700'
-                                            : 'bg-orange-50 text-orange-700'
+                                            : 'bg-gray-100 text-gray-800'
                                     }
                                 `}
                             >

@@ -84,7 +84,7 @@ export async function getSettings(): Promise<SiteSettingsDTO> {
         key: string;
     } = {
         key: SETTINGS_KEY,
-        brandName: 'Quiet Flame Co.',
+        brandName: 'EFE Apparel',
         logoUrl: '',
        description: 'Premium streetwear essentials, jackets, sweaters, and sweatshirts designed for modern everyday style.',
         email: '',

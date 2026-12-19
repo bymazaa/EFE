@@ -267,13 +267,13 @@ function handleSubmit(
                 className="w-full"
                 noValidate
             >
-                <div className="overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-2xl shadow-gray-50">
+                <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-50">
 
                     {/* =====================================================
                         Header
                     ===================================================== */}
 
-                    <div className="border-b border-orange-100 bg-gradient-to-r from-[#fffaf6] via-white to-orange-50/50 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
+                    <div className="border-b border-gray-200 bg-gradient-to-r from-[#f9fafb] via-white to-gray-100/50 px-4 py-5 sm:px-6 sm:py-7 lg:px-8">
                         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
 
                             <div className="flex min-w-0 items-center gap-3.5">
@@ -284,7 +284,7 @@ function handleSubmit(
                                 />
 
                                 <div className="min-w-0">
-                                    <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-amber-200/70 bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-amber-700">
+                                    <div className="mb-1.5 inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-white px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.1em] text-gray-700">
                                         <Store className="h-3 w-3" />
 
                                         Store settings
@@ -302,8 +302,8 @@ function handleSubmit(
                                 </div>
                             </div>
 
-                            <div className="flex w-fit items-center gap-2 rounded-xl border border-amber-200/70 bg-white px-3 py-2.5 shadow-sm">
-                                <Globe2 className="h-4 w-4 text-amber-600" />
+                            <div className="flex w-fit items-center gap-2 rounded-xl border border-gray-200 bg-white px-3 py-2.5 shadow-sm">
+                                <Globe2 className="h-4 w-4 text-gray-600" />
 
                                 <div>
                                     <p className="text-[10px] font-medium uppercase tracking-wide text-chocolate-muted">
@@ -773,7 +773,7 @@ function handleSubmit(
                             <div className="w-full sm:max-w-sm">
                                 <div className="relative">
 
-                                    <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-amber-700">
+                                    <span className="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-semibold text-gray-700">
                                         {DEFAULT_CURRENCY ===
                                         'USD'
                                             ? '$'
@@ -819,7 +819,7 @@ function handleSubmit(
                             </div>
                         </Field>
 
-                        <div className="mt-4 rounded-xl border border-orange-100 bg-[#fffaf6] p-3.5">
+                        <div className="mt-4 rounded-xl border border-gray-200 bg-[#f9fafb] p-3.5">
                             <p className="text-xs font-medium leading-5 text-chocolate-soft">
                                 This amount will be used as
                                 the default shipping charge
@@ -832,7 +832,7 @@ function handleSubmit(
                         Save Footer
                     ===================================================== */}
 
-                    <div className="border-t border-orange-100 bg-[#fffaf6] px-4 py-4 sm:px-6 lg:px-8">
+                    <div className="border-t border-gray-200 bg-[#f9fafb] px-4 py-4 sm:px-6 lg:px-8">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
 
                             <div className="min-w-0">
@@ -849,7 +849,7 @@ function handleSubmit(
                             <button
                                 type="submit"
                                 disabled={isPending}
-                                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-orange-600 hover:shadow-md focus:outline-none focus:ring-2 focus:ring-orange-500/20 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
+                                className="inline-flex min-h-10 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-button-primary px-5 py-2.5 text-sm font-semibold text-button-primary-text shadow-sm transition hover:bg-button-primary-hover hover:shadow-md focus:outline-none focus:ring-2 focus:ring-gray-700/20 disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:opacity-60 sm:w-auto"
                             >
                                 {isPending ? (
                                     <Spinner />
@@ -876,7 +876,7 @@ function handleSubmit(
 ============================================================ */
 
 const inputClass =
-    'block w-full rounded-xl border border-orange-100 bg-[#fffaf6] px-3 py-2.5 text-sm leading-5 text-slate-900 outline-none placeholder:text-slate-400 transition-all duration-200 hover:border-orange-200 focus:border-orange-400 focus:bg-white focus:ring-2 focus:ring-orange-500/10';
+    'block w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-3 py-2.5 text-sm leading-5 text-slate-900 outline-none placeholder:text-slate-400 transition-all duration-200 hover:border-gray-300 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10';
 
 const errorInputClass =
     'border-red-300 bg-red-50/30 hover:border-red-400 focus:border-red-400 focus:ring-red-500/10';
@@ -897,11 +897,11 @@ function Section({
     children: ReactNode;
 }) {
     return (
-        <section className="grid gap-5 border-b border-orange-100 px-4 py-6 transition-colors hover:bg-[#fffdfa] sm:px-6 sm:py-7 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:px-8">
+        <section className="grid gap-5 border-b border-gray-200 px-4 py-6 transition-colors hover:bg-[#f9fafb] sm:px-6 sm:py-7 lg:grid-cols-[220px_minmax(0,1fr)] lg:gap-10 lg:px-8">
 
             <div className="flex items-start gap-3">
 
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-amber-200/70 bg-amber-50 text-amber-700">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gray-200 bg-gray-100 text-gray-700">
                     {icon}
                 </div>
 
@@ -1176,14 +1176,14 @@ function BusinessAddressAutocomplete({
             />
             {isLoading && <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs text-chocolate-muted">Searching…</span>}
             {isOpen && suggestions.length > 0 && (
-                <ul className="absolute z-30 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-orange-100 bg-white p-1 shadow-xl" role="listbox" aria-label="Address suggestions">
+                <ul className="absolute z-30 mt-2 max-h-64 w-full overflow-y-auto rounded-xl border border-gray-200 bg-white p-1 shadow-xl" role="listbox" aria-label="Address suggestions">
                     {suggestions.map((suggestion, index) => (
                         <li key={`${suggestion.properties.formatted}-${index}`} role="option" aria-selected="false">
                             <button
                                 type="button"
                                 onMouseDown={(event) => event.preventDefault()}
                                 onClick={() => chooseSuggestion(suggestion)}
-                                className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-chocolate-soft transition hover:bg-orange-50 hover:text-chocolate"
+                                className="w-full rounded-lg px-3 py-2.5 text-left text-sm text-chocolate-soft transition hover:bg-gray-100 hover:text-chocolate"
                             >
                                 {suggestion.properties.formatted || suggestion.properties.address_line1}
                             </button>
@@ -1213,12 +1213,12 @@ function LogoPreview({
         !url || failed;
 
     return (
-        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-amber-200 bg-white shadow-sm sm:h-16 sm:w-16">
+        <div className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm sm:h-16 sm:w-16">
 
-            <div className="absolute inset-1 rounded-lg border border-amber-100" />
+            <div className="absolute inset-1 rounded-lg border border-gray-200" />
 
             {showFallback ? (
-                <span className="relative text-lg font-semibold text-amber-600 sm:text-xl">
+                <span className="relative text-lg font-semibold text-gray-600 sm:text-xl">
                     {fallbackLetter}
                 </span>
             ) : (
@@ -1266,3 +1266,4 @@ function Spinner() {
         </svg>
     );
 }
+

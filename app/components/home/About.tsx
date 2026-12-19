@@ -17,16 +17,16 @@ export function BrandAbout({
     brandName: string;
 }) {
     return (
-        <section className="relative overflow-hidden border-b border-orange-100 bg-[#fff8f2]">
+        <section className="relative overflow-hidden border-b border-gray-200 bg-[#f9fafb]">
             {/* Decorative background */}
-            <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-orange-200/30 blur-3xl" />
+            <div className="pointer-events-none absolute -right-32 top-20 h-80 w-80 rounded-full bg-gray-300/30 blur-3xl" />
 
             <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 sm:py-24 lg:grid-cols-2 lg:gap-20 lg:px-8">
                 {/* Image */}
               <div className="relative">
-    <div className="absolute -inset-5 rounded-[3rem] bg-orange-200/30 blur-2xl" />
+    <div className="absolute -inset-5 rounded-[3rem] bg-gray-300/30 blur-2xl" />
 
-    <div className="relative overflow-hidden rounded-[2rem] border border-orange-100 bg-white p-2 shadow-2xl shadow-gray-100">
+    <div className="relative overflow-hidden rounded-[2rem] border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-100">
         <div className="relative overflow-hidden rounded-[1.5rem]">
             <Image
                 src="https://static.wixstatic.com/media/0445b4_813fb4d164b042e6b82be38d525b2747~mv2.png"
@@ -52,9 +52,9 @@ export function BrandAbout({
         </div>
     </div>
 
-    <div className="absolute -bottom-5 -right-3 rounded-2xl border border-orange-100 bg-white px-4 py-3 shadow-xl shadow-gray-100 sm:-right-5">
+    <div className="absolute -bottom-5 -right-3 rounded-2xl border border-gray-200 bg-white px-4 py-3 shadow-xl shadow-gray-100 sm:-right-5">
         <div className="flex items-center gap-2">
-            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-orange-50 text-orange-500">
+            <div className="flex h-8 w-8 items-center justify-center rounded-full bg-gray-100 text-gray-700">
                 <Heart
                     className="h-4 w-4"
                     fill="currentColor"
@@ -63,7 +63,7 @@ export function BrandAbout({
             </div>
 
             <div>
-                <p className="text-[10px] font-semibold uppercase tracking-wide text-orange-500">
+                <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-700">
                     From us
                 </p>
 
@@ -76,13 +76,13 @@ export function BrandAbout({
 </div>
                 {/* Content */}
                 <div className="max-w-xl">
-                    <span className="inline-flex rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700 shadow-sm">
+                    <span className="inline-flex rounded-full border border-gray-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800 shadow-sm">
                         Discover EFE
                     </span>
 
                     <h2 className="mt-6 font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
                         More Than a Brand.
-                        <span className="block text-orange-600">
+                        <span className="block text-gray-700">
                             A Lifestyle of EXCELLENCE!
                         </span>
                     </h2>
@@ -103,8 +103,8 @@ export function BrandAbout({
 
                     {/* Highlights */}
                     <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3">
-                        <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-500">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
                                 <Sparkles
                                     className="h-4 w-4"
                                     strokeWidth={1.7}
@@ -120,7 +120,7 @@ export function BrandAbout({
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50">
                             <p className="font-serif text-2xl text-chocolate">
                                 Bold
                             </p>
@@ -130,7 +130,7 @@ export function BrandAbout({
                             </p>
                         </div>
 
-                        <div className="rounded-2xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50">
                             <p className="font-serif text-2xl text-chocolate">
                                 Everyday
                             </p>
@@ -148,7 +148,7 @@ export function BrandAbout({
                             className={buttonVariants({
                                 size: 'lg',
                                 className:
-                                    'group rounded-2xl shadow-lg shadow-orange-100',
+                                    'group rounded-2xl shadow-lg shadow-gray-200',
                             })}
                         >
                             Explore Our Brand Story
@@ -161,3 +161,4 @@ export function BrandAbout({
         </section>
     );
 }
+

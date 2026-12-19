@@ -48,13 +48,13 @@ export function OrderSummary({
     disabled,
 }: OrderSummaryProps) {
     return (
-        <section className="w-full min-w-0 rounded-3xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6 lg:sticky lg:top-24">
+        <section className="w-full min-w-0 rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6 lg:sticky lg:top-24">
             {/* =========================================================
                 Header
             ========================================================= */}
 
             <div className="mb-5 flex min-w-0 items-center gap-3 sm:mb-6">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-600 sm:h-11 sm:w-11 sm:rounded-2xl">
+                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-200 text-gray-700 sm:h-11 sm:w-11 sm:rounded-2xl">
                     <ShoppingBag className="h-5 w-5" />
                 </div>
 
@@ -83,7 +83,7 @@ export function OrderSummary({
                             Image
                         ------------------------------------------------- */}
 
-                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[#fff7f0] sm:h-16 sm:w-16 sm:rounded-2xl">
+                        <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl bg-[#f9fafb] sm:h-16 sm:w-16 sm:rounded-2xl">
                             {item.image ? (
                                 <Image
                                     src={item.image}
@@ -145,7 +145,7 @@ export function OrderSummary({
                 Divider
             ========================================================= */}
 
-            <div className="my-5 border-t border-orange-100 sm:my-6" />
+            <div className="my-5 border-t border-gray-200 sm:my-6" />
 
             {/* =========================================================
                 Pricing
@@ -207,7 +207,7 @@ export function OrderSummary({
                 Total Divider
             ========================================================= */}
 
-            <div className="my-5 border-t border-orange-100 sm:my-6" />
+            <div className="my-5 border-t border-gray-200 sm:my-6" />
 
             {/* =========================================================
                 Total
@@ -237,7 +237,7 @@ export function OrderSummary({
                 disabled={
                     disabled || submitting
                 }
-                className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-orange-500 px-4 py-3.5 text-sm font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-50 sm:mt-6 sm:px-5"
+                className="mt-5 flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-button-primary px-4 py-3.5 text-sm font-semibold text-button-primary-text transition hover:bg-button-primary-hover disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:opacity-50 sm:mt-6 sm:px-5"
             >
                 {submitting ? (
                     <>
@@ -263,3 +263,4 @@ export function OrderSummary({
         </section>
     );
 }
+

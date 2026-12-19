@@ -477,7 +477,7 @@ export function AddToCartButtons({
         isSizePickerOpen && isMounted
             ? createPortal(
                   <div
-                      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/35 p-4 backdrop-blur-[3px] sm:p-6"
+                      className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/45 p-3 backdrop-blur-sm sm:items-center sm:p-6"
                       role="dialog"
                       aria-modal="true"
                       aria-labelledby="product-size-picker-title"
@@ -491,7 +491,7 @@ export function AddToCartButtons({
                       }}
                   >
                       <div
-                          className="w-full max-w-[420px] overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-[0_24px_70px_-25px_rgba(59,36,25,0.35)]"
+                          className="my-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_24px_70px_-25px_rgba(15,23,42,0.38)]"
                           onMouseDown={(event) =>
                               event.stopPropagation()
                           }
@@ -500,10 +500,10 @@ export function AddToCartButtons({
                               Header
                           ================================================== */}
 
-                          <div className="border-b border-orange-100 px-5 py-5 sm:px-6">
+                          <div className="border-b border-gray-200 bg-gray-50/80 px-5 py-5 sm:px-6">
                               <div className="flex items-start justify-between gap-4">
                                   <div className="min-w-0">
-                                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-orange-600">
+                                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-700">
                                           Select size
                                       </p>
 
@@ -521,7 +521,7 @@ export function AddToCartButtons({
                                           closeSizePicker
                                       }
                                       aria-label="Close size selector"
-                                      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-orange-100 text-slate-500 transition hover:bg-orange-50 hover:text-[#3b2419]"
+                                      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-slate-500 shadow-sm transition hover:bg-gray-100 hover:text-[#3b2419]"
                                   >
                                       <X className="h-4 w-4" />
                                   </button>
@@ -587,10 +587,10 @@ export function AddToCartButtons({
                                                   className={cn(
                                                       'relative flex min-h-[66px] cursor-pointer flex-col items-center justify-center rounded-xl border px-3 py-2.5 transition-all',
                                                       isSelected
-                                                          ? 'border-orange-500 bg-orange-500 text-white shadow-md shadow-orange-100'
+                                                          ? 'border-gray-700 bg-gray-700 text-white shadow-md shadow-gray-200'
                                                           : isOutOfStock
                                                             ? 'cursor-not-allowed border-gray-200 bg-gray-50 text-gray-300'
-                                                            : 'border-orange-100 bg-white text-[#3b2419] hover:border-orange-300 hover:bg-[#fffaf6]',
+                                                            : 'border-gray-200 bg-white text-[#3b2419] hover:border-gray-400 hover:bg-[#f9fafb]',
                                                   )}
                                               >
                                                   {isSelected ? (
@@ -622,7 +622,7 @@ export function AddToCartButtons({
                                                               : isOutOfStock
                                                                 ? 'text-gray-400'
                                                                 : isLowStock
-                                                                  ? 'text-orange-600'
+                                                                  ? 'text-gray-700'
                                                                   : 'text-emerald-600',
                                                       )}
                                                   >
@@ -641,7 +641,7 @@ export function AddToCartButtons({
                               {/* Selected information */}
 
                               {selectedVariant ? (
-                                  <div className="mt-4 flex items-center justify-between gap-4 border-y border-orange-100 py-3.5">
+                                  <div className="mt-4 flex items-center justify-between gap-4 border-y border-gray-200 py-3.5">
                                       <div>
                                           <p className="text-[10px] uppercase tracking-[0.12em] text-gray-400">
                                               Selected
@@ -663,7 +663,7 @@ export function AddToCartButtons({
                                                       ? 'text-red-500'
                                                       : selectedVariant.stock <=
                                                           9
-                                                        ? 'text-orange-600'
+                                                        ? 'text-gray-700'
                                                         : 'text-emerald-600',
                                               )}
                                           >
@@ -700,7 +700,7 @@ export function AddToCartButtons({
                                           selectedVariant.stock <=
                                               0
                                       }
-                                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 text-sm font-semibold text-white transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-gray-200 disabled:text-gray-400"
+                                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-button-light px-5 text-sm font-semibold text-button-light-text transition hover:bg-button-light-hover disabled:cursor-not-allowed disabled:bg-button-light disabled:text-gray-400"
                                   >
                                       {pendingAction ===
                                       'buy' ? (
@@ -732,7 +732,7 @@ export function AddToCartButtons({
                                       onClick={
                                           closeSizePicker
                                       }
-                                      className="mt-2 h-10 w-full cursor-pointer rounded-xl text-xs font-semibold text-gray-500 transition hover:bg-orange-50 hover:text-[#3b2419]"
+                                      className="mt-2 h-10 w-full cursor-pointer rounded-xl text-xs font-semibold text-gray-500 transition hover:bg-gray-100 hover:text-[#3b2419]"
                                   >
                                       Cancel
                                   </button>
@@ -770,7 +770,7 @@ export function AddToCartButtons({
                             ? 'lg'
                             : 'sm',
                         className:
-                            'w-full cursor-pointer gap-1 border-orange-200 bg-white shadow-2xl shadow-gray-50 hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-50',
+                            'w-full cursor-pointer gap-1 border-gray-200 bg-gradient-to-b from-gray-50 to-gray-200 text-gray-900 shadow-sm hover:border-gray-300 hover:from-gray-100 hover:to-gray-300 disabled:cursor-not-allowed disabled:opacity-50',
                     })}
                 >
                     <ShoppingBag
@@ -794,7 +794,7 @@ export function AddToCartButtons({
                             ? 'lg'
                             : 'sm',
                         className:
-                            'w-full cursor-pointer gap-1.5 bg-orange-500 shadow-lg shadow-orange-100 hover:bg-orange-600 disabled:cursor-not-allowed disabled:bg-slate-300 disabled:shadow-none',
+                            'w-full cursor-pointer gap-1.5 border border-gray-950 bg-gray-950 text-white shadow-sm hover:border-black hover:bg-black disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none',
                     })}
                 >
                     <Zap
@@ -811,3 +811,4 @@ export function AddToCartButtons({
         </>
     );
 }
+

@@ -34,22 +34,22 @@ const FEATURES = [
 
 export function WhyChooseUs() {
     return (
-        <section className="relative overflow-hidden border-b border-orange-100 bg-white">
+        <section className="relative overflow-hidden border-b border-gray-200 bg-white">
             {/* Soft decorative background */}
-            <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-orange-100/50 blur-3xl" />
+            <div className="pointer-events-none absolute -left-24 top-10 h-64 w-64 rounded-full bg-gray-200/50 blur-3xl" />
 
-            <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-amber-100/50 blur-3xl" />
+            <div className="pointer-events-none absolute -right-24 bottom-0 h-72 w-72 rounded-full bg-gray-200/60 blur-3xl" />
 
             <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
                 {/* Heading */}
                 <div className="mx-auto max-w-2xl text-center">
-                    <span className="inline-flex rounded-full border border-orange-200 bg-orange-50 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700">
+                    <span className="inline-flex rounded-full border border-gray-300 bg-gray-100 px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800">
                         Why Choose Us
                     </span>
 
                     <h2 className="mt-5 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
                         Thoughtfully designed for
-                        <span className="text-orange-600">
+                        <span className="text-gray-700">
                             {' '}everyday style
                         </span>
                     </h2>
@@ -62,7 +62,7 @@ export function WhyChooseUs() {
                 </div>
 
                 {/* Features */}
-                <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:mt-12 lg:grid-cols-4">
                     {FEATURES.map(
                         ({
                             title,
@@ -71,9 +71,9 @@ export function WhyChooseUs() {
                         }) => (
                             <div
                                 key={title}
-                                className="group rounded-3xl border border-orange-100 bg-[#fffaf6] p-6 shadow-2xl shadow-gray-50 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200 hover:bg-white hover:shadow-xl"
+                                className="group relative overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-white to-gray-50 p-5 shadow-2xl shadow-gray-100 transition-all duration-300 hover:-translate-y-1 hover:border-gray-300 hover:shadow-2xl sm:p-6"
                             >
-                                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-orange-500 shadow-2xl shadow-gray-50 ring-1 ring-orange-100 transition-transform duration-300 group-hover:scale-105">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100 text-gray-700 ring-1 ring-gray-200 transition-transform duration-300 group-hover:scale-105">
                                     <Icon
                                         className="h-5 w-5"
                                         strokeWidth={1.7}
@@ -93,7 +93,7 @@ export function WhyChooseUs() {
                 </div>
 
                 {/* Bottom statement */}
-                <div className="mx-auto mt-12 max-w-3xl rounded-3xl border border-orange-100 bg-orange-50/70 px-6 py-5 text-center shadow-2xl shadow-gray-50 sm:px-8">
+                <div className="mx-auto mt-10 max-w-3xl rounded-2xl border border-gray-200 bg-gray-100/70 px-6 py-5 text-center shadow-2xl shadow-gray-100 sm:mt-12 sm:px-8">
                     <p className="text-sm leading-6 text-chocolate-soft">
                         <span className="font-semibold text-chocolate">
                             Crafted with intention.

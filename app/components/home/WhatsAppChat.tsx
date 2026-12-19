@@ -8,9 +8,11 @@ import {
     type FormEvent,
 } from 'react';
 
-import { Send, X } from 'lucide-react';
+import { Send, ShoppingCart, X } from 'lucide-react';
 import { SiWhatsapp } from 'react-icons/si';
 import { toast } from 'sonner';
+import Link from 'next/link';
+import { useCartCount } from '@/store/cart.store';
 
 const QUICK_MESSAGES = [
     'Hi! I have a question about an order.',
@@ -30,6 +32,7 @@ export function WhatsAppChat({
 
     const [isOpen, setIsOpen] = useState(false);
     const [message, setMessage] = useState('');
+    const cartCount = useCartCount();
 
     const panelRef = useRef<HTMLDivElement>(null);
     const inputRef = useRef<HTMLTextAreaElement>(null);
@@ -194,9 +197,10 @@ export function WhatsAppChat({
     }
 
     return (
+        <>
         <div
             ref={panelRef}
-            className="fixed bottom-5 right-5 z-[90] sm:bottom-6 sm:right-6"
+            className="fixed bottom-5 left-4 z-[90] sm:bottom-6 sm:left-6"
         >
             {/* =====================================================
                 Chat panel
@@ -206,13 +210,13 @@ export function WhatsAppChat({
                     className="
                         absolute
                         bottom-[68px]
-                        right-0
+                        left-0
                         w-[calc(100vw-2rem)]
                         max-w-[360px]
                         overflow-hidden
                         rounded-2xl
                         border
-                        border-orange-100
+                        border-gray-200
                         bg-white
                         shadow-2xl
                         shadow-black/15
@@ -269,7 +273,7 @@ export function WhatsAppChat({
                     {/* Body */}
                     <div className="bg-[#fffaf5] p-4">
                         {/* Welcome message */}
-                        <div className="rounded-2xl rounded-tl-md bg-white px-3.5 py-3 shadow-sm ring-1 ring-orange-100">
+                        <div className="rounded-2xl rounded-tl-md bg-white px-3.5 py-3 shadow-sm ring-1 ring-gray-200">
                             <p className="text-xs font-medium leading-5 text-slate-700">
                                 Hi! 👋
                                 <br />
@@ -296,7 +300,7 @@ export function WhatsAppChat({
                                             cursor-pointer
                                             rounded-xl
                                             border
-                                            border-orange-100
+                                            border-gray-200
                                             bg-white
                                             px-3
                                             py-2.5
@@ -306,8 +310,8 @@ export function WhatsAppChat({
                                             leading-4
                                             text-slate-600
                                             transition
-                                            hover:border-orange-200
-                                            hover:bg-orange-50
+                                            hover:border-gray-300
+                                            hover:bg-gray-100
                                             hover:text-slate-800
                                         "
                                     >
@@ -322,7 +326,7 @@ export function WhatsAppChat({
                             onSubmit={handleSubmit}
                             className="mt-3"
                         >
-                            <div className="rounded-xl border border-orange-100 bg-white p-2 shadow-sm focus-within:border-orange-300 focus-within:ring-2 focus-within:ring-orange-500/10">
+                            <div className="rounded-xl border border-gray-200 bg-white p-2 shadow-sm focus-within:border-gray-400 focus-within:ring-2 focus-within:ring-gray-700/10">
                                 <textarea
                                     ref={inputRef}
                                     value={message}
@@ -349,7 +353,7 @@ export function WhatsAppChat({
                                     "
                                 />
 
-                                <div className="flex items-center justify-between gap-3 border-t border-orange-50 pt-2">
+                                <div className="flex items-center justify-between gap-3 border-t border-gray-100 pt-2">
                                     <span className="text-[10px] text-slate-400">
                                         WhatsApp will open next
                                     </span>
@@ -391,16 +395,17 @@ export function WhatsAppChat({
             {/* =====================================================
                 Floating button
             ====================================================== */}
-            <button
-                type="button"
-                onClick={handleToggle}
-                aria-label={
-                    isOpen
-                        ? 'Close WhatsApp chat'
-                        : 'Open WhatsApp chat'
-                }
-                aria-expanded={isOpen}
-                className="
+            <div className="flex items-center gap-3">
+                <button
+                    type="button"
+                    onClick={handleToggle}
+                    aria-label={
+                        isOpen
+                            ? 'Close WhatsApp chat'
+                            : 'Open WhatsApp chat'
+                    }
+                    aria-expanded={isOpen}
+                    className="
                     group
                     relative
                     flex
@@ -444,7 +449,23 @@ export function WhatsAppChat({
                         <span className="h-1.5 w-1.5 rounded-full bg-white" />
                     </span>
                 )}
-            </button>
+                </button>
+            </div>
         </div>
+        {cartCount > 0 ? (
+            <div className="fixed right-4 top-1/2 z-[90] -translate-y-1/2 sm:right-6">
+                <Link
+                    href="/cart"
+                    aria-label={`View cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}
+                    className="group relative flex h-14 w-14 animate-pulse items-center justify-center rounded-full border border-gray-600 bg-gradient-to-br from-gray-700 to-gray-950 text-white shadow-xl shadow-gray-900/25 transition hover:scale-105 hover:from-gray-600 hover:to-gray-900 active:scale-95 motion-reduce:animate-none sm:h-15 sm:w-15"
+                >
+                    <span className="absolute inset-0 rounded-full bg-gray-500/30 motion-reduce:animate-none animate-ping" style={{ animationDuration: '3.2s', animationDelay: '1s' }} />
+                    <ShoppingCart className="relative h-6 w-6 transition-transform duration-200 group-hover:-rotate-6 group-hover:scale-110" strokeWidth={1.9} />
+                    <span className="absolute -right-1 -top-1 flex h-6 min-w-6 animate-bounce items-center justify-center rounded-full border-2 border-white bg-emerald-500 px-1 text-[10px] font-bold leading-none text-white shadow-md motion-reduce:animate-none">{cartCount > 99 ? '99+' : cartCount}</span>
+                </Link>
+            </div>
+        ) : null}
+        </>
     );
 }
+

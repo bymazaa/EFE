@@ -40,24 +40,24 @@ export default async function ContactPage() {
     const settings = await getSettings();
 
     return (
-        <main className="min-h-screen bg-[#fff8f2]">
+        <main className="min-h-screen bg-[#f9fafb]">
             {/* ==================================================
                 Hero
             ================================================== */}
-            <section className="relative overflow-hidden border-b border-orange-100">
+            <section className="relative overflow-hidden border-b border-gray-200">
                 <div className="pointer-events-none absolute inset-0">
-                    <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-orange-200/30 blur-3xl" />
+                    <div className="absolute left-1/2 top-0 h-80 w-80 -translate-x-1/2 rounded-full bg-gray-300/30 blur-3xl" />
                     <div className="absolute -right-20 top-20 h-64 w-64 rounded-full bg-amber-100/50 blur-3xl" />
                 </div>
 
                 <div className="relative mx-auto max-w-4xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-                    <span className="inline-flex rounded-full border border-orange-200 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700 shadow-sm">
+                    <span className="inline-flex rounded-full border border-gray-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800 shadow-sm">
                         Get in touch
                     </span>
 
                     <h1 className="mt-6 font-serif text-4xl leading-tight tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
                         We&apos;d love to{' '}
-                        <span className="text-orange-600">
+                        <span className="text-gray-700">
                             hear from you.
                         </span>
                     </h1>
@@ -80,9 +80,9 @@ export default async function ContactPage() {
                     ================================================== */}
                     <div className="space-y-5">
                         {/* Contact Card */}
-                        <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
+                        <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-50">
                             <div className="mb-6">
-                                <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange-600">
+                                <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-700">
                                     Contact Information
                                 </p>
 
@@ -99,9 +99,9 @@ export default async function ContactPage() {
                                 {settings.email ? (
                                     <a
                                         href={`mailto:${settings.email}`}
-                                        className="group flex items-start gap-4 rounded-2xl border border-orange-100 bg-[#fffaf6] p-4 transition hover:border-orange-200 hover:bg-orange-50"
+                                        className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-[#f9fafb] p-4 transition hover:border-gray-300 hover:bg-gray-100"
                                     >
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-500 shadow-sm">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-gray-700 shadow-sm">
                                             <Mail className="h-4 w-4" />
                                         </div>
 
@@ -110,7 +110,7 @@ export default async function ContactPage() {
                                                 Email
                                             </p>
 
-                                            <p className="mt-1 break-all text-sm font-semibold text-chocolate group-hover:text-orange-700">
+                                            <p className="mt-1 break-all text-sm font-semibold text-chocolate group-hover:text-gray-800">
                                                 {settings.email}
                                             </p>
                                         </div>
@@ -120,9 +120,9 @@ export default async function ContactPage() {
                                 {settings.phone ? (
                                     <a
                                         href={`tel:${settings.phone}`}
-                                        className="group flex items-start gap-4 rounded-2xl border border-orange-100 bg-[#fffaf6] p-4 transition hover:border-orange-200 hover:bg-orange-50"
+                                        className="group flex items-start gap-4 rounded-2xl border border-gray-200 bg-[#f9fafb] p-4 transition hover:border-gray-300 hover:bg-gray-100"
                                     >
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-500 shadow-sm">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-gray-700 shadow-sm">
                                             <Phone className="h-4 w-4" />
                                         </div>
 
@@ -131,7 +131,7 @@ export default async function ContactPage() {
                                                 Phone
                                             </p>
 
-                                            <p className="mt-1 text-sm font-semibold text-chocolate group-hover:text-orange-700">
+                                            <p className="mt-1 text-sm font-semibold text-chocolate group-hover:text-gray-800">
                                                 {settings.phone}
                                             </p>
                                         </div>
@@ -139,8 +139,8 @@ export default async function ContactPage() {
                                 ) : null}
 
                                 {settings.address ? (
-                                    <div className="flex items-start gap-4 rounded-2xl border border-orange-100 bg-[#fffaf6] p-4">
-                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-orange-500 shadow-sm">
+                                    <div className="flex items-start gap-4 rounded-2xl border border-gray-200 bg-[#f9fafb] p-4">
+                                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-gray-700 shadow-sm">
                                             <MapPin className="h-4 w-4" />
                                         </div>
 
@@ -159,9 +159,9 @@ export default async function ContactPage() {
                         </div>
 
                         {/* Hours */}
-                        <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
+                        <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-50">
                             <div className="flex items-start gap-4">
-                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                     <Clock3 className="h-5 w-5" />
                                 </div>
 
@@ -185,8 +185,8 @@ export default async function ContactPage() {
                         </div>
 
                         {/* Quick Message */}
-                        <div className="rounded-3xl bg-gradient-to-br from-orange-100 via-orange-50 to-amber-50 p-6 shadow-2xl shadow-orange-100/40">
-                            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-orange-500 shadow-sm">
+                        <div className="rounded-3xl bg-gradient-to-br from-gray-200 via-gray-100 to-amber-50 p-6 shadow-2xl shadow-gray-200/40">
+                            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-gray-700 shadow-sm">
                                 <MessageCircle className="h-5 w-5" />
                             </div>
 
@@ -203,7 +203,7 @@ export default async function ContactPage() {
                             {settings.email ? (
                                 <a
                                     href={`mailto:${settings.email}`}
-                                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-orange-700 transition hover:text-orange-800"
+                                    className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-gray-800 transition hover:text-gray-900"
                                 >
                                     Email us
                                     <Send className="h-4 w-4" />
@@ -215,9 +215,9 @@ export default async function ContactPage() {
                     {/* ==================================================
                         Contact Form
                     ================================================== */}
-                    <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50 sm:p-8 lg:p-10">
+                    <div className="rounded-3xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-50 sm:p-8 lg:p-10">
                         <div className="mb-8">
-                            <p className="text-xs font-bold uppercase tracking-[0.14em] text-orange-600">
+                            <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-700">
                                 Send a message
                             </p>
 
@@ -239,9 +239,9 @@ export default async function ContactPage() {
             {/* ==================================================
                 Bottom CTA
             ================================================== */}
-            <section className="border-t border-orange-100 bg-white">
+            <section className="border-t border-gray-200 bg-white">
                 <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 lg:px-8">
-                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                    <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                         Still exploring?
                     </span>
 

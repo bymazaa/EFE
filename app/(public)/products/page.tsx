@@ -2,8 +2,9 @@ export const dynamic = 'force-dynamic';
 
 import type { Metadata } from 'next';
 
-import { getActiveProducts } from '@/services/product.service';
+import { getFilteredActiveProducts } from '@/services/product.service';
 import { ProductGrid } from '@/app/components/products/productGrid';
+import { ProductListingControls } from '@/app/components/products/ProductListingControls';
 
 export const metadata: Metadata = {
     title: 'Shop Streetwear',
@@ -30,12 +31,18 @@ export const metadata: Metadata = {
     },
 };
 
-export default async function ProductsPage() {
-    const products = await getActiveProducts();
+export default async function ProductsPage({
+    searchParams,
+}: {
+    searchParams: Promise<{ search?: string; sort?: string }>;
+}) {
+    const params = await searchParams;
+    const products = await getFilteredActiveProducts(params);
+    const isFiltered = Boolean(params.search || params.sort && params.sort !== 'newest');
 
     return (
-        <div className="mx-auto max-w-7xl px-2 py-12 sm:px-6 sm:py-16 lg:px-8">
-            <div className="mb-8 text-center">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+            <div className="mb-7 text-center sm:mb-8">
                 <h1 className="font-serif text-3xl text-chocolate sm:text-4xl">
                     Our Streetwear
                 </h1>
@@ -45,7 +52,8 @@ export default async function ProductsPage() {
                 </p>
             </div>
 
-            <ProductGrid products={products} />
+            <ProductListingControls search={params.search} sort={params.sort} />
+            <ProductGrid products={products} isFiltered={isFiltered} />
         </div>
     );
 }

@@ -5,7 +5,7 @@ import { Ruler, Shirt, MoveVertical } from 'lucide-react';
 import { SITE_CONTACT } from '@/lib/site-contact';
 
 export const metadata: Metadata = {
-    title: `Size Guide | ${SITE_CONTACT.brandName}`,
+    title: 'Size Guide',
     description: `Find the right fit with our sweatshirt and jacket size guide, including chest, waist, hip, sleeve and length measurements.`,
     alternates: {
         canonical: '/size-guide',
@@ -125,14 +125,14 @@ const jacketSizes = [
 
 export default function SizeGuidePage() {
     return (
-        <main className="min-h-screen bg-[#fff8f2]">
+        <main className="min-h-screen bg-[#f9fafb]">
             {/* ================================================== */}
             {/* Header */}
             {/* ================================================== */}
 
-            <section className="border-b border-orange-100 bg-white">
+            <section className="border-b border-gray-200 bg-white">
                 <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-                    <span className="inline-flex rounded-full border border-orange-200 bg-[#fff8f2] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-orange-700 shadow-sm">
+                    <span className="inline-flex rounded-full border border-gray-300 bg-[#f9fafb] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800 shadow-sm">
                         Find Your Fit
                     </span>
 
@@ -152,10 +152,10 @@ export default function SizeGuidePage() {
             {/* How to Measure */}
             {/* ================================================== */}
 
-            <section className="border-b border-orange-100 bg-[#fff8f2]">
+            <section className="border-b border-gray-200 bg-[#f9fafb]">
                 <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
                     <div className="mx-auto max-w-2xl text-center">
-                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                             How to Measure
                         </span>
 
@@ -172,8 +172,8 @@ export default function SizeGuidePage() {
 
                     <div className="mt-10 grid gap-4 md:grid-cols-3">
                         {/* Bust */}
-                        <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                 <Ruler
                                     className="h-5 w-5"
                                     strokeWidth={1.7}
@@ -192,8 +192,8 @@ export default function SizeGuidePage() {
                         </div>
 
                         {/* Waist */}
-                        <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                 <Shirt
                                     className="h-5 w-5"
                                     strokeWidth={1.7}
@@ -211,8 +211,8 @@ export default function SizeGuidePage() {
                         </div>
 
                         {/* Hips */}
-                        <div className="rounded-3xl border border-orange-100 bg-white p-6 shadow-2xl shadow-gray-50">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-50 text-orange-500">
+                        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100">
+                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
                                 <MoveVertical
                                     className="h-5 w-5"
                                     strokeWidth={1.7}
@@ -236,10 +236,10 @@ export default function SizeGuidePage() {
             {/* Sweatshirt Size Chart */}
             {/* ================================================== */}
 
-            <section className="border-b border-orange-100 bg-white">
+            <section className="border-b border-gray-200 bg-white">
                 <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
                     <div className="mb-8">
-                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                             Size Chart
                         </span>
 
@@ -252,28 +252,28 @@ export default function SizeGuidePage() {
                         </p>
                     </div>
 
-                    <div className="overflow-hidden rounded-2xl border border-orange-200 bg-white shadow-xl shadow-gray-100">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[760px] border-collapse text-left">
                                 <thead>
-                                    <tr className="bg-[#dbc09b]">
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                    <tr className="bg-gray-800">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Size
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Chest (inches)
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Waist (inches)
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Hip (inches)
                                         </th>
 
-                                        <th className="px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Length (inches)
                                         </th>
                                     </tr>
@@ -283,25 +283,25 @@ export default function SizeGuidePage() {
                                     {sweatshirtSizes.map((item) => (
                                         <tr
                                             key={item.size}
-                                            className="border-t border-orange-900/30 transition hover:bg-[#fff8f2]"
+                                            className="border-t border-gray-200 transition hover:bg-[#f9fafb]"
                                         >
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-bold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-bold text-gray-800">
                                                 {item.size}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.chest}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.waist}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.hip}
                                             </td>
 
-                                            <td className="px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.length}
                                             </td>
                                         </tr>
@@ -317,10 +317,10 @@ export default function SizeGuidePage() {
             {/* Jacket Size Chart */}
             {/* ================================================== */}
 
-            <section className="bg-[#fff8f2]">
+            <section className="bg-[#f9fafb]">
                 <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 sm:py-20 lg:px-8">
                     <div className="mb-8">
-                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-orange-600">
+                        <span className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
                             Size Chart
                         </span>
 
@@ -333,35 +333,35 @@ export default function SizeGuidePage() {
                         </p>
                     </div>
 
-                    <div className="overflow-hidden rounded-2xl border border-orange-200 bg-white shadow-xl shadow-gray-100">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
                         <div className="overflow-x-auto">
                             <table className="w-full min-w-[900px] border-collapse text-left">
                                 <thead>
-                                    <tr className="bg-[#dbc09b]">
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                    <tr className="bg-gray-800">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Size
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Chest (inches)
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Waist (inches)
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Hip (inches)
                                         </th>
 
-                                        <th className="border-r border-orange-900/40 px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="border-r border-gray-700 px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Sleeve Length
                                             <span className="block text-xs">
                                                 (inches)
                                             </span>
                                         </th>
 
-                                        <th className="px-5 py-4 text-center text-sm font-bold text-[#5a3924] sm:text-base">
+                                        <th className="px-5 py-4 text-center text-sm font-bold text-white sm:text-base">
                                             Jacket Length
                                             <span className="block text-xs">
                                                 (inches)
@@ -374,29 +374,29 @@ export default function SizeGuidePage() {
                                     {jacketSizes.map((item) => (
                                         <tr
                                             key={item.size}
-                                            className="border-t border-orange-900/30 transition hover:bg-[#fff8f2]"
+                                            className="border-t border-gray-200 transition hover:bg-[#f9fafb]"
                                         >
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-bold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-bold text-gray-800">
                                                 {item.size}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.chest}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.waist}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.hip}
                                             </td>
 
-                                            <td className="border-r border-orange-900/30 px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="border-r border-gray-200 px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.sleeve}
                                             </td>
 
-                                            <td className="px-5 py-4 text-center font-semibold text-[#5a3924]">
+                                            <td className="px-5 py-4 text-center font-semibold text-gray-800">
                                                 {item.jacket}
                                             </td>
                                         </tr>

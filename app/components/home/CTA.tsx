@@ -10,32 +10,32 @@ export function FinalCTA({
     brandName: string;
 }) {
     return (
-        <section className="relative overflow-hidden bg-[#fff8f2]">
+        <section className="relative overflow-hidden bg-[#f9fafb]">
             {/* Background glow */}
-            <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-orange-200/40 blur-3xl" />
+            <div className="pointer-events-none absolute left-1/2 top-1/2 h-96 w-96 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gray-300/40 blur-3xl" />
 
             <div className="relative mx-auto max-w-7xl px-4 py-20 sm:px-6 sm:py-24 lg:px-8">
-                <div className="relative overflow-hidden rounded-[2rem] border border-orange-200 bg-gradient-to-br from-orange-100 via-orange-50 to-amber-50 px-6 py-14 text-center shadow-2xl shadow-orange-100/50 sm:px-10 sm:py-16 lg:px-16">
+                <div className="relative overflow-hidden rounded-[2rem] border border-gray-300 bg-gradient-to-br from-gray-200 via-gray-100 to-amber-50 px-6 py-14 text-center shadow-2xl shadow-gray-200/50 sm:px-10 sm:py-16 lg:px-16">
                     {/* Decorative circles */}
-                    <div className="pointer-events-none absolute -left-12 -top-12 h-32 w-32 rounded-full border border-orange-200/70 bg-white/30" />
+                    <div className="pointer-events-none absolute -left-12 -top-12 h-32 w-32 rounded-full border border-gray-300/70 bg-white/30" />
 
-                    <div className="pointer-events-none absolute -bottom-16 -right-10 h-40 w-40 rounded-full border border-orange-200/70 bg-white/20" />
+                    <div className="pointer-events-none absolute -bottom-16 -right-10 h-40 w-40 rounded-full border border-gray-300/70 bg-white/20" />
 
                     {/* Icon */}
-                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-orange-500 shadow-lg shadow-orange-100">
+                    <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-gray-700 shadow-lg shadow-gray-200">
                         <Sparkles
                             className="h-5 w-5"
                             strokeWidth={1.7}
                         />
                     </div>
 
-                    <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-orange-600">
+                    <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-gray-700">
                         Step Into the World of EFE
                     </p>
 
                     <h2 className="mx-auto mt-4 max-w-2xl font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
                         More Than a Brand.
-                        <span className="text-orange-600">
+                        <span className="text-gray-700">
                             {' '}A Lifestyle of EXCELLENCE!
                         </span>
                     </h2>
@@ -50,7 +50,7 @@ export function FinalCTA({
                             className={buttonVariants({
                                 size: 'lg',
                                 className:
-                                    'group rounded-2xl px-7 shadow-lg shadow-orange-200',
+                                    'group rounded-2xl px-7 shadow-lg shadow-gray-300',
                             })}
                         >
                             Discover Our Collection
@@ -60,7 +60,7 @@ export function FinalCTA({
 
                         <Link
                             href="/about"
-                            className="inline-flex items-center justify-center rounded-2xl border border-orange-200 bg-white px-7 py-3 text-sm font-semibold text-chocolate shadow-2xl shadow-gray-50 transition hover:border-orange-300 hover:bg-orange-50"
+                            className="inline-flex items-center justify-center rounded-2xl border border-gray-300 bg-white px-7 py-3 text-sm font-semibold text-chocolate shadow-2xl shadow-gray-50 transition hover:border-gray-400 hover:bg-gray-100"
                         >
                             Our Story
                         </Link>
@@ -74,3 +74,4 @@ export function FinalCTA({
         </section>
     );
 }
+

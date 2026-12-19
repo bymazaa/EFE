@@ -67,3 +67,4 @@ export function PaymentStatusBadge({ status }: { status: PaymentStatus }) {
         </Badge>
     );
 }
+

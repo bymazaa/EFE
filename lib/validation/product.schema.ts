@@ -107,6 +107,13 @@ export const setProductActiveSchema = z.object({
 export const productListQuerySchema = z.object({
     page: pageSchema,
     search: searchSchema,
+    status: z.enum(['all', 'active', 'inactive']).optional().default('all'),
+    inventory: z.enum(['all', 'in-stock', 'low-stock', 'out-of-stock']).optional().default('all'),
+});
+
+export const publicProductListQuerySchema = z.object({
+    search: searchSchema,
+    sort: z.enum(['newest', 'price-low', 'price-high', 'name']).optional().default('newest'),
 });
 
 /* -------------------------------------------------------------------------- */

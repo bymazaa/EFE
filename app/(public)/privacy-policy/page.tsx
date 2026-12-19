@@ -4,7 +4,7 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 
 export const metadata: Metadata = {
-    title: `Privacy Policy | ${SITE_CONTACT.brandName}`,
+    title: 'Privacy Policy',
     description: `How ${SITE_CONTACT.brandName} collects, uses and protects your information when you shop for streetwear with us.`,
     alternates: { canonical: '/privacy-policy' },
 };
@@ -158,7 +158,7 @@ export default function PrivacyPolicyPage() {
                     To make a request, email us at{' '}
                     <a
                         href={`mailto:${SITE_CONTACT.email}`}
-                        className="text-[#E8751A] underline underline-offset-2"
+                        className="text-[#374151] underline underline-offset-2"
                     >
                         {SITE_CONTACT.email}
                     </a>
@@ -192,7 +192,7 @@ export default function PrivacyPolicyPage() {
                         <span className="text-[#B0703A]">Email: </span>
                         <a
                             href={`mailto:${SITE_CONTACT.email}`}
-                            className="text-[#E8751A] underline underline-offset-2"
+                            className="text-[#374151] underline underline-offset-2"
                         >
                             {SITE_CONTACT.email}
                         </a>
@@ -218,7 +218,7 @@ export default function PrivacyPolicyPage() {
                     See also our{' '}
                     <Link
                         href="/terms"
-                        className="text-[#E8751A] underline underline-offset-2"
+                        className="text-[#374151] underline underline-offset-2"
                     >
                         Terms &amp; Conditions
                     </Link>
@@ -228,3 +228,4 @@ export default function PrivacyPolicyPage() {
         </LegalLayout>
     );
 }
+

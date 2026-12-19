@@ -107,7 +107,7 @@ export function PaymentMethod({
     error,
 }: PaymentMethodProps) {
     return (
-        <section className="w-full rounded-3xl border border-orange-100 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+        <section className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
             {/* *=========================================================*
              * Header
              *=========================================================* */}
@@ -155,8 +155,8 @@ export function PaymentMethod({
                                 sm:gap-4 sm:p-4
                                 ${
                                     selected
-                                        ? 'border-orange-300 bg-white shadow-lg shadow-orange-100/70 ring-4 ring-orange-50'
-                                        : 'border-gray-200 bg-white hover:border-orange-200 hover:bg-orange-50/30 hover:shadow-md hover:shadow-orange-50'
+                                        ? 'border-gray-400 bg-white shadow-lg shadow-gray-200/70 ring-4 ring-gray-100'
+                                        : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-100/30 hover:shadow-md hover:shadow-gray-100'
                                 }
                             `}
                         >
@@ -173,8 +173,8 @@ export function PaymentMethod({
                                     sm:h-12 sm:w-12
                                     ${
                                         selected
-                                            ? 'border-orange-100 shadow-sm'
-                                            : 'border-gray-100 group-hover:border-orange-100'
+                                            ? 'border-gray-200 shadow-sm'
+                                            : 'border-gray-100 group-hover:border-gray-200'
                                     }
                                     ${option.iconBackgroundClassName}
                                 `}
@@ -223,8 +223,8 @@ export function PaymentMethod({
                                     transition-all duration-200
                                     ${
                                         selected
-                                            ? 'border-orange-500 bg-orange-500 text-white shadow-sm shadow-orange-200'
-                                            : 'border-gray-200 bg-white text-transparent group-hover:border-orange-300'
+                                            ? 'border-gray-700 bg-gray-700 text-white shadow-sm shadow-gray-300'
+                                            : 'border-gray-200 bg-white text-transparent group-hover:border-gray-400'
                                     }
                                 `}
                                 aria-hidden="true"

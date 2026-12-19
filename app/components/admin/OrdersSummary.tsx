@@ -25,40 +25,45 @@ export function OrdersSummary({
             value: summary.total,
             icon: ShoppingBag,
             iconWrapper:
-                'bg-slate-100 text-slate-600',
+                'bg-slate-100 text-slate-700',
             valueColor: 'text-slate-900',
+            cardTone: 'border-slate-200 bg-slate-50/80 hover:bg-slate-50',
         },
         {
             label: 'Pending',
             value: summary.pending,
             icon: Clock3,
             iconWrapper:
-                'bg-amber-100 text-amber-700',
-            valueColor: 'text-amber-700',
+                'bg-amber-50 text-amber-700',
+            valueColor: 'text-amber-800',
+            cardTone: 'border-amber-100 bg-amber-50/60 hover:bg-amber-50/80',
         },
         {
             label: 'Confirmed',
             value: summary.confirmed,
             icon: CheckCircle2,
             iconWrapper:
-                'bg-blue-100 text-blue-700',
-            valueColor: 'text-blue-700',
+                'bg-sky-50 text-sky-700',
+            valueColor: 'text-sky-800',
+            cardTone: 'border-sky-100 bg-sky-50/60 hover:bg-sky-50/80',
         },
         {
             label: 'Delivered',
             value: summary.delivered,
             icon: PackageCheck,
             iconWrapper:
-                'bg-emerald-100 text-emerald-700',
-            valueColor: 'text-emerald-700',
+                'bg-emerald-50 text-emerald-700',
+            valueColor: 'text-emerald-800',
+            cardTone: 'border-emerald-100 bg-emerald-50/60 hover:bg-emerald-50/80',
         },
         {
             label: 'Cancelled',
             value: summary.cancelled,
             icon: XCircle,
             iconWrapper:
-                'bg-red-100 text-red-600',
-            valueColor: 'text-red-600',
+                'bg-rose-50 text-rose-700',
+            valueColor: 'text-rose-800',
+            cardTone: 'border-rose-100 bg-rose-50/60 hover:bg-rose-50/80',
         },
     ];
 
@@ -70,7 +75,7 @@ export function OrdersSummary({
                 return (
                     <div
                         key={item.label}
-                        className="group rounded-xl border border-amber-200/70 bg-white p-4 shadow-2xl shadow-gray-100 transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-300 hover:shadow-md"
+                        className={`group rounded-xl border p-4 shadow-2xl shadow-gray-50 transition-all duration-200 hover:-translate-y-0.5 hover:shadow-md ${item.cardTone}`}
                     >
                         <div className="flex items-start justify-between gap-3">
                             <div className="min-w-0">

@@ -7,6 +7,7 @@ import { ArrowLeft, ShieldCheck } from 'lucide-react';
 
 import { getCurrentAdmin } from '@/lib/auth';
 import { getSettings } from '@/services/settings.service';
+import { isInitialSetupComplete } from '@/services/setup.service';
 
 import { Card, CardBody } from '@/app/components/ui/Card';
 import { LoginForm } from '@/app/components/admin/LoginForm';
@@ -21,6 +22,7 @@ export default async function AdminLoginPage() {
     const admin = await getCurrentAdmin();
 
     if (admin) redirect('/admin');
+    if (!(await isInitialSetupComplete())) redirect('/setup');
 
     const settings = await getSettings();
 
@@ -29,7 +31,7 @@ export default async function AdminLoginPage() {
             <div className="w-full max-w-md">
                 <Link
                     href="/"
-                    className="mb-7 inline-flex items-center gap-2 rounded-xl border border-orange-100 bg-white px-3.5 py-2.5 text-sm font-medium text-chocolate-soft shadow-sm transition hover:border-orange-200 hover:bg-orange-50 hover:text-chocolate"
+                    className="mb-7 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-sm font-medium text-chocolate-soft shadow-sm transition hover:border-gray-300 hover:bg-gray-100 hover:text-chocolate"
                 >
                     <ArrowLeft className="h-4 w-4" />
                     Back to storefront
@@ -56,7 +58,7 @@ export default async function AdminLoginPage() {
                     <p className="mt-2 text-sm text-chocolate-soft">Sign in to manage your storefront.</p>
                 </div>
 
-                <Card elevation="lifted" className="overflow-hidden rounded-2xl border-orange-100 shadow-2xl shadow-gray-100">
+                <Card elevation="lifted" className="overflow-hidden rounded-2xl border-gray-200 shadow-2xl shadow-gray-100">
                     <CardBody className="p-5 sm:p-7">
                         <div className="mb-6 flex items-center gap-2 rounded-xl border border-emerald-100 bg-emerald-50/70 px-3.5 py-3 text-xs font-medium text-emerald-800">
                             <ShieldCheck className="h-4 w-4 shrink-0" />
@@ -77,3 +79,4 @@ export default async function AdminLoginPage() {
         </div>
     );
 }
+

@@ -45,7 +45,7 @@ export function LegalLayout({
                             <a
                                 key={section.id}
                                 href={`#${section.id}`}
-                                className="block py-1 text-[13px] leading-snug text-[#6B4A35] transition-colors hover:text-[#E8751A]"
+                                className="block py-1 text-[13px] leading-snug text-[#6B4A35] transition-colors hover:text-[#374151]"
                             >
                                 {section.label}
                             </a>
@@ -78,3 +78,4 @@ export function LegalSection({
         </section>
     );
 }
+

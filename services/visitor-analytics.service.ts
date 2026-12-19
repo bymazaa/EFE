@@ -67,7 +67,7 @@ export async function getVisitorAnalytics() {
     const since = new Date(Date.now() - RETENTION_DAYS * 24 * 60 * 60 * 1000);
     const match = { createdAt: { $gte: since } };
 
-    const [totalRequests, uniqueIps, visitors, countries, sources, popularPages, devices, recentEvents] = await Promise.all([
+    const [totalRequests, uniqueIps, visitors, countries, cities, popularPages, devices, recentEvents] = await Promise.all([
         VisitEvent.countDocuments(match),
         VisitEvent.distinct('ip', match),
         VisitEvent.aggregate([
@@ -94,8 +94,8 @@ export async function getVisitorAnalytics() {
             { $limit: 8 },
         ]),
         VisitEvent.aggregate([
-            { $match: match },
-            { $group: { _id: '$source', requests: { $sum: 1 } } },
+            { $match: { ...match, city: { $nin: ['Unknown', ''] } } },
+            { $group: { _id: { city: '$city', country: '$country' }, requests: { $sum: 1 } } },
             { $sort: { requests: -1 } },
             { $limit: 8 },
         ]),
@@ -128,7 +128,7 @@ export async function getVisitorAnalytics() {
             deviceType: visitor.deviceType || 'Unknown',
         })),
         countries: countries.map((row) => ({ name: row._id || 'Unknown', requests: row.requests })),
-        sources: sources.map((row) => ({ name: row._id || 'Direct', requests: row.requests })),
+        cities: cities.map((row) => ({ city: row._id.city || 'Unknown', country: row._id.country || 'Unknown', requests: row.requests })),
         popularPages: popularPages.map((row) => ({ name: row._id || '/', requests: row.requests })),
         devices: devices.map((row) => ({ name: row._id || 'Unknown', requests: row.requests })),
         recentEvents: recentEvents.map((event) => ({
@@ -142,6 +142,11 @@ export async function getVisitorAnalytics() {
         })),
         retentionDays: RETENTION_DAYS,
     };
+}
+
+export async function countVisitEventsBetween(start: Date, end: Date) {
+    await connectDB();
+    return VisitEvent.countDocuments({ createdAt: { $gte: start, $lt: end } });
 }
 
 export async function clearExpiredVisitorData() {
