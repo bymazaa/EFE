@@ -4,19 +4,10 @@ import { useEffect, useRef, useState, useTransition, type FormEvent } from 'reac
 import { useRouter } from 'next/navigation';
 import { Eye, EyeOff, MapPin, ShieldCheck, Store, UserRound } from 'lucide-react';
 import { completeInitialSetupAction } from '@/app/setup/actions';
+import { formatUsPhoneNumber, getUsPhoneNationalNumber } from '@/lib/phone';
 
 const inputClass = 'h-11 w-full rounded-xl border border-gray-200 bg-white px-3.5 text-sm text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-gray-400 focus:ring-2 focus:ring-gray-200';
 const labelClass = 'mb-1.5 block text-xs font-semibold text-gray-700';
-const CALLING_CODES = ['880', '971', '966', '965', '974', '973', '968', '962', '961', '353', '358', '351', '420', '421', '852', '853', '886', '977', '91', '92', '93', '98', '60', '62', '63', '65', '66', '81', '82', '84', '44', '49', '33', '34', '39', '31', '32', '41', '43', '46', '47', '48', '61', '64', '27', '20', '7', '1'];
-
-function formatInternationalPhone(value: string) {
-    const digits = value.replace(/\D/g, '').slice(0, 15);
-    if (!digits) return '';
-    const callingCode = CALLING_CODES.find((code) => digits.startsWith(code)) ?? digits.slice(0, 3);
-    const subscriber = digits.slice(callingCode.length).replace(/(\d{3})(?=\d)/g, '$1 ');
-    return `+${callingCode}${subscriber ? ` ${subscriber}` : ''}`;
-}
-
 type AddressSuggestion = {
     properties: {
         formatted?: string;
@@ -55,7 +46,7 @@ export function SetupWizardForm({ defaultWebsiteUrl }: { defaultWebsiteUrl: stri
                 logoUrl: value('logoUrl'),
                 websiteUrl: value('websiteUrl'),
                 email: value('storeEmail'),
-                phone: value('phone'),
+                phone,
                 address: value('address'),
                 shippingCost: Number(value('shippingCost') || 0),
                 social: {
@@ -63,7 +54,7 @@ export function SetupWizardForm({ defaultWebsiteUrl }: { defaultWebsiteUrl: stri
                     instagram: value('instagram'),
                     twitter: value('twitter'),
                     tiktok: value('tiktok'),
-                    whatsapp: value('whatsapp'),
+                    whatsapp,
                 },
             },
         };
@@ -118,7 +109,7 @@ export function SetupWizardForm({ defaultWebsiteUrl }: { defaultWebsiteUrl: stri
                     <div><label className={labelClass} htmlFor="logoUrl">Logo URL <span className="font-normal text-gray-400">(optional)</span></label><input id="logoUrl" name="logoUrl" type="url" className={inputClass} placeholder="https://..." /></div>
                     <div><label className={labelClass} htmlFor="shippingCost">Default shipping cost</label><input id="shippingCost" name="shippingCost" type="number" min="0" max="1000" step="0.01" defaultValue="0" className={inputClass} /></div>
                     <div><label className={labelClass} htmlFor="storeEmail">Store contact email</label><input id="storeEmail" name="storeEmail" type="email" autoComplete="email" className={inputClass} placeholder="support@example.com" /></div>
-                    <div><label className={labelClass} htmlFor="phone">Store phone</label><input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" value={phone} onChange={(event) => setPhone(formatInternationalPhone(event.target.value))} className={inputClass} placeholder="+1 555 123 4567" /><p className="mt-1 text-[11px] text-gray-500">Country code, a space, then the number.</p></div>
+                    <UsPhoneField id="phone" label="Store phone" value={phone} onChange={setPhone} />
                     <div className="sm:col-span-2"><label className={labelClass} htmlFor="address">Business address</label><BusinessAddressAutocomplete value={address} onChange={setAddress} /><p className="mt-1 text-[11px] text-gray-500">{process.env.NEXT_PUBLIC_GEOAPIFY_API_KEY ? 'Start typing and choose a suggested US address.' : 'Address suggestions need NEXT_PUBLIC_GEOAPIFY_API_KEY; you can still type the address.'}</p></div>
                 </div>
             </section>
@@ -130,7 +121,7 @@ export function SetupWizardForm({ defaultWebsiteUrl }: { defaultWebsiteUrl: stri
                     <div><label className={labelClass} htmlFor="tiktok">TikTok URL</label><input id="tiktok" name="tiktok" type="url" className={inputClass} placeholder="https://tiktok.com/@yourbrand" /></div>
                     <div><label className={labelClass} htmlFor="facebook">Facebook URL</label><input id="facebook" name="facebook" type="url" className={inputClass} placeholder="https://facebook.com/yourbrand" /></div>
                     <div><label className={labelClass} htmlFor="twitter">X / Twitter URL</label><input id="twitter" name="twitter" type="url" className={inputClass} placeholder="https://x.com/yourbrand" /></div>
-                    <div><label className={labelClass} htmlFor="whatsapp">WhatsApp number</label><input id="whatsapp" name="whatsapp" type="tel" inputMode="tel" autoComplete="tel" value={whatsapp} onChange={(event) => setWhatsapp(formatInternationalPhone(event.target.value))} className={inputClass} placeholder="+1 555 123 4567" /><p className="mt-1 text-[11px] text-gray-500">Country code, a space, then the number.</p></div>
+                    <UsPhoneField id="whatsapp" label="WhatsApp number" value={whatsapp} onChange={setWhatsapp} />
                 </div>
             </details>
 
@@ -141,6 +132,30 @@ export function SetupWizardForm({ defaultWebsiteUrl }: { defaultWebsiteUrl: stri
             </button>
             <p className="text-center text-xs leading-5 text-gray-500">Passwords are stored securely as a one-way hash. Once completed, this setup screen is locked.</p>
         </form>
+    );
+}
+
+function UsPhoneField({ id, label, value, onChange }: { id: string; label: string; value: string; onChange: (value: string) => void }) {
+    return (
+        <div>
+            <label className={labelClass} htmlFor={id}>{label}</label>
+            <div className="relative">
+                <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 border-r border-gray-300 pr-2 text-sm font-medium text-gray-700">+1</span>
+                <input
+                    id={id}
+                    name={id}
+                    type="tel"
+                    inputMode="tel"
+                    autoComplete="tel"
+                    value={getUsPhoneNationalNumber(value)}
+                    onChange={(event) => onChange(formatUsPhoneNumber(event.target.value))}
+                    className={`${inputClass} pl-14`}
+                    placeholder="212 555 1234"
+                    maxLength={12}
+                />
+            </div>
+            <p className="mt-1 text-[11px] text-gray-500">Country code +1 is fixed. Enter the 10-digit US number.</p>
+        </div>
     );
 }
 

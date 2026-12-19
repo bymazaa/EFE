@@ -43,6 +43,29 @@ export function ContactInformation({
         });
     };
 
+    const phoneNumber = value.phone.replace(/^\+1\s*/, '');
+
+    const updatePhoneNumber = (input: string) => {
+        let digits = input.replace(/\D/g, '');
+
+        // Allow pasting a complete +1 number while keeping the country code fixed.
+        if (digits.length === 11 && digits.startsWith('1')) {
+            digits = digits.slice(1);
+        }
+
+        digits = digits.slice(0, 10);
+
+        const formattedNumber = [
+            digits.slice(0, 3),
+            digits.slice(3, 6),
+            digits.slice(6, 10),
+        ]
+            .filter(Boolean)
+            .join(' ');
+
+        updateField('phone', formattedNumber ? `+1 ${formattedNumber}` : '');
+    };
+
     return (
         <section className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
             <div className="mb-5 sm:mb-6">
@@ -133,29 +156,39 @@ export function ContactInformation({
                     <div className="relative">
                         <Phone className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-gray-400" />
 
+                        <span
+                            aria-hidden="true"
+                            className="absolute left-10 top-1/2 -translate-y-1/2 border-r border-gray-300 pr-2 text-sm font-medium text-gray-700"
+                        >
+                            +1
+                        </span>
+
                         <input
                             type="tel"
-                            value={value.phone}
+                            value={phoneNumber}
                             onChange={(e) =>
-                                updateField(
-                                    'phone',
-                                    e.target.value,
-                                )
+                                updatePhoneNumber(e.target.value)
                             }
-                            placeholder="Phone number"
+                            placeholder="212 555 1234"
                             autoComplete="tel"
                             inputMode="tel"
-                            className={inputClass(
-                                errors?.phone,
-                            )}
+                            maxLength={12}
+                            aria-label="US phone number"
+                            aria-invalid={Boolean(errors?.phone)}
+                            aria-describedby={errors?.phone ? 'checkout-phone-error' : 'checkout-phone-hint'}
+                            className={`${inputClass(errors?.phone)} pl-[4.5rem]`}
                         />
                     </div>
 
                     {errors?.phone && (
-                        <p className="mt-1.5 text-xs leading-5 text-red-500">
+                        <p id="checkout-phone-error" className="mt-1.5 text-xs leading-5 text-red-500">
                             {errors.phone}
                         </p>
                     )}
+
+                    <p id="checkout-phone-hint" className="mt-1.5 text-xs leading-5 text-gray-500">
+                        Country code +1 is fixed. Enter your 10-digit US number.
+                    </p>
                 </div>
             </div>
         </section>

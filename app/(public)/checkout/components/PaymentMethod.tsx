@@ -128,8 +128,8 @@ export function PaymentMethod({
 
             <div
                 className="space-y-3"
-                role="radiogroup"
-                aria-label="Payment method"
+                role="group"
+                aria-label="Payment method options"
             >
                 {PAYMENT_OPTIONS.map((option) => {
                     const Icon = option.icon;
@@ -235,6 +235,10 @@ export function PaymentMethod({
                     );
                 })}
             </div>
+
+            <p className="mt-3 text-xs leading-5 text-gray-500">
+                PayPal, Pay Later, Venmo, Apple Pay, and Google Pay availability depends on your account, location, and device. The selected method is checked before payment.
+            </p>
 
             {/* *=========================================================*
              * Validation error

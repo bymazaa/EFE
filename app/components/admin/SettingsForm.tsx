@@ -7,6 +7,7 @@ import {
 } from '@/app/admin/(dashboard)/settings/actions';
 
 import { DEFAULT_CURRENCY } from '@/lib/constants';
+import { formatUsPhoneNumber, getUsPhoneNationalNumber } from '@/lib/phone';
 
 import type { SiteSettingsDTO } from '@/services/settings.service';
 
@@ -85,23 +86,6 @@ type ActionResultWithErrors = {
     data?: unknown;
     fieldErrors?: Record<string, string[]>;
 };
-
-const COMMON_CALLING_CODES = [
-    '880', '971', '966', '965', '974', '973', '968', '962', '961',
-    '353', '358', '351', '420', '421', '852', '853', '886', '977',
-    '91', '92', '93', '98', '60', '62', '63', '65', '66', '81', '82', '84',
-    '44', '49', '33', '34', '39', '31', '32', '41', '43', '46', '47', '48',
-    '61', '64', '27', '20', '7', '1',
-];
-
-function formatInternationalPhone(input: string) {
-    const digits = input.replace(/\D/g, '').slice(0, 15);
-    if (!digits) return '';
-    const callingCode = COMMON_CALLING_CODES.find((code) => digits.startsWith(code)) ?? digits.slice(0, 3);
-    const subscriber = digits.slice(callingCode.length);
-    const groupedSubscriber = subscriber.replace(/(\d{3})(?=\d)/g, '$1 ');
-    return `+${callingCode}${groupedSubscriber ? ` ${groupedSubscriber}` : ''}`;
-}
 
 function extractFieldErrors(
     result: ActionResultWithErrors,
@@ -186,7 +170,7 @@ export default function SettingsForm({
             ...prev,
             social: {
                 ...prev.social,
-                [key]: key === 'whatsapp' ? formatInternationalPhone(value) : value,
+                [key]: key === 'whatsapp' ? formatUsPhoneNumber(value) : value,
             },
         }));
 
@@ -547,42 +531,29 @@ function handleSubmit(
                                 <Field
                                     label="Phone"
                                     htmlFor="phone"
-                                    hint="Include +country code, a space, then the number. Example: +1 212 555 1234."
+                                    hint="Country code +1 is fixed. Enter the 10-digit US number."
                                     error={
                                         fieldErrors.phone
                                     }
                                 >
-                                    <input
-                                        id="phone"
-                                        name="phone"
-                                        type="tel"
-                                        placeholder="+1 212 555 1234"
-                                        value={
-                                            form.phone
-                                        }
-                                        onChange={(event) =>
-                                            set(
-                                                'phone',
-                                                formatInternationalPhone(event.target.value),
-                                            )
-                                        }
-                                        autoComplete="tel"
-                                        inputMode="tel"
-                                        disabled={isPending}
-                                        aria-invalid={Boolean(
-                                            fieldErrors.phone,
-                                        )}
-                                        aria-describedby={
-                                            fieldErrors.phone
-                                                ? 'phone-feedback'
-                                                : undefined
-                                        }
-                                        className={`${inputClass} ${
-                                            fieldErrors.phone
-                                                ? errorInputClass
-                                                : ''
-                                        } disabled:cursor-not-allowed disabled:opacity-60`}
-                                    />
+                                    <div className="relative">
+                                        <span aria-hidden="true" className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 border-r border-gray-300 pr-2 text-sm font-medium text-slate-700">+1</span>
+                                        <input
+                                            id="phone"
+                                            name="phone"
+                                            type="tel"
+                                            placeholder="212 555 1234"
+                                            value={getUsPhoneNationalNumber(form.phone)}
+                                            onChange={(event) => set('phone', formatUsPhoneNumber(event.target.value))}
+                                            autoComplete="tel"
+                                            inputMode="tel"
+                                            maxLength={12}
+                                            disabled={isPending}
+                                            aria-invalid={Boolean(fieldErrors.phone)}
+                                            aria-describedby={fieldErrors.phone ? 'phone-feedback' : undefined}
+                                            className={`${inputClass} pl-14 ${fieldErrors.phone ? errorInputClass : ''} disabled:cursor-not-allowed disabled:opacity-60`}
+                                        />
+                                    </div>
                                 </Field>
 
                                 <Field
@@ -698,7 +669,7 @@ function handleSubmit(
                                 value={
                                     form.social.whatsapp
                                 }
-                                placeholder="+1 213 792 0038"
+                                placeholder="212 555 1234"
                                 type="tel"
                                 disabled={isPending}
                                 error={
@@ -1006,6 +977,7 @@ function SocialField({
 }) {
     const feedbackId =
         `${htmlFor}-feedback`;
+    const displayedValue = type === 'tel' ? getUsPhoneNationalNumber(value) : value;
 
     return (
         <div className="min-w-0">
@@ -1023,16 +995,20 @@ function SocialField({
                     {icon}
                 </span>
 
+                {type === 'tel' ? (
+                    <span aria-hidden="true" className="pointer-events-none absolute left-10 top-1/2 -translate-y-1/2 border-r border-gray-300 pr-2 text-sm font-medium text-slate-700">
+                        +1
+                    </span>
+                ) : null}
+
                 <input
                     id={htmlFor}
                     name={htmlFor}
                     type={type}
                     inputMode={type === 'tel' ? 'tel' : undefined}
-                    value={value}
+                    value={displayedValue}
                     onChange={(event) =>
-                        onChange(
-                            event.target.value,
-                        )
+                        onChange(type === 'tel' ? formatUsPhoneNumber(event.target.value) : event.target.value)
                     }
                     placeholder={placeholder}
                     disabled={disabled}
@@ -1042,7 +1018,7 @@ function SocialField({
                             ? feedbackId
                             : undefined
                     }
-                    className={`${inputClass} pl-9 ${
+                    className={`${inputClass} ${type === 'tel' ? 'pl-20' : 'pl-9'} ${
                         error
                             ? errorInputClass
                             : ''
@@ -1090,13 +1066,14 @@ function BusinessAddressAutocomplete({
     const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
     const [isLoading, setIsLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
+    const [query, setQuery] = useState('');
     const abortRef = useRef<AbortController | null>(null);
     const feedbackId = 'address-feedback';
 
     useEffect(() => {
-        const query = value.trim();
+        const searchText = query.trim();
         const apiKey = process.env.NEXT_PUBLIC_GEOAPIFY_API_KEY;
-        if (query.length < 3 || !apiKey) {
+        if (searchText.length < 3 || !apiKey) {
             setSuggestions([]);
             setIsOpen(false);
             setIsLoading(false);
@@ -1110,7 +1087,7 @@ function BusinessAddressAutocomplete({
             setIsLoading(true);
             try {
                 const params = new URLSearchParams({
-                    text: query,
+                    text: searchText,
                     filter: 'countrycode:us',
                     limit: '5',
                     format: 'geojson',
@@ -1139,7 +1116,7 @@ function BusinessAddressAutocomplete({
             window.clearTimeout(timer);
             controller.abort();
         };
-    }, [value]);
+    }, [query]);
 
     function chooseSuggestion(suggestion: AddressSuggestion) {
         const properties = suggestion.properties;
@@ -1150,6 +1127,7 @@ function BusinessAddressAutocomplete({
             properties.postcode,
         ].filter(Boolean).join(', ');
         onChange(address);
+        setQuery('');
         setSuggestions([]);
         setIsOpen(false);
     }
@@ -1163,7 +1141,11 @@ function BusinessAddressAutocomplete({
                 type="text"
                 value={value}
                 placeholder="Start typing a US address..."
-                onChange={(event) => onChange(event.target.value)}
+                onChange={(event) => {
+                    const nextValue = event.target.value;
+                    setQuery(nextValue);
+                    onChange(nextValue);
+                }}
                 onFocus={() => suggestions.length && setIsOpen(true)}
                 onBlur={() => window.setTimeout(() => setIsOpen(false), 150)}
                 autoComplete="street-address"

@@ -149,22 +149,29 @@ export default function SizeGuidePage() {
                     </div>
 
                     <div className="mx-auto mt-10 grid max-w-5xl items-center gap-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-8 lg:grid-cols-2 lg:gap-12">
-                        <figure className="mx-auto w-full max-w-sm rounded-2xl bg-gray-50 p-3 sm:p-5">
+                        <figure className="mx-auto w-full max-w-sm overflow-hidden rounded-2xl border border-gray-200 bg-gradient-to-br from-gray-50 via-white to-gray-100 p-4 shadow-inner shadow-gray-200/60 sm:p-5">
+                            <div className="mb-1 flex items-center justify-between gap-3">
+                                <div>
+                                    <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-500">Fit reference</p>
+                                    <p className="mt-1 text-sm font-semibold text-gray-900">Measurement points</p>
+                                </div>
+                                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-gray-700"><Ruler className="h-4 w-4" strokeWidth={1.7} /></span>
+                            </div>
                             <svg viewBox="0 0 400 500" role="img" aria-labelledby="measurement-diagram-title measurement-diagram-description" className="h-auto w-full">
                                 <title id="measurement-diagram-title">Bust, waist, and hip measurement diagram</title>
                                 <desc id="measurement-diagram-description">A simple front-view body outline with horizontal guides showing where to measure the bust, waist, and hips.</desc>
-                                <path d="M174 35v45c-22 2-39 9-56 22l-29 20 28 98 23-7c-12 24-17 49-16 75 1 24-7 44-23 63-22 26-31 62-33 110h304c-2-48-11-84-33-110-16-19-24-39-23-63 1-26-4-51-16-75l23 7 28-98-29-20c-17-13-34-20-56-22V35" fill="#f3f4f6" stroke="#6b7280" strokeWidth="2.2" strokeLinejoin="round" />
-                                <path d="M174 80c8 8 17 11 26 11s18-3 26-11M200 91v370" fill="none" stroke="#9ca3af" strokeWidth="1.5" />
-                                <path d="M112 164h176M132 283h136M101 356h198" fill="none" stroke="#15803d" strokeWidth="2" strokeDasharray="5 5" />
-                                <path d="M63 164h45M63 283h65M63 356h36" fill="none" stroke="#9ca3af" strokeWidth="1.5" />
-                                <circle cx="112" cy="164" r="4" fill="#15803d" /><circle cx="288" cy="164" r="4" fill="#15803d" />
-                                <circle cx="132" cy="283" r="4" fill="#15803d" /><circle cx="268" cy="283" r="4" fill="#15803d" />
-                                <circle cx="101" cy="356" r="4" fill="#15803d" /><circle cx="299" cy="356" r="4" fill="#15803d" />
-                                <text x="10" y="168" fill="#374151" fontSize="13" fontWeight="600">Bust</text>
-                                <text x="10" y="287" fill="#374151" fontSize="13" fontWeight="600">Waist</text>
-                                <text x="10" y="360" fill="#374151" fontSize="13" fontWeight="600">Hips</text>
+                                <path d="M176 28v48c-20 4-37 13-56 28l-31 24c-6 5-9 12-7 19l29 85 27-8c-9 24-12 45-9 68 4 29-8 50-26 72-19 24-28 58-30 108h254c-2-50-11-84-30-108-18-22-30-43-26-72 3-23 0-44-9-68l27 8 29-85c2-7-1-14-7-19l-31-24c-19-15-36-24-56-28V28Z" fill="#f3f4f6" stroke="#4b5563" strokeWidth="2.2" strokeLinejoin="round" />
+                                <path d="M176 76c8 9 16 13 24 13s16-4 24-13M200 89v383M146 222c17 10 35 15 54 15s37-5 54-15M139 290c18 6 38 9 61 9s43-3 61-9" fill="none" stroke="#9ca3af" strokeWidth="1.4" />
+                                <path d="M104 166h192M132 286h136M100 365h200" fill="none" stroke="#15803d" strokeWidth="2.5" strokeDasharray="5 5" />
+                                <path d="M61 166h39M61 286h69M61 365h37" fill="none" stroke="#9ca3af" strokeWidth="1.5" />
+                                <circle cx="104" cy="166" r="4" fill="#15803d" /><circle cx="296" cy="166" r="4" fill="#15803d" />
+                                <circle cx="132" cy="286" r="4" fill="#15803d" /><circle cx="268" cy="286" r="4" fill="#15803d" />
+                                <circle cx="100" cy="365" r="4" fill="#15803d" /><circle cx="300" cy="365" r="4" fill="#15803d" />
+                                <text x="10" y="170" fill="#374151" fontSize="13" fontWeight="600">Bust</text>
+                                <text x="10" y="290" fill="#374151" fontSize="13" fontWeight="600">Waist</text>
+                                <text x="10" y="369" fill="#374151" fontSize="13" fontWeight="600">Hips</text>
                             </svg>
-                            <figcaption className="mt-2 text-center text-xs leading-5 text-chocolate-muted">Keep the tape level and comfortably snug at each measurement point.</figcaption>
+                            <figcaption className="mt-1 border-t border-gray-200 pt-3 text-center text-xs leading-5 text-gray-600">Keep the tape level and comfortably snug at each measurement point.</figcaption>
                         </figure>
 
                         <div className="divide-y divide-gray-100">

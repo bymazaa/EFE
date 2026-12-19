@@ -20,6 +20,14 @@ export function isUsPhone(value: string): boolean {
     return digits.length === 10 || (digits.length === 11 && digits.startsWith('1'));
 }
 
+export function isUsInternationalPhone(value: string): boolean {
+    const match = value.match(/^\+1\s+([\d\s().-]+)$/);
+    if (!match) return false;
+
+    const nationalNumber = match[1].replace(/\D/g, '');
+    return nationalNumber.length === 10 && /^[2-9]\d{2}[2-9]\d{6}$/.test(nationalNumber);
+}
+
 /** Field can be empty, but if filled it must pass the check. */
 function allowEmpty(check: (value: string) => boolean, message: string) {
     return z
@@ -50,7 +58,7 @@ export const phoneSchema = z
     .string()
     .trim()
     .min(1, 'Phone number is required')
-    .refine(isUsPhone, 'Enter a valid US phone number');
+    .refine(isUsInternationalPhone, 'Enter +1, a space, then a valid 10-digit US phone number (for example, +1 212 555 1234)');
 
 export const zipCodeSchema = z
     .string()
@@ -63,15 +71,10 @@ export const optionalEmailSchema = allowEmpty(
     'Enter a valid email address',
 );
 export const optionalPhoneSchema = allowEmpty(isUsPhone, 'Enter a valid US phone number');
-export const optionalInternationalPhoneSchema = z
-    .string()
-    .trim()
-    .refine((value) => {
-        if (!value) return true;
-        if (!/^\+\d{1,3}\s+[\d\s().-]+$/.test(value)) return false;
-        const digits = value.replace(/\D/g, '');
-        return digits.length >= 8 && digits.length <= 15;
-    }, 'Enter the country code, a space, then the phone number (for example, +1 212 555 1234).');
+export const optionalInternationalPhoneSchema = allowEmpty(
+    isUsInternationalPhone,
+    'Enter +1, a space, then a valid 10-digit US phone number (for example, +1 212 555 1234).',
+);
 export const optionalHttpsUrlSchema = allowEmpty(
     isHttpsUrl,
     'Enter a valid URL starting with https://',

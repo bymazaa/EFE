@@ -1,6 +1,7 @@
 import { headers } from 'next/headers';
 import { connectDB } from '@/lib/mongodb';
 import { VisitEvent } from '@/models/VisitEvent';
+import { isProductDetailPath } from '@/lib/visitor-analytics-path';
 
 const RETENTION_DAYS = 30;
 const SOCIAL_HOSTS = ['facebook.com', 'instagram.com', 'tiktok.com', 'youtube.com', 'x.com', 't.co'];
@@ -48,6 +49,7 @@ function getDeviceType(userAgent: string) {
 }
 
 export async function recordPublicVisit(pagePath = '/', userAgent = '') {
+    if (isProductDetailPath(pagePath)) return;
     try {
         const requestHeaders = await headers();
         const forwardedFor = requestHeaders.get('x-forwarded-for');
@@ -120,7 +122,7 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
             { $limit: 8 },
         ]),
         VisitEvent.aggregate([
-            { $match: match },
+            { $match: { ...match, pagePath: { $not: /^\/products\// } } },
             { $group: { _id: '$pagePath', requests: { $sum: 1 } } },
             { $sort: { requests: -1 } },
             { $limit: 8 },

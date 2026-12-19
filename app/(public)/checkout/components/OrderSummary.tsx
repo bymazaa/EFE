@@ -173,10 +173,9 @@ export function OrderSummary({
 
                 {discountAmount > 0 && (
                     <div className="flex items-center justify-between gap-4 text-green-600">
-                        <span>You save</span>
+                        <span>Product savings (included in prices)</span>
 
                         <span className="shrink-0 font-medium">
-                            -
                             {formatPrice(
                                 discountAmount,
                                 currency,
@@ -257,7 +256,7 @@ export function OrderSummary({
             ========================================================= */}
 
             <p className="mt-3 text-center text-[11px] leading-5 text-gray-500 sm:text-xs">
-                By placing your order, you agree to
+                By continuing, you agree to
                 our terms and purchase conditions.
             </p>
         </section>
