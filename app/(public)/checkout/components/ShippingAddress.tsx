@@ -920,7 +920,7 @@ export function ShippingAddress({
             ================================================= */}
 
             <div className="mb-5 sm:mb-6">
-                <h2 className="font-serif text-xl font-bold text-[#3b2419] sm:text-2xl">
+                <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
                     Shipping Address
                 </h2>
 

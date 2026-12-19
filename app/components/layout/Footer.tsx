@@ -146,7 +146,7 @@ export function Footer({
                     ================================================= */}
 
                     <div className="sm:col-span-2 lg:col-span-1">
-                        <span className="font-serif text-xl text-chocolate">
+                        <span className="font-sans text-xl text-chocolate">
                             {settings.brandName}
                         </span>
 

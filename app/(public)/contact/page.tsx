@@ -55,7 +55,7 @@ export default async function ContactPage() {
                         Get in touch
                     </span>
 
-                    <h1 className="mt-6 font-serif text-4xl leading-tight tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
+                    <h1 className="mt-6 font-sans text-4xl leading-tight tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
                         We&apos;d love to{' '}
                         <span className="text-gray-700">
                             hear from you.
@@ -86,7 +86,7 @@ export default async function ContactPage() {
                                     Contact Information
                                 </p>
 
-                                <h2 className="mt-2 font-serif text-2xl text-chocolate">
+                                <h2 className="mt-2 font-sans text-2xl text-chocolate">
                                     Let&apos;s talk.
                                 </h2>
 
@@ -190,7 +190,7 @@ export default async function ContactPage() {
                                 <MessageCircle className="h-5 w-5" />
                             </div>
 
-                            <h3 className="mt-5 font-serif text-xl text-chocolate">
+                            <h3 className="mt-5 font-sans text-xl text-chocolate">
                                 Need a quick conversation?
                             </h3>
 
@@ -221,7 +221,7 @@ export default async function ContactPage() {
                                 Send a message
                             </p>
 
-                            <h2 className="mt-2 font-serif text-3xl text-chocolate">
+                            <h2 className="mt-2 font-sans text-3xl text-chocolate">
                                 How can we help?
                             </h2>
 
@@ -245,7 +245,7 @@ export default async function ContactPage() {
                         Still exploring?
                     </span>
 
-                    <h2 className="mt-3 font-serif text-3xl text-chocolate">
+                    <h2 className="mt-3 font-sans text-3xl text-chocolate">
                         Explore our latest collection.
                     </h2>
 

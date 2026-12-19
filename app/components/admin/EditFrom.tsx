@@ -496,7 +496,7 @@ export default function EditProductForm({
                             Product Management
                         </div>
 
-                        <h1 className="font-serif text-2xl font-bold tracking-tight text-chocolate sm:text-3xl">
+                        <h1 className="font-sans text-2xl font-bold tracking-tight text-chocolate sm:text-3xl">
                             Edit Product
                         </h1>
 

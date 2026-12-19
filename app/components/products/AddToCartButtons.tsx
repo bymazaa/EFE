@@ -509,7 +509,7 @@ export function AddToCartButtons({
 
                                       <h2
                                           id="product-size-picker-title"
-                                          className="mt-2 line-clamp-2 font-serif text-[25px] leading-tight tracking-[-0.01em] text-[#3b2419]"
+                                          className="mt-2 line-clamp-2 font-sans text-[25px] leading-tight tracking-[-0.01em] text-[#3b2419]"
                                       >
                                           {productName}
                                       </h2>
@@ -700,7 +700,7 @@ export function AddToCartButtons({
                                           selectedVariant.stock <=
                                               0
                                       }
-                                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-button-light px-5 text-sm font-semibold text-button-light-text transition hover:bg-button-light-hover disabled:cursor-not-allowed disabled:bg-button-light disabled:text-gray-400"
+                                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-5 text-sm font-semibold text-gray-900 transition-colors hover:border-gray-300 hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
                                   >
                                       {pendingAction ===
                                       'buy' ? (
@@ -770,7 +770,7 @@ export function AddToCartButtons({
                             ? 'lg'
                             : 'sm',
                         className:
-                            'w-full cursor-pointer gap-1 border-gray-200 bg-gradient-to-b from-gray-50 to-gray-200 text-gray-900 shadow-sm hover:border-gray-300 hover:from-gray-100 hover:to-gray-300 disabled:cursor-not-allowed disabled:opacity-50',
+                            'w-full cursor-pointer gap-1 border-gray-200 bg-gray-100 text-gray-900 transition-colors hover:border-gray-300 hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400',
                     })}
                 >
                     <ShoppingBag

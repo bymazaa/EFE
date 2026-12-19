@@ -718,6 +718,10 @@ export default function UserManagementClient({
                                             )
                                         }
                                         placeholder="Minimum 8 characters"
+                                        minLength={8}
+                                        maxLength={72}
+                                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,72}"
+                                        title="Use 8–72 characters with at least one uppercase letter, one lowercase letter, and one number."
                                         autoComplete="new-password"
                                         disabled={
                                             isCreatePending
@@ -726,6 +730,7 @@ export default function UserManagementClient({
                                             inputClass
                                         }
                                     />
+                                    <p className="mt-1.5 text-xs text-slate-500">Use 8–72 characters with an uppercase letter, a lowercase letter, and a number.</p>
                                 </FormField>
 
                                 <div className="rounded-lg border border-amber-200 bg-amber-50/60 px-3.5 py-3">

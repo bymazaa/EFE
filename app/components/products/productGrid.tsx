@@ -18,7 +18,7 @@ export function ProductGrid({ products, isFiltered = false }: { products: Produc
                     <Shirt className="h-6 w-6 sm:h-7 sm:w-7" strokeWidth={1.6} />
                 </div>
 
-                <h3 className="mt-5 font-serif text-xl text-chocolate sm:text-2xl">
+                <h3 className="mt-5 font-sans text-xl text-chocolate sm:text-2xl">
                     {isFiltered ? 'No products found' : 'No streetwear available'}
                 </h3>
 

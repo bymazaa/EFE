@@ -474,6 +474,10 @@ export default function AccountForm({
                                             )
                                         }
                                         autoComplete="new-password"
+                                        minLength={8}
+                                        maxLength={72}
+                                        pattern="(?=.*[a-z])(?=.*[A-Z])(?=.*\d).{8,72}"
+                                        title="Use 8–72 characters with at least one uppercase letter, one lowercase letter, and one number."
                                         required
                                         aria-invalid={Boolean(
                                             passwordErrors.newPassword,
@@ -484,6 +488,7 @@ export default function AccountForm({
                                         className={`${inputClass} pl-9 disabled:cursor-not-allowed disabled:opacity-60`}
                                     />
                                 </div>
+                                <p className="mt-1.5 text-xs text-slate-500">Use 8–72 characters with an uppercase letter, a lowercase letter, and a number.</p>
                             </Field>
                         </div>
 

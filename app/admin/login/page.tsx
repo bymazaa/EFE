@@ -52,7 +52,7 @@ export default async function AdminLoginPage() {
                         {settings.brandName}
                     </p>
 
-                    <h1 className="mt-2 font-serif text-3xl font-bold tracking-tight text-chocolate">
+                    <h1 className="mt-2 font-sans text-3xl font-bold tracking-tight text-chocolate">
                         Welcome back
                     </h1>
                     <p className="mt-2 text-sm text-chocolate-soft">Sign in to manage your storefront.</p>

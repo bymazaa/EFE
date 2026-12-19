@@ -60,7 +60,7 @@ export function ForgotPasswordModal() {
                 >
                     <div className="w-full max-w-md rounded-xl bg-cream p-6 shadow-xl">
                         <div className="mb-6">
-                            <h2 className="font-serif text-2xl text-chocolate">
+                            <h2 className="font-sans text-2xl text-chocolate">
                                 Forgot password?
                             </h2>
 

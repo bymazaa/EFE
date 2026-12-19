@@ -51,7 +51,7 @@ export default async function OrderConfirmationPage({
                     <div className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-2xl shadow-gray-50">
                         <Package className="mx-auto h-12 w-12 text-gray-700" />
 
-                        <h1 className="mt-5 font-serif text-3xl font-bold text-[#3b2419]">
+                        <h1 className="mt-5 font-sans text-3xl font-bold text-[#3b2419]">
                             Order Not Found
                         </h1>
 
@@ -88,7 +88,7 @@ export default async function OrderConfirmationPage({
                         <CheckCircle2 className="h-9 w-9" />
                     </div>
 
-                    <h1 className="mt-5 font-serif text-3xl font-bold text-[#3b2419] sm:text-4xl">
+                    <h1 className="mt-5 font-sans text-3xl font-bold text-[#3b2419] sm:text-4xl">
                         Order Confirmed!
                     </h1>
 
@@ -120,7 +120,7 @@ export default async function OrderConfirmationPage({
                         ================================================== */}
 
                         <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
-                            <h2 className="font-serif text-xl font-bold text-[#3b2419]">
+                            <h2 className="font-sans text-xl font-bold text-[#3b2419]">
                                 Customer Information
                             </h2>
 
@@ -188,7 +188,7 @@ export default async function OrderConfirmationPage({
                         ================================================== */}
 
                         <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
-                            <h2 className="font-serif text-xl font-bold text-[#3b2419]">
+                            <h2 className="font-sans text-xl font-bold text-[#3b2419]">
                                 Shipping Address
                             </h2>
 
@@ -244,7 +244,7 @@ export default async function OrderConfirmationPage({
                         <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
                             <div className="flex items-center justify-between gap-4">
                                 <div>
-                                    <h2 className="font-serif text-xl font-bold text-[#3b2419]">
+                                    <h2 className="font-sans text-xl font-bold text-[#3b2419]">
                                         Order Items
                                     </h2>
 
@@ -349,7 +349,7 @@ export default async function OrderConfirmationPage({
 
                     <div className="lg:sticky lg:top-24 lg:self-start">
                         <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-50 sm:p-6">
-                            <h2 className="font-serif text-xl font-bold text-[#3b2419]">
+                            <h2 className="font-sans text-xl font-bold text-[#3b2419]">
                                 Order Summary
                             </h2>
 
@@ -418,7 +418,7 @@ export default async function OrderConfirmationPage({
                                     Total
                                 </span>
 
-                                <span className="font-serif text-2xl font-bold text-[#3b2419]">
+                                <span className="font-sans text-2xl font-bold text-[#3b2419]">
                                     {formatPrice(
                                         order.totalAmount,
                                         order.currency,

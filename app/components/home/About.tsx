@@ -10,11 +10,14 @@ import {
 
 import { buttonVariants } from '@/app/components/ui/Button';
 import { categoryName } from '@/lib/constants';
+import type { HomePageContentDTO } from '@/services/home-page-content.service';
 
 export function BrandAbout({
     brandName,
+    content,
 }: {
     brandName: string;
+    content: HomePageContentDTO;
 }) {
     return (
         <section className="relative overflow-hidden border-b border-gray-200 bg-[#f9fafb]">
@@ -29,8 +32,8 @@ export function BrandAbout({
     <div className="relative overflow-hidden rounded-[2rem] border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-100">
         <div className="relative overflow-hidden rounded-[1.5rem]">
             <Image
-                src="https://static.wixstatic.com/media/0445b4_813fb4d164b042e6b82be38d525b2747~mv2.png"
-                alt={`${brandName} handcrafted `}
+                src={content.discoverImageUrl}
+                alt={content.discoverImageAlt || `${brandName} handcrafted`}
                 width={713}
                 height={1121}
                 priority
@@ -40,13 +43,11 @@ export function BrandAbout({
 
             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/50 via-black/10 to-transparent p-6">
                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-white/75">
-                    Our Brand
+                    Discover EFE
                 </p>
 
-                <p className="mt-2 max-w-xs font-serif text-2xl leading-tight text-white">
-                    More Than a Brand.
-                    <br />
-                    A Lifestyle of Excellence.
+                <p className="mt-2 max-w-xs font-sans text-2xl leading-tight text-white">
+                    {content.discoverImageTitle}
                 </p>
             </div>
         </div>
@@ -80,10 +81,10 @@ export function BrandAbout({
                         Discover EFE
                     </span>
 
-                    <h2 className="mt-6 font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
-                        More Than a Brand.
+                    <h2 className="mt-6 font-sans text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
+                        {content.discoverTitle}
                         <span className="block text-gray-700">
-                            A Lifestyle of EXCELLENCE!
+                            {content.discoverSubtitle}
                         </span>
                     </h2>
 
@@ -111,7 +112,7 @@ export function BrandAbout({
                                 />
                             </div>
 
-                            <p className="mt-3 font-serif text-xl text-chocolate">
+                            <p className="mt-3 font-sans text-xl text-chocolate">
                                 Confidence
                             </p>
 
@@ -121,7 +122,7 @@ export function BrandAbout({
                         </div>
 
                         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50">
-                            <p className="font-serif text-2xl text-chocolate">
+                            <p className="font-sans text-2xl text-chocolate">
                                 Bold
                             </p>
 
@@ -131,7 +132,7 @@ export function BrandAbout({
                         </div>
 
                         <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50">
-                            <p className="font-serif text-2xl text-chocolate">
+                            <p className="font-sans text-2xl text-chocolate">
                                 Everyday
                             </p>
 

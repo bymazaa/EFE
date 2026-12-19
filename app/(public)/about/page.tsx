@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 
 import { getSettings } from '@/services/settings.service';
+import { getHomePageContent } from '@/services/home-page-content.service';
 
 export const metadata: Metadata = {
     title: 'About Us',
@@ -87,6 +88,7 @@ const PROCESS = [
 
 export default async function AboutPage() {
     const settings = await getSettings();
+    const homeContent = await getHomePageContent();
 
     const brandName = settings.brandName;
 
@@ -108,7 +110,7 @@ export default async function AboutPage() {
                         Our Story 
                     </span>
 
-                    <h1 className="mx-auto mt-6 max-w-4xl font-serif text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
+                    <h1 className="mx-auto mt-6 max-w-4xl font-sans text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
                         We believe everyday style
                         <span className="text-gray-700">
                             {' '}deserves a little more character.
@@ -136,8 +138,8 @@ export default async function AboutPage() {
     <div className="relative overflow-hidden rounded-[2rem] border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-100">
         <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem] bg-gray-100">
             <Image
-                src="/0445b4_05aad7afa7084f70abef792b88dad929~mv2.avif"
-                alt={`${brandName} streetwear collection`}
+                src={homeContent.whyImageUrl}
+                alt={homeContent.whyImageAlt || `${brandName} streetwear collection`}
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-contain transition duration-700 hover:scale-105"
@@ -148,10 +150,8 @@ export default async function AboutPage() {
                     Behind the brand
                 </p>
 
-                <p className="mt-2 max-w-xs font-serif text-2xl leading-tight text-white">
-                    Simple design.
-                    <br />
-                    Everyday style.
+                <p className="mt-2 max-w-xs font-sans text-2xl leading-tight text-white">
+                    {homeContent.whyImageTitle}
                 </p>
             </div>
         </div>
@@ -185,10 +185,10 @@ export default async function AboutPage() {
                             Why we started
                         </span>
 
-                        <h2 className="mt-4 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
-                            More than clothing.
+                        <h2 className="mt-4 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
+                            {homeContent.whyTitle}
                             <span className="block text-gray-700">
-                                A feeling.
+                                {homeContent.whySubtitle}
                             </span>
                         </h2>
 
@@ -216,7 +216,7 @@ export default async function AboutPage() {
 
                         <div className="mt-8 grid grid-cols-3 border-t border-gray-200 pt-6">
                             <div>
-                                <p className="font-serif text-2xl text-chocolate">
+                                <p className="font-sans text-2xl text-chocolate">
                                     Quality
                                 </p>
 
@@ -226,7 +226,7 @@ export default async function AboutPage() {
                             </div>
 
                             <div className="border-l border-gray-200 pl-4">
-                                <p className="font-serif text-2xl text-chocolate">
+                                <p className="font-sans text-2xl text-chocolate">
                                     Small
                                 </p>
 
@@ -236,7 +236,7 @@ export default async function AboutPage() {
                             </div>
 
                             <div className="border-l border-gray-200 pl-4">
-                                <p className="font-serif text-2xl text-chocolate">
+                                <p className="font-sans text-2xl text-chocolate">
                                     Everyday
                                 </p>
 
@@ -260,7 +260,7 @@ export default async function AboutPage() {
                             What matters to us
                         </span>
 
-                        <h2 className="mt-5 font-serif text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="mt-5 font-sans text-3xl text-chocolate sm:text-4xl">
                             Made with purpose,
                             <span className="text-gray-700">
                                 {' '}not just appearance.
@@ -292,7 +292,7 @@ export default async function AboutPage() {
                                         />
                                     </div>
 
-                                    <h3 className="mt-5 font-serif text-xl text-chocolate">
+                                    <h3 className="mt-5 font-sans text-xl text-chocolate">
                                         {title}
                                     </h3>
 
@@ -319,7 +319,7 @@ export default async function AboutPage() {
                                 Our process
                             </span>
 
-                            <h2 className="mt-4 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
+                            <h2 className="mt-4 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                                 From the first idea
                                 <span className="block text-gray-700">
                                     to the final piece.
@@ -359,7 +359,7 @@ export default async function AboutPage() {
                                                     {number}
                                                 </span>
 
-                                                <h3 className="font-serif text-xl text-chocolate">
+                                                <h3 className="font-sans text-xl text-chocolate">
                                                     {title}
                                                 </h3>
                                             </div>
@@ -399,7 +399,7 @@ export default async function AboutPage() {
                             Our promise
                         </p>
 
-                        <h2 className="mx-auto mt-4 max-w-3xl font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
+                        <h2 className="mx-auto mt-4 max-w-3xl font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                             Create something you&apos;ll want
                             to wear again and again.
                         </h2>

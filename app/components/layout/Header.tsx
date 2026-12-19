@@ -181,13 +181,21 @@ export function Header({
                 className={cn(
                     'overflow-hidden border-t border-gray-200/80 bg-[#f9fafb] transition-all duration-300 md:hidden',
                     isMenuOpen
-                        ? 'max-h-96 opacity-100'
+                        ? 'max-h-[80vh] opacity-100'
                         : 'max-h-0 border-transparent opacity-0',
                 )}
             >
                 <nav className="mx-auto max-w-7xl px-4 py-3 sm:px-6">
-                    <div className="rounded-2xl border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-50">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-3 shadow-2xl shadow-gray-100">
+                        <div className="mb-2 flex items-center justify-between px-2 py-1">
+                            <div>
+                                <p className="text-[11px] font-semibold uppercase tracking-[0.14em] text-gray-500">Explore</p>
+                                <p className="mt-0.5 text-sm font-semibold text-chocolate">Browse {brandName}</p>
+                            </div>
+                            <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[11px] font-medium text-gray-600">Menu</span>
+                        </div>
 
+                        <div className="grid grid-cols-2 gap-1">
                         {NAV_ITEMS.map(
                             ({
                                 href,
@@ -206,9 +214,9 @@ export function Header({
                                             )
                                         }
                                         className={cn(
-                                            'flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-medium transition-all duration-200',
+                                            'flex min-h-12 items-center justify-between rounded-xl px-3.5 py-3 text-sm font-medium transition-all duration-200',
                                             active
-                                                ? 'bg-gray-100 text-gray-800'
+                                                ? 'bg-gray-100 text-gray-900'
                                                 : 'text-chocolate-soft hover:bg-gray-50 hover:text-chocolate',
                                         )}
                                     >
@@ -223,17 +231,18 @@ export function Header({
                                 );
                             },
                         )}
+                        </div>
 
-                        {/* Mobile Go Admin */}
-                        <Link
-                            href="/admin"
-                            onClick={() =>
-                                setIsMenuOpen(false)
-                            }
-                            className="mt-1 flex items-center justify-between rounded-xl px-4 py-3 text-[15px] font-semibold text-chocolate-soft transition-all duration-200 hover:bg-gray-50 hover:text-chocolate"
-                        >
-                            <span>Go Admin</span>
-                        </Link>
+                        <div className="mt-3 grid grid-cols-2 gap-2 border-t border-gray-100 pt-3">
+                            <Link href="/admin" onClick={() => setIsMenuOpen(false)} className="flex min-h-12 items-center justify-center rounded-xl border border-gray-200 bg-gray-50 px-3 py-3 text-sm font-semibold text-chocolate transition hover:bg-gray-100">
+                                Go Admin
+                            </Link>
+                            <Link href="/cart" onClick={() => setIsMenuOpen(false)} aria-label={`View cart${cartCount > 0 ? `, ${cartCount} items` : ''}`} className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-gray-900 px-3 py-3 text-sm font-semibold text-white transition hover:bg-gray-800">
+                                <ShoppingBag className="h-4 w-4" />
+                                View Cart
+                                {cartCount > 0 ? <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-bold text-gray-900">{cartCount > 99 ? '99+' : cartCount}</span> : null}
+                            </Link>
+                        </div>
                     </div>
                 </nav>
             </div>

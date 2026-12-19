@@ -24,11 +24,11 @@ export default function NotFound() {
                     </div>
 
                     {/* Error number */}
-                    <p className="mt-7 font-serif text-7xl leading-none text-gray-700/20 sm:text-8xl">
+                    <p className="mt-7 font-sans text-7xl leading-none text-gray-700/20 sm:text-8xl">
                         404
                     </p>
 
-                    <h1 className="-mt-2 font-serif text-3xl text-chocolate sm:text-4xl">
+                    <h1 className="-mt-2 font-sans text-3xl text-chocolate sm:text-4xl">
                         This page has gone out.
                     </h1>
 

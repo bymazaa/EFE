@@ -5,12 +5,20 @@ import { VisitEvent } from '@/models/VisitEvent';
 const RETENTION_DAYS = 30;
 const SOCIAL_HOSTS = ['facebook.com', 'instagram.com', 'tiktok.com', 'youtube.com', 'x.com', 't.co'];
 
+function decodeHeaderValue(value: string) {
+    try {
+        return decodeURIComponent(value.replace(/\+/g, ' '));
+    } catch {
+        return value;
+    }
+}
+
 function headerValue(value: string | null, fallback: string) {
-    return value?.trim().slice(0, 160) || fallback;
+    return (value ? decodeHeaderValue(value).trim().slice(0, 160) : '') || fallback;
 }
 
 function countryName(countryCode: string | null, suppliedName: string | null) {
-    if (suppliedName?.trim()) return suppliedName.trim().slice(0, 100);
+    if (suppliedName?.trim()) return decodeHeaderValue(suppliedName).trim().slice(0, 100);
     const code = countryCode?.trim().toUpperCase();
     if (!code || code === 'XX' || code === 'T1') return 'Unknown';
     try {
@@ -62,12 +70,24 @@ export async function recordPublicVisit(pagePath = '/', userAgent = '') {
     }
 }
 
-export async function getVisitorAnalytics() {
+const VISITOR_PAGE_SIZE = 10;
+const RECENT_REQUEST_PAGE_SIZE = 10;
+const MAX_VISITOR_ROWS = 500;
+
+function pageNumber(value: string | undefined) {
+    const parsed = Number.parseInt(value ?? '1', 10);
+    return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
+}
+
+export async function getVisitorAnalytics(options: { visitorPage?: string; requestPage?: string } = {}) {
     await connectDB();
     const since = new Date(Date.now() - RETENTION_DAYS * 24 * 60 * 60 * 1000);
     const match = { createdAt: { $gte: since } };
 
-    const [totalRequests, uniqueIps, visitors, countries, cities, popularPages, devices, recentEvents] = await Promise.all([
+    const requestedVisitorPage = pageNumber(options.visitorPage);
+    const requestedRequestPage = pageNumber(options.requestPage);
+
+    const [totalRequests, uniqueIps, visitorCount, countries, cities, popularPages, devices, recentRequestCount] = await Promise.all([
         VisitEvent.countDocuments(match),
         VisitEvent.distinct('ip', match),
         VisitEvent.aggregate([
@@ -85,7 +105,7 @@ export async function getVisitorAnalytics() {
                 deviceType: { $first: '$deviceType' },
             } },
             { $sort: { lastSeen: -1 } },
-            { $limit: 500 },
+            { $count: 'total' },
         ]),
         VisitEvent.aggregate([
             { $match: match },
@@ -110,13 +130,42 @@ export async function getVisitorAnalytics() {
             { $group: { _id: '$deviceType', requests: { $sum: 1 } } },
             { $sort: { requests: -1 } },
         ]),
-        VisitEvent.find(match).sort({ createdAt: -1 }).limit(12).lean(),
+        VisitEvent.countDocuments(match),
+    ]);
+
+    const totalVisitors = visitorCount[0]?.total ?? 0;
+    const visitorTotalPages = Math.max(1, Math.ceil(Math.min(totalVisitors, MAX_VISITOR_ROWS) / VISITOR_PAGE_SIZE));
+    const requestTotalPages = Math.max(1, Math.ceil(recentRequestCount / RECENT_REQUEST_PAGE_SIZE));
+    const currentVisitorPage = Math.min(requestedVisitorPage, visitorTotalPages);
+    const currentRequestPage = Math.min(requestedRequestPage, requestTotalPages);
+
+    const [visitorRows, recentEvents] = await Promise.all([
+        VisitEvent.aggregate([
+            { $match: match },
+            { $sort: { createdAt: -1 } },
+            { $group: {
+                _id: '$ip',
+                country: { $first: '$country' },
+                city: { $first: '$city' },
+                lastSeen: { $first: '$createdAt' },
+                firstSeen: { $min: '$createdAt' },
+                requests: { $sum: 1 },
+                sources: { $addToSet: '$source' },
+                pages: { $addToSet: '$pagePath' },
+                deviceType: { $first: '$deviceType' },
+            } },
+            { $sort: { lastSeen: -1 } },
+            { $limit: MAX_VISITOR_ROWS },
+            { $skip: (currentVisitorPage - 1) * VISITOR_PAGE_SIZE },
+            { $limit: VISITOR_PAGE_SIZE },
+        ]),
+        VisitEvent.find(match).sort({ createdAt: -1 }).skip((currentRequestPage - 1) * RECENT_REQUEST_PAGE_SIZE).limit(RECENT_REQUEST_PAGE_SIZE).lean(),
     ]);
 
     return {
         totalRequests,
         uniqueVisitors: uniqueIps.length,
-        visitors: visitors.map((visitor) => ({
+        visitors: visitorRows.map((visitor) => ({
             ip: visitor._id,
             country: visitor.country,
             city: visitor.city,
@@ -140,6 +189,8 @@ export async function getVisitorAnalytics() {
             deviceType: event.deviceType || 'Unknown',
             createdAt: event.createdAt.toISOString(),
         })),
+        visitorPagination: { page: currentVisitorPage, totalPages: visitorTotalPages, total: totalVisitors },
+        requestPagination: { page: currentRequestPage, totalPages: requestTotalPages, total: recentRequestCount },
         retentionDays: RETENTION_DAYS,
     };
 }

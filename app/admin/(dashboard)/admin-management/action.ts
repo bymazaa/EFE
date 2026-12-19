@@ -4,6 +4,7 @@ import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 
 import { getCurrentAdmin } from '@/lib/auth';
+import { passwordSchema } from '@/lib/validation/auth.schema';
 import { createAdmin, deleteAdmin, setAdminStatus } from '@/services/admin-management.service';
 
 
@@ -19,16 +20,7 @@ const createAdminSchema = z.object({
         .trim()
         .email('Enter a valid email address.'),
 
-    password: z
-        .string()
-        .min(
-            8,
-            'Password must be at least 8 characters.',
-        )
-        .max(
-            100,
-            'Password is too long.',
-        ),
+    password: passwordSchema,
 });
 
 const adminIdSchema = z.object({

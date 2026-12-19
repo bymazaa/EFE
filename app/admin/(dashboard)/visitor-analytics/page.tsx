@@ -3,6 +3,7 @@ import { getVisitorAnalytics } from '@/services/visitor-analytics.service';
 import { LocalDateTime } from '@/app/components/ui/Timeformat';
 import { ClearExpiredDataButton } from './ClearExpiredDataButton';
 import { TodayRequestsCard } from './TodayRequestsCard';
+import { Pagination } from '@/app/components/admin/Pagination';
 
 function displayPagePath(path: string) {
     return path === '/' ? 'Home page' : path;
@@ -26,8 +27,9 @@ function SummaryCard({ label, value, icon: Icon, tone }: { label: string; value:
     );
 }
 
-export default async function VisitorAnalyticsPage() {
-    const analytics = await getVisitorAnalytics();
+export default async function VisitorAnalyticsPage({ searchParams }: { searchParams: Promise<{ visitorPage?: string; requestPage?: string }> }) {
+    const params = await searchParams;
+    const analytics = await getVisitorAnalytics(params);
     const deviceColors: Record<string, string> = { Desktop: '#16a34a', Mobile: '#0f766e', Tablet: '#84cc16', Unknown: '#cbd5e1' };
     let deviceProgress = 0;
     const deviceSegments = analytics.devices.map((device) => {
@@ -45,7 +47,7 @@ export default async function VisitorAnalyticsPage() {
             <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
                     <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-700">Traffic overview</p>
-                    <h1 className="mt-2 font-serif text-2xl font-bold text-chocolate sm:text-3xl">Visited Users</h1>
+                    <h1 className="mt-2 font-sans text-2xl font-bold text-chocolate sm:text-3xl">Visited Users</h1>
                     <p className="mt-1 max-w-2xl text-sm text-chocolate-soft">Visitor IP and approximate location, traffic source, and request trends. Location depends on available hosting headers and may be unavailable.</p>
                 </div>
                 <ClearExpiredDataButton />
@@ -126,7 +128,7 @@ export default async function VisitorAnalyticsPage() {
             <section className="overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-gray-50">
                 <div className="border-b border-gray-200 px-5 py-4">
                     <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900"><UsersRound className="h-4 w-4 text-gray-700" /> Visitors by IP</h2>
-                    <p className="mt-1 text-xs text-slate-500">Showing up to 500 IPs with requests from the last 30 days.</p>
+                    <p className="mt-1 text-xs text-slate-500">Showing up to 500 unique IPs from the last 30 days ({analytics.visitorPagination.total} total).</p>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] text-left text-sm">
@@ -150,6 +152,7 @@ export default async function VisitorAnalyticsPage() {
                         </tbody>
                     </table>
                 </div>
+                <Pagination basePath="/admin/visitor-analytics" page={analytics.visitorPagination.page} totalPages={analytics.visitorPagination.totalPages} pageParam="visitorPage" searchParams={{ requestPage: params.requestPage }} />
             </section>
 
             <section className="overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-gray-50">
@@ -158,7 +161,7 @@ export default async function VisitorAnalyticsPage() {
                         <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900"><Clock3 className="h-4 w-4 text-gray-700" /> Recent requests</h2>
                         <p className="mt-1 text-xs text-slate-500">Latest visitor activity with page and device details.</p>
                     </div>
-                    <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700">{analytics.recentEvents.length} latest</span>
+                    <span className="rounded-full bg-gray-100 px-2.5 py-1 text-xs font-semibold text-gray-700">{analytics.requestPagination.total.toLocaleString()} total</span>
                 </div>
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[850px] text-left text-sm">
@@ -181,6 +184,7 @@ export default async function VisitorAnalyticsPage() {
                         </tbody>
                     </table>
                 </div>
+                <Pagination basePath="/admin/visitor-analytics" page={analytics.requestPagination.page} totalPages={analytics.requestPagination.totalPages} pageParam="requestPage" searchParams={{ visitorPage: params.visitorPage }} />
             </section>
         </div>
     );

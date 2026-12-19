@@ -61,7 +61,7 @@ export function ConfirmModal({
                 aria-describedby={description ? 'confirm-modal-desc' : undefined}
                 className="relative w-full max-w-sm animate-[popIn_0.2s_ease-out] rounded-lg border border-border bg-surface p-6 shadow-2xl"
             >
-                <h2 id="confirm-modal-title" className="font-serif text-lg text-chocolate">
+                <h2 id="confirm-modal-title" className="font-sans text-lg text-chocolate">
                     {title}
                 </h2>
                 {description ? (

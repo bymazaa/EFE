@@ -173,7 +173,7 @@ export function ProductInventory({
 
                                 <h2
                                     id="inventory-modal-title"
-                                    className="mt-2 font-serif text-xl font-bold text-chocolate sm:text-2xl"
+                                    className="mt-2 font-sans text-xl font-bold text-chocolate sm:text-2xl"
                                 >
                                     Stock by size
                                 </h2>

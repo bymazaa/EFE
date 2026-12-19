@@ -7,12 +7,14 @@ export function Pagination({
     page,
     totalPages,
     searchParams,
+    pageParam = 'page',
 }: {
     basePath: string;
     page: number;
     totalPages: number;
     /** Other active query params (search, filters) to keep when changing page. */
     searchParams?: Record<string, string | undefined>;
+    pageParam?: string;
 }) {
     if (totalPages <= 1) return null;
 
@@ -21,7 +23,7 @@ export function Pagination({
         for (const [key, value] of Object.entries(searchParams ?? {})) {
             if (value) params.set(key, value);
         }
-        params.set('page', String(targetPage));
+        params.set(pageParam, String(targetPage));
         return `${basePath}?${params.toString()}`;
     };
 

@@ -127,28 +127,6 @@ export default function SizeGuidePage() {
     return (
         <main className="min-h-screen bg-[#f9fafb]">
             {/* ================================================== */}
-            {/* Header */}
-            {/* ================================================== */}
-
-            <section className="border-b border-gray-200 bg-white">
-                <div className="mx-auto max-w-5xl px-4 py-16 text-center sm:px-6 sm:py-20 lg:px-8">
-                    <span className="inline-flex rounded-full border border-gray-300 bg-[#f9fafb] px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800 shadow-sm">
-                        Find Your Fit
-                    </span>
-
-                    <h1 className="mt-5 font-serif text-4xl leading-tight tracking-tight text-chocolate sm:text-5xl">
-                        Size Guide
-                    </h1>
-
-                    <p className="mx-auto mt-5 max-w-2xl text-[15px] leading-7 text-chocolate-soft sm:text-base">
-                        Finding the perfect fit is essential. Use a measuring
-                        tape and follow the guide below to choose the size
-                        that feels right for you.
-                    </p>
-                </div>
-            </section>
-
-            {/* ================================================== */}
             {/* How to Measure */}
             {/* ================================================== */}
 
@@ -159,7 +137,7 @@ export default function SizeGuidePage() {
                             How to Measure
                         </span>
 
-                        <h2 className="mt-4 font-serif text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="mt-4 font-sans text-3xl text-chocolate sm:text-4xl">
                             Get your measurements right
                         </h2>
 
@@ -170,63 +148,38 @@ export default function SizeGuidePage() {
                         </p>
                     </div>
 
-                    <div className="mt-10 grid gap-4 md:grid-cols-3">
-                        {/* Bust */}
-                        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
-                                <Ruler
-                                    className="h-5 w-5"
-                                    strokeWidth={1.7}
-                                />
+                    <div className="mx-auto mt-10 grid max-w-5xl items-center gap-8 rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-8 lg:grid-cols-2 lg:gap-12">
+                        <figure className="mx-auto w-full max-w-sm rounded-2xl bg-gray-50 p-3 sm:p-5">
+                            <svg viewBox="0 0 400 500" role="img" aria-labelledby="measurement-diagram-title measurement-diagram-description" className="h-auto w-full">
+                                <title id="measurement-diagram-title">Bust, waist, and hip measurement diagram</title>
+                                <desc id="measurement-diagram-description">A simple front-view body outline with horizontal guides showing where to measure the bust, waist, and hips.</desc>
+                                <path d="M174 35v45c-22 2-39 9-56 22l-29 20 28 98 23-7c-12 24-17 49-16 75 1 24-7 44-23 63-22 26-31 62-33 110h304c-2-48-11-84-33-110-16-19-24-39-23-63 1-26-4-51-16-75l23 7 28-98-29-20c-17-13-34-20-56-22V35" fill="#f3f4f6" stroke="#6b7280" strokeWidth="2.2" strokeLinejoin="round" />
+                                <path d="M174 80c8 8 17 11 26 11s18-3 26-11M200 91v370" fill="none" stroke="#9ca3af" strokeWidth="1.5" />
+                                <path d="M112 164h176M132 283h136M101 356h198" fill="none" stroke="#15803d" strokeWidth="2" strokeDasharray="5 5" />
+                                <path d="M63 164h45M63 283h65M63 356h36" fill="none" stroke="#9ca3af" strokeWidth="1.5" />
+                                <circle cx="112" cy="164" r="4" fill="#15803d" /><circle cx="288" cy="164" r="4" fill="#15803d" />
+                                <circle cx="132" cy="283" r="4" fill="#15803d" /><circle cx="268" cy="283" r="4" fill="#15803d" />
+                                <circle cx="101" cy="356" r="4" fill="#15803d" /><circle cx="299" cy="356" r="4" fill="#15803d" />
+                                <text x="10" y="168" fill="#374151" fontSize="13" fontWeight="600">Bust</text>
+                                <text x="10" y="287" fill="#374151" fontSize="13" fontWeight="600">Waist</text>
+                                <text x="10" y="360" fill="#374151" fontSize="13" fontWeight="600">Hips</text>
+                            </svg>
+                            <figcaption className="mt-2 text-center text-xs leading-5 text-chocolate-muted">Keep the tape level and comfortably snug at each measurement point.</figcaption>
+                        </figure>
+
+                        <div className="divide-y divide-gray-100">
+                            <div className="flex gap-4 py-5 first:pt-0">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700"><Ruler className="h-5 w-5" strokeWidth={1.7} /></span>
+                                <div><h3 className="font-sans text-xl text-chocolate">Bust</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Wrap the tape around the fullest part of your chest and keep it level.</p></div>
                             </div>
-
-                            <h3 className="mt-5 font-serif text-xl text-chocolate">
-                                Bust
-                            </h3>
-
-                            <p className="mt-2 text-sm leading-6 text-chocolate-soft">
-                                Finding the perfect fit is essential. Use a
-                                measuring tape around the fullest part of your
-                                bust and keep the tape level.
-                            </p>
-                        </div>
-
-                        {/* Waist */}
-                        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
-                                <Shirt
-                                    className="h-5 w-5"
-                                    strokeWidth={1.7}
-                                />
+                            <div className="flex gap-4 py-5">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700"><Shirt className="h-5 w-5" strokeWidth={1.7} /></span>
+                                <div><h3 className="font-sans text-xl text-chocolate">Waist</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Measure around the narrowest part of your waist without pulling the tape tight.</p></div>
                             </div>
-
-                            <h3 className="mt-5 font-serif text-xl text-chocolate">
-                                Waist
-                            </h3>
-
-                            <p className="mt-2 text-sm leading-6 text-chocolate-soft">
-                                Measure the narrowest part of your waistline
-                                while keeping the measuring tape comfortable.
-                            </p>
-                        </div>
-
-                        {/* Hips */}
-                        <div className="rounded-2xl border border-gray-200 bg-white p-6 shadow-2xl shadow-gray-100">
-                            <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
-                                <MoveVertical
-                                    className="h-5 w-5"
-                                    strokeWidth={1.7}
-                                />
+                            <div className="flex gap-4 py-5 last:pb-0">
+                                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700"><MoveVertical className="h-5 w-5" strokeWidth={1.7} /></span>
+                                <div><h3 className="font-sans text-xl text-chocolate">Hips</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Measure around the fullest part of your hips while standing naturally with your feet together.</p></div>
                             </div>
-
-                            <h3 className="mt-5 font-serif text-xl text-chocolate">
-                                Hips
-                            </h3>
-
-                            <p className="mt-2 text-sm leading-6 text-chocolate-soft">
-                                Measure the fullest part of your hips while
-                                standing naturally with your feet together.
-                            </p>
                         </div>
                     </div>
                 </div>
@@ -243,7 +196,7 @@ export default function SizeGuidePage() {
                             Size Chart
                         </span>
 
-                        <h2 className="mt-3 font-serif text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="mt-3 font-sans text-3xl text-chocolate sm:text-4xl">
                             Sweatshirt Size Chart
                         </h2>
 
@@ -324,7 +277,7 @@ export default function SizeGuidePage() {
                             Size Chart
                         </span>
 
-                        <h2 className="mt-3 font-serif text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="mt-3 font-sans text-3xl text-chocolate sm:text-4xl">
                             Jacket Size Chart
                         </h2>
 

@@ -21,7 +21,7 @@ export default function GlobalError({
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-cream px-6 py-16 text-center">
       <AlertTriangle className="h-10 w-10 text-chocolate-muted" strokeWidth={1.5} />
-      <h1 className="mt-5 font-serif text-2xl text-chocolate">Something went wrong</h1>
+      <h1 className="mt-5 font-sans text-2xl text-chocolate">Something went wrong</h1>
       <p className="mt-2 max-w-sm text-sm text-chocolate-soft">
         We&apos;re having trouble loading this page right now. Please try again in a moment.
       </p>

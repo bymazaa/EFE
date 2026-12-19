@@ -23,7 +23,7 @@ export async function FeaturedProducts() {
                             Explore Our Essentials
                         </span>
 
-                        <h2 className="mt-5 font-serif text-3xl leading-tight text-chocolate sm:text-4xl">
+                        <h2 className="mt-5 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                             Streetwear made for
                             <span className="text-gray-700">
                                 {' '}your moments

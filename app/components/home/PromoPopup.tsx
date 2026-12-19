@@ -208,7 +208,7 @@ export function PromoPopup() {
                             className="
                                 mt-4
                                 max-w-[390px]
-                                font-serif
+                                font-sans
                                 text-[30px]
                                 leading-[1.05]
                                 tracking-[-0.02em]

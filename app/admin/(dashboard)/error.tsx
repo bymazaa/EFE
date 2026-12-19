@@ -19,7 +19,7 @@ export default function AdminError({
   return (
     <div className="flex min-h-[50vh] flex-col items-center justify-center px-6 py-16 text-center">
       <ServerCrash className="h-10 w-10 text-chocolate-muted" strokeWidth={1.5} />
-      <h1 className="mt-5 font-serif text-xl text-chocolate">Couldn&apos;t load this page</h1>
+      <h1 className="mt-5 font-sans text-xl text-chocolate">Couldn&apos;t load this page</h1>
       <p className="mt-2 max-w-sm text-sm text-chocolate-soft">
         This is usually temporary — often a database connection issue. Try again in a moment.
       </p>

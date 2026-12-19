@@ -17,7 +17,7 @@ export function FloatingCart() {
     ) return null;
 
     return (
-        <div className="fixed right-4 top-1/2 z-[90] -translate-y-1/2 sm:right-6">
+        <div className="fixed bottom-24 right-4 z-30 sm:bottom-auto sm:right-6 sm:top-1/2 sm:-translate-y-1/2">
             <Link
                 href="/cart"
                 aria-label={`View cart, ${cartCount} ${cartCount === 1 ? 'item' : 'items'}`}

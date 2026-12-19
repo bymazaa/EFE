@@ -158,6 +158,8 @@ return (
                 </button>
                 </div>
 
+                <p className="text-xs text-slate-500">Use 8–72 characters with an uppercase letter, a lowercase letter, and a number.</p>
+
                 <FormError message={fieldErrors.password} />
             </div>
 

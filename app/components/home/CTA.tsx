@@ -33,7 +33,7 @@ export function FinalCTA({
                         Step Into the World of EFE
                     </p>
 
-                    <h2 className="mx-auto mt-4 max-w-2xl font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
+                    <h2 className="mx-auto mt-4 max-w-2xl font-sans text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
                         More Than a Brand.
                         <span className="text-gray-700">
                             {' '}A Lifestyle of EXCELLENCE!

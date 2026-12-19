@@ -290,7 +290,7 @@ function handleSubmit(
                                         Store settings
                                     </div>
 
-                                    <h1 className="truncate font-serif text-xl font-bold tracking-tight text-chocolate sm:text-2xl">
+                                    <h1 className="truncate font-sans text-xl font-bold tracking-tight text-chocolate sm:text-2xl">
                                         {form.brandName ||
                                             'Your store'}
                                     </h1>

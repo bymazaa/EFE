@@ -18,6 +18,7 @@ import {
     Handshake,
     X,
     ChartNoAxesCombined,
+    Images,
 } from 'lucide-react';
 
 import { cn } from '@/lib/utils';
@@ -40,6 +41,12 @@ const NAV_ITEMS = [
         href: '/admin/products',
         label: 'Products',
         icon: Package2,
+        exact: false,
+    },
+    {
+        href: '/admin/home-page-content',
+        label: 'Home Page Content',
+        icon: Images,
         exact: false,
     },
     {

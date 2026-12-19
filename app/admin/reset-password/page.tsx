@@ -35,7 +35,7 @@ export default async function ResetPasswordPage({
                     Back to home
                 </Link>
                 <div className="mb-8 text-center">
-                    <h1 className="font-serif text-2xl text-chocolate">
+                    <h1 className="font-sans text-2xl text-chocolate">
                         Reset password
                     </h1>
 

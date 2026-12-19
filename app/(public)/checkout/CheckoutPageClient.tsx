@@ -472,7 +472,7 @@ export function CheckoutPageClient() {
             <main className="min-h-screen bg-[#f9fafb]">
                 <div className="mx-auto flex min-h-[70vh] w-full max-w-3xl items-center px-3 py-10 sm:px-6 sm:py-16">
                     <div className="w-full rounded-3xl border border-gray-200 bg-white p-6 text-center shadow-2xl shadow-gray-50 sm:p-8">
-                        <h1 className="font-serif text-2xl font-bold text-[#3b2419] sm:text-3xl">
+                        <h1 className="font-sans text-2xl font-bold text-[#3b2419] sm:text-3xl">
                             Your cart is empty
                         </h1>
 
@@ -512,7 +512,7 @@ export function CheckoutPageClient() {
                         Back to Cart
                     </Link>
 
-                    <h1 className="mt-4 font-serif text-2xl font-bold leading-tight text-[#3b2419] sm:text-3xl md:text-4xl">
+                    <h1 className="mt-4 font-sans text-2xl font-bold leading-tight text-[#3b2419] sm:text-3xl md:text-4xl">
                         Checkout
                     </h1>
 
@@ -617,7 +617,7 @@ export function CheckoutPageClient() {
                                         </div>
 
                                         <div>
-                                            <h2 className="font-serif text-xl font-bold text-[#3b2419] sm:text-2xl">
+                                            <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
                                                 Complete Payment
                                             </h2>
 

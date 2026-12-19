@@ -576,7 +576,7 @@ export default function CartPageClient() {
                             />
                         </div>
 
-                        <h1 className="mt-6 font-serif text-3xl text-chocolate">
+                        <h1 className="mt-6 font-sans text-3xl text-chocolate">
                             Your cart is empty
                         </h1>
 
@@ -629,7 +629,7 @@ export default function CartPageClient() {
                                 Shopping Cart
                             </p>
 
-                            <h1 className="mt-2 font-serif text-3xl text-chocolate sm:text-4xl">
+                            <h1 className="mt-2 font-sans text-3xl text-chocolate sm:text-4xl">
                                 Your Cart
                             </h1>
 
@@ -794,7 +794,7 @@ export default function CartPageClient() {
                                     <ShoppingBag className="h-6 w-6" />
                                 </div>
 
-                                <h2 className="mt-5 font-serif text-xl text-chocolate">
+                                <h2 className="mt-5 font-sans text-xl text-chocolate">
                                     Nothing available
                                 </h2>
 
@@ -832,7 +832,7 @@ export default function CartPageClient() {
                                     Order Summary
                                 </p>
 
-                                <h2 className="mt-2 font-serif text-2xl text-chocolate">
+                                <h2 className="mt-2 font-sans text-2xl text-chocolate">
                                     Cart Total
                                 </h2>
                             </div>
@@ -1098,7 +1098,7 @@ function CartItemCard({
                             href={`/products/${item.slug}`}
                             className="min-w-0 cursor-pointer"
                         >
-                            <h2 className="line-clamp-2 font-serif text-base leading-6 text-chocolate sm:text-lg">
+                            <h2 className="line-clamp-2 font-sans text-base leading-6 text-chocolate sm:text-lg">
                                 {item.name}
                             </h2>
                         </Link>

@@ -6,6 +6,7 @@ import {
     Database,
     ExternalLink,
     Globe2,
+    Activity,
     Image as ImageIcon,
     KeyRound,
     LockKeyhole,
@@ -83,10 +84,30 @@ const services: Service[] = [
             'Client needs a Geoapify account with access to the project and API key.',
         projectUrl: 'YOUR_GEOAPIFY_PROJECT_URL',
         loginUrl: 'YOUR_GEOAPIFY_LOGIN_URL',
-        status: 'Required',
+        status: 'Optional',
         note:
             'The API key should be stored in the appropriate environment variable and never exposed as private documentation.',
         icon: <MapPinned className="h-5 w-5" />,
+    },
+    {
+        name: 'PayPal',
+        purpose: 'Payment checkout, order creation, and payment capture.',
+        loginRequirement: 'Client needs access to the PayPal business account and developer dashboard.',
+        projectUrl: 'YOUR_PAYPAL_DEVELOPER_PROJECT_URL',
+        loginUrl: 'YOUR_PAYPAL_LOGIN_URL',
+        status: 'Optional',
+        note: 'Use matching sandbox or live credentials; keep the client secret server-side.',
+        icon: <ShoppingBag className="h-5 w-5" />,
+    },
+    {
+        name: 'Resend',
+        purpose: 'Transactional email for contact messages and password reset links.',
+        loginRequirement: 'Client needs access to the Resend account, verified sending domain, and API keys.',
+        projectUrl: 'YOUR_RESEND_PROJECT_URL',
+        loginUrl: 'YOUR_RESEND_LOGIN_URL',
+        status: 'Optional',
+        note: 'Verify the sending domain and sender address before relying on production email delivery.',
+        icon: <Mail className="h-5 w-5" />,
     },
    
 ];
@@ -152,6 +173,8 @@ const features = [
             'Product listing',
             'Product detail pages',
             'Product search/browsing experience',
+            'Catalog filters, sorting, and pagination',
+            'Related product suggestions',
             'Mobile-friendly layout',
         ],
         icon: <Store className="h-5 w-5" />,
@@ -165,6 +188,7 @@ const features = [
             'Customer contact information',
             'USA shipping address autocomplete',
             'Order creation',
+            'Order confirmation and public order tracking',
         ],
         icon: <ShoppingBag className="h-5 w-5" />,
     },
@@ -184,12 +208,17 @@ const features = [
         title: 'Admin Dashboard',
         items: [
             'Admin authentication',
+            'Password reset and account password updates',
             'Dashboard statistics',
             'Product management',
             'Create/edit products',
             'Activate/deactivate products',
             'Soft delete products',
             'Order management',
+            'Inventory tracking and stock updates',
+            'Admin user management',
+            'Visitor analytics with 30-day retention',
+            'First-run setup wizard',
             'Store settings',
         ],
         icon: <Settings className="h-5 w-5" />,
@@ -202,6 +231,8 @@ const features = [
             'Social media links',
             'Shipping cost configuration',
             'Customer information management',
+            'WhatsApp customer support link',
+            'TikTok and social links in storefront footer',
             'Local browser date/time display',
         ],
         icon: <Truck className="h-5 w-5" />,
@@ -225,9 +256,9 @@ const accessChecklist = [
     'Client-owned Vercel account/team',
     'Client-owned MongoDB Atlas organization/project',
     'Geoapify account/project access',
+    'PayPal business and developer account access',
+    'Resend account and verified sending domain (if email delivery is enabled)',
     'Domain registrar/DNS access',
-    'Cloudinary access if used',
-    'Live chat account access if enabled',
     'Production environment variables',
     'Admin login credentials',
     '2FA/recovery method for all important accounts',
@@ -244,6 +275,15 @@ const environmentVariables = [
         purpose: 'Geoapify address autocomplete',
         visibility: 'Client-side',
     },
+    { name: 'AUTH_SECRET', purpose: 'Signing and verifying admin authentication tokens', visibility: 'Server only' },
+    { name: 'SETUP_SECRET', purpose: 'One-time secret used to protect initial store setup', visibility: 'Server only' },
+    { name: 'NEXT_PUBLIC_SITE_URL', purpose: 'Canonical production URL and email links', visibility: 'Client and server' },
+    { name: 'RESEND_API_KEY', purpose: 'Optional transactional email delivery', visibility: 'Server only' },
+    { name: 'MAIL_FROM', purpose: 'Verified sender name and email address', visibility: 'Server only' },
+    { name: 'CONTACT_EMAIL', purpose: 'Inbox that receives contact form submissions', visibility: 'Server only' },
+    { name: 'NEXT_PUBLIC_PAYPAL_CLIENT_ID', purpose: 'PayPal checkout client identifier', visibility: 'Client-side' },
+    { name: 'PAYPAL_CLIENT_SECRET', purpose: 'PayPal server API authentication', visibility: 'Server only' },
+    { name: 'NEXT_PUBLIC_PAYPAL_ENVIRONMENT', purpose: 'Select sandbox or production PayPal environment', visibility: 'Client and server' },
     {
         name: 'Other production secrets',
         purpose:
@@ -306,7 +346,7 @@ function SectionTitle({
                 {eyebrow}
             </div>
 
-            <h2 className="mt-2 text-2xl font-semibold tracking-tight text-chocolate sm:text-3xl">
+            <h2 className="mt-2 font-sans text-2xl font-semibold tracking-tight text-chocolate sm:text-3xl">
                 {title}
             </h2>
 
@@ -325,7 +365,7 @@ export default function ProjectHandoverPage() {
                     Hero
                 ===================================================== */}
 
-                <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
                     <div className="relative p-6 sm:p-8 lg:p-10">
                         <div className="absolute right-0 top-0 h-40 w-40 rounded-full bg-gray-200/50 blur-3xl" />
 
@@ -336,7 +376,7 @@ export default function ProjectHandoverPage() {
                                 Project Handover
                             </div>
 
-                            <h1 className="mt-4 text-3xl font-semibold tracking-tight text-chocolate sm:text-4xl lg:text-5xl">
+                            <h1 className="mt-4 font-sans text-3xl font-semibold tracking-tight text-chocolate sm:text-4xl lg:text-5xl">
                                 Ecommerce Website
                                 <span className="block text-gray-700">
                                     Technology & Access Guide
@@ -405,7 +445,7 @@ export default function ProjectHandoverPage() {
                         {features.map((feature) => (
                             <article
                                 key={feature.title}
-                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100"
                             >
                                 <div className="flex items-center gap-3">
                                     <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700">
@@ -452,7 +492,7 @@ export default function ProjectHandoverPage() {
                         description="Modern technologies used to build and operate the ecommerce application."
                     />
 
-                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+                    <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
                         <div className="grid divide-y divide-gray-200 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-3">
                             {technologies.map((technology) => (
                                 <div
@@ -492,7 +532,7 @@ export default function ProjectHandoverPage() {
                         {services.map((service) => (
                             <article
                                 key={service.name}
-                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6"
+                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6"
                             >
                                 <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                                     <div className="flex min-w-0 gap-4">
@@ -586,7 +626,7 @@ export default function ProjectHandoverPage() {
                 ===================================================== */}
 
                 <section className="mt-12 grid gap-6 lg:grid-cols-[1.1fr_0.9fr]">
-                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6">
                         <SectionTitle
                             icon={
                                 <LockKeyhole className="h-4 w-4" />
@@ -614,7 +654,7 @@ export default function ProjectHandoverPage() {
                         </div>
                     </div>
 
-                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6">
                         <SectionTitle
                             icon={
                                 <Server className="h-4 w-4" />
@@ -711,7 +751,7 @@ export default function ProjectHandoverPage() {
                         ].map((item) => (
                             <div
                                 key={item.step}
-                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"
+                                className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100"
                             >
                                 <span className="text-xs font-bold tracking-[0.14em] text-gray-700">
                                     {item.step}
@@ -733,7 +773,7 @@ export default function ProjectHandoverPage() {
                     Deployment / ownership
                 ===================================================== */}
 
-                <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-5 shadow-sm sm:p-6">
+                <section className="mt-12 rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6">
                     <SectionTitle
                         icon={
                             <Globe2 className="h-4 w-4" />
@@ -794,11 +834,40 @@ export default function ProjectHandoverPage() {
                     </div>
                 </section>
 
+                <section className="mt-12">
+                    <SectionTitle
+                        icon={<Activity className="h-4 w-4" />}
+                        eyebrow="08 · Go-live & maintenance"
+                        title="Launch and ongoing operations"
+                        description="Use this checklist when taking ownership, preparing production, and maintaining the store after launch."
+                    />
+                    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+                        {[
+                            { title: 'Initial setup', text: 'Complete the protected first-run setup, create the super admin, and configure store name, logo, contact details, shipping, and social links.' },
+                            { title: 'Catalog and inventory', text: 'Add products, images, variants, prices, discounts, and stock quantities; confirm unavailable items cannot be purchased.' },
+                            { title: 'Orders and payments', text: 'Place a sandbox order, verify payment and order status changes, review the invoice, then configure and verify production PayPal credentials.' },
+                            { title: 'Email and contact forms', text: 'Verify the sending domain and recipient inbox, then test contact submissions and password reset emails end to end.' },
+                            { title: 'Security and recovery', text: 'Keep 2FA enabled, store recovery codes securely, rotate credentials after handover, and never share secrets in chat or this guide.' },
+                            { title: 'Monitoring and backups', text: 'Review deployment logs and visitor analytics; configure database backups and periodically verify that a restore can be completed.' },
+                            { title: 'Privacy and retention', text: 'Visitor analytics retain the latest 30 days; the admin can clear expired records from Visitor Analytics. Keep the privacy and terms pages accurate.' },
+                            { title: 'Domain and SEO', text: 'Point DNS to the production host, verify HTTPS, canonical domain, sitemap, robots rules, and page metadata after deployment.' },
+                            { title: 'Deployment workflow', text: 'Deploy from the approved production branch, review build output, and verify storefront, admin login, checkout, and email after each release.' },
+                        ].map((item) => (
+                            <article key={item.title} className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100">
+                                <div className="flex items-start gap-3">
+                                    <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600" />
+                                    <div><h3 className="text-sm font-semibold text-chocolate">{item.title}</h3><p className="mt-2 text-sm leading-6 text-chocolate-soft">{item.text}</p></div>
+                                </div>
+                            </article>
+                        ))}
+                    </div>
+                </section>
+
                 {/* =====================================================
                     Support
                 ===================================================== */}
 
-                <section className="mt-8 overflow-hidden rounded-2xl border border-gray-200 bg-[#f9fafb] shadow-sm">
+                <section className="mt-8 overflow-hidden rounded-2xl border border-gray-200 bg-[#f9fafb] shadow-2xl shadow-gray-100">
                     <div className="p-5 sm:p-6">
                         <div className="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
                             <div className="flex gap-4">

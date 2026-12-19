@@ -6,11 +6,14 @@ import { ArrowRight, Sparkles } from 'lucide-react';
 
 import { buttonVariants } from '@/app/components/ui/Button';
 import { categoryName } from '@/lib/constants';
+import type { HomePageContentDTO } from '@/services/home-page-content.service';
 
 export function Hero({
     brandName,
+    content,
 }: {
     brandName: string;
+    content: HomePageContentDTO;
 }) {
     return (
         <section className="relative overflow-hidden border-b border-gray-200 bg-gradient-to-br from-white via-gray-50 to-gray-100/70">
@@ -31,10 +34,10 @@ export function Hero({
                         {brandName}
                     </div>
 
-                    <h1 className="mt-5 text-balance font-serif text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] text-gray-950 sm:mt-6 sm:text-5xl lg:text-[4.25rem]">
-                        Streetwear,
+                    <h1 className="mt-5 text-balance font-sans text-[2.6rem] font-semibold leading-[1.04] tracking-[-0.04em] text-gray-950 sm:mt-6 sm:text-5xl lg:text-[4.25rem]">
+                        {content.heroTitle}
                         <span className="block text-gray-500">
-                            refined for every day.
+                            {content.heroSubtitle}
                         </span>
                     </h1>
 
@@ -67,7 +70,7 @@ export function Hero({
                     {/* Small highlights */}
                     <div className="mx-auto mt-8 grid max-w-md grid-cols-3 border-t border-gray-200 pt-5 text-left sm:mx-0 sm:mt-10 sm:pt-6">
                         <div>
-                            <p className="font-serif text-xl text-chocolate">
+                            <p className="font-sans text-xl text-chocolate">
                                 Bold
                             </p>
                             <p className="mt-1 text-xs text-chocolate-muted">
@@ -76,7 +79,7 @@ export function Hero({
                         </div>
 
                         <div className="border-l border-gray-200 pl-4">
-                            <p className="font-serif text-xl text-chocolate">
+                            <p className="font-sans text-xl text-chocolate">
                                 Refined
                             </p>
                             <p className="mt-1 text-xs text-chocolate-muted">
@@ -85,7 +88,7 @@ export function Hero({
                         </div>
 
                         <div className="border-l border-gray-200 pl-4">
-                            <p className="font-serif text-xl text-chocolate">
+                            <p className="font-sans text-xl text-chocolate">
                                 EFE
                             </p>
                             <p className="mt-1 text-xs text-chocolate-muted">
@@ -104,8 +107,8 @@ export function Hero({
                     <div className="relative overflow-hidden rounded-[1.6rem] border border-white bg-white p-1.5 shadow-[0_24px_70px_-42px_rgba(15,23,42,0.45)] sm:rounded-[2rem] sm:p-2">
                         <div className="group/image relative aspect-[4/4.4] overflow-hidden rounded-[1.25rem] bg-gray-100 sm:aspect-[4/4.6] sm:rounded-[1.5rem] lg:aspect-[4/4.8]">
                             <Image
-                                src="/0445b4_9a1dd1a2896a4bda98208c9d30cebc0b~mv2.webp"
-                                alt="EFE Apparel premium streetwear jacket"
+                                src={content.heroImageUrl}
+                                alt={content.heroImageAlt}
                                 fill
                                 priority
                                 sizes="(max-width: 1024px) 100vw, 50vw"
@@ -116,7 +119,7 @@ export function Hero({
                             <div className="absolute bottom-4 left-4 right-4 flex items-end justify-between gap-3 sm:bottom-6 sm:left-6 sm:right-6">
                                 <div className="rounded-xl border border-white/25 bg-black/25 px-3.5 py-2.5 text-white shadow-lg backdrop-blur-md sm:px-4">
                                     <p className="text-[9px] font-semibold uppercase tracking-[0.18em] text-white/75 sm:text-[10px]">The EFE edit</p>
-                                    <p className="mt-0.5 font-serif text-base sm:text-lg">Made for your everyday</p>
+                                    <p className="mt-0.5 font-sans text-base sm:text-lg">{content.heroImageTitle}</p>
                                 </div>
                                 <Link href="/products" aria-label="Explore the collection" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-white text-gray-900 shadow-lg transition hover:scale-105 sm:h-11 sm:w-11">
                                     <ArrowRight className="h-4 w-4" />

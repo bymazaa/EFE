@@ -46,7 +46,7 @@ export function ContactInformation({
     return (
         <section className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
             <div className="mb-5 sm:mb-6">
-                <h2 className="font-serif text-xl font-bold text-[#3b2419] sm:text-2xl">
+                <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
                     Contact Information
                 </h2>
 

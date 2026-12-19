@@ -60,7 +60,7 @@ export default async function AdminProductsPage({
                         </div>
 
                         <div className="min-w-0">
-                            <h1 className="font-serif text-2xl font-bold text-chocolate sm:text-3xl">
+                            <h1 className="font-sans text-2xl font-bold text-chocolate sm:text-3xl">
                                 Products
                             </h1>
 

@@ -43,7 +43,7 @@ export default async function ProductsPage({
     return (
         <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
             <div className="mb-7 text-center sm:mb-8">
-                <h1 className="font-serif text-3xl text-chocolate sm:text-4xl">
+                <h1 className="font-sans text-3xl text-chocolate sm:text-4xl">
                     Our Streetwear
                 </h1>
 

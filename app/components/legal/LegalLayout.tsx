@@ -25,8 +25,8 @@ export function LegalLayout({
             {/* Header */}
             <header className="border-b border-[#EADBCB] px-6 py-16 sm:py-20">
                 <div className="mx-auto max-w-3xl text-center">
-                    <p className="font-serif text-sm italic text-[#B0703A]">{eyebrow}</p>
-                    <h1 className="mt-3 font-serif text-4xl text-[#3B2314] sm:text-5xl">{title}</h1>
+                    <p className="font-sans text-sm italic text-[#B0703A]">{eyebrow}</p>
+                    <h1 className="mt-3 font-sans text-4xl text-[#3B2314] sm:text-5xl">{title}</h1>
                     <p className="mx-auto mt-5 max-w-xl text-balance text-[15px] leading-relaxed text-[#6B4A35]">
                         {intro}
                     </p>
@@ -71,7 +71,7 @@ export function LegalSection({
 }) {
     return (
         <section id={id} className="scroll-mt-8">
-            <h2 className="font-serif text-2xl text-[#3B2314]">{heading}</h2>
+            <h2 className="font-sans text-2xl text-[#3B2314]">{heading}</h2>
             <div className="prose-legal mt-4 space-y-4 text-[15px] leading-relaxed text-[#4A3626]">
                 {children}
             </div>

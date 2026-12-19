@@ -517,7 +517,7 @@ function OrderResult({
                                 Order details
                             </p>
 
-                            <h1 className="mt-1.5 font-serif text-2xl text-[#3b2419] sm:text-3xl">
+                            <h1 className="mt-1.5 font-sans text-2xl text-[#3b2419] sm:text-3xl">
                                 #
                                 {
                                     order.orderNumber
@@ -800,7 +800,7 @@ function OrderResult({
                             </p>
                         </div>
 
-                        <p className="font-serif text-2xl font-bold text-[#3b2419]">
+                        <p className="font-sans text-2xl font-bold text-[#3b2419]">
                             {formatPrice(
                                 order.totalAmount,
                                 order.currency,
@@ -918,7 +918,7 @@ export default async function OrderStatusPage({
                         Order lookup
                     </p>
 
-                    <h1 className="mt-2 font-serif text-3xl font-bold text-[#3b2419] sm:text-4xl">
+                    <h1 className="mt-2 font-sans text-3xl font-bold text-[#3b2419] sm:text-4xl">
                         Track Your Order
                     </h1>
 

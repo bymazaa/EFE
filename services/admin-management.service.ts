@@ -13,6 +13,7 @@ import {
     type AdminStatus,
 } from '@/models/Admin';
 import { sendAdminCreatedEmail } from '@/lib/mail';
+import { passwordSchema } from '@/lib/validation/auth.schema';
 
 type AdminDocument = HydratedDocument<AdminDB>;
 
@@ -321,10 +322,9 @@ export async function createAdmin(
         );
     }
 
-    if (!password) {
-        throw new Error(
-            'Admin password is required.',
-        );
+    const parsedPassword = passwordSchema.safeParse(password);
+    if (!parsedPassword.success) {
+        throw new Error(parsedPassword.error.issues[0]?.message ?? 'Admin password is invalid.');
     }
 
     const existingAdmin =

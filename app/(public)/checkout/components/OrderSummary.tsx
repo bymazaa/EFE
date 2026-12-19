@@ -59,7 +59,7 @@ export function OrderSummary({
                 </div>
 
                 <div className="min-w-0">
-                    <h2 className="font-serif text-xl font-bold text-[#3b2419] sm:text-2xl">
+                    <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
                         Order Summary
                     </h2>
 
@@ -219,7 +219,7 @@ export function OrderSummary({
                         Total
                     </p>
 
-                    <p className="mt-1 font-serif text-xl font-bold text-[#3b2419] sm:text-2xl">
+                    <p className="mt-1 font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
                         {formatPrice(
                             totalAmount,
                             currency,

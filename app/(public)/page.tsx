@@ -9,6 +9,7 @@ import { FinalCTA } from "../components/home/CTA";
 import { FeaturedProducts } from "../components/home/FeaturedProducts";
 import { redirect } from 'next/navigation';
 import { isInitialSetupComplete } from '@/services/setup.service';
+import { getHomePageContent } from '@/services/home-page-content.service';
 
 export const metadata: Metadata = {
     title: 'Premium Streetwear for Everyday',
@@ -41,14 +42,15 @@ export const metadata: Metadata = {
 export default async function HomePage() {
   if (!(await isInitialSetupComplete())) redirect('/setup');
   const settings = await getSettings();
+  const homeContent = await getHomePageContent();
 
   return (
     <>
-      <Hero brandName={settings.brandName} />
+      <Hero brandName={settings.brandName} content={homeContent} />
       <FeaturedProducts/>
       {/* Featured Products, Brand/About, Why Choose Us, and CTA sections come next */}
       <WhyChooseUs/>
-      <BrandAbout brandName={settings.brandName}/>
+      <BrandAbout brandName={settings.brandName} content={homeContent}/>
       <FinalCTA brandName={settings.brandName} />
     </>
   );

@@ -182,7 +182,7 @@ export default async function AdminDashboardPage({
                         Store Overview
                     </div>
 
-                    <h1 className="font-serif text-3xl font-bold tracking-tight text-chocolate sm:text-4xl">
+                    <h1 className="font-sans text-3xl font-bold tracking-tight text-chocolate sm:text-4xl">
                         Store Dashboard
                     </h1>
 
@@ -244,7 +244,7 @@ export default async function AdminDashboardPage({
                 <div className="flex flex-col gap-3 border-b border-gray-200 bg-gradient-to-r from-gray-100 to-white px-5 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
                     <div>
                         <p className="text-[11px] font-bold uppercase tracking-[0.16em] text-amber-700">Store analytics</p>
-                        <h2 className="mt-1 font-serif text-xl font-bold text-chocolate">Order status overview</h2>
+                        <h2 className="mt-1 font-sans text-xl font-bold tracking-tight text-chocolate">Order status overview</h2>
                     </div>
                     <span className="w-fit rounded-full border border-gray-200 bg-white px-3 py-1.5 text-[11px] font-semibold text-chocolate-soft">Updated during {summary.range.label.toLowerCase()}</span>
                 </div>

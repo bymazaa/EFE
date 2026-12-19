@@ -81,7 +81,7 @@ export function ProductCard({
                         href={productHref}
                         className="block min-w-0"
                     >
-                        <h3 className="line-clamp-2 font-serif text-base leading-tight text-chocolate transition-colors duration-200 group-hover:text-gray-700 sm:text-lg">
+                        <h3 className="line-clamp-2 font-sans text-base leading-tight text-chocolate transition-colors duration-200 group-hover:text-gray-700 sm:text-lg">
                             {product.name}
                         </h3>
                     </Link>

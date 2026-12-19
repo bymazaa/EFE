@@ -156,7 +156,7 @@ export function PrintInvoice({
                                 </div>
 
                                 <div className="min-w-0">
-                                    <h1 className="font-serif text-xl font-bold tracking-tight text-[#3b2419]">
+                                    <h1 className="font-sans text-xl font-bold tracking-tight text-[#3b2419]">
                                         {
                                             business.brandName
                                         }
@@ -629,7 +629,7 @@ export function PrintInvoice({
                 ===================================================== */}
 
                 <footer className="mt-4 border-t border-gray-200 pt-3 text-center">
-                    <p className="font-serif text-sm font-bold text-[#3b2419]">
+                    <p className="font-sans text-sm font-bold text-[#3b2419]">
                         Thank you for your purchase.
                     </p>
 

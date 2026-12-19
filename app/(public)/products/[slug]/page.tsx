@@ -216,7 +216,7 @@ export default async function ProductDetailsPage({
 
                         {/* Title */}
 
-                        <h1 className="max-w-xl font-serif text-3xl leading-tight text-chocolate sm:text-4xl lg:text-[2.6rem]">
+                        <h1 className="max-w-xl font-sans text-3xl leading-tight text-chocolate sm:text-4xl lg:text-[2.6rem]">
                             {product.name}
                         </h1>
 
@@ -330,7 +330,7 @@ export default async function ProductDetailsPage({
                                 Product Details
                             </p>
 
-                            <h2 className="mt-2 font-serif text-2xl text-chocolate sm:text-3xl">
+                            <h2 className="mt-2 font-sans text-2xl text-chocolate sm:text-3xl">
                                 About this piece
                             </h2>
 
@@ -354,7 +354,7 @@ export default async function ProductDetailsPage({
                                 Available Sizes
                             </p>
 
-                            <h2 className="mt-2 font-serif text-2xl text-chocolate sm:text-3xl">
+                            <h2 className="mt-2 font-sans text-2xl text-chocolate sm:text-3xl">
                                 Choose your fit
                             </h2>
 
@@ -419,7 +419,7 @@ export default async function ProductDetailsPage({
                         <div className="mb-7 flex items-end justify-between gap-4">
                             <div>
                                 <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Keep exploring</p>
-                                <h2 className="mt-2 font-serif text-2xl font-semibold text-gray-900 sm:text-3xl">You may also like</h2>
+                                <h2 className="mt-2 font-sans text-2xl font-semibold text-gray-900 sm:text-3xl">You may also like</h2>
                             </div>
                             <Link href="/products" className="inline-flex shrink-0 items-center gap-1.5 text-sm font-semibold text-gray-700 transition hover:text-gray-950">
                                 View all <ArrowRight className="h-4 w-4" />
