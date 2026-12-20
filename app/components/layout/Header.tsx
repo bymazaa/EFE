@@ -20,7 +20,7 @@ const NAV_ITEMS = [
     { href: '/products', label: 'Products' },
     { href: '/order-status', label: 'Status' },
     { href: '/size-guide', label: 'Size Guide' },
-    { href: '/about', label: 'About' },
+    { href: '/about', label: 'Our Story' },
     { href: '/contact', label: 'Contact' },
 ] as const;
 

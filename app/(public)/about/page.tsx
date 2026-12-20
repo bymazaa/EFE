@@ -17,7 +17,7 @@ import { getSettings } from '@/services/settings.service';
 import { getHomePageContent } from '@/services/home-page-content.service';
 
 export const metadata: Metadata = {
-    title: 'About Us',
+    title: 'Our Story',
     description:
         'Learn the story behind our brand and discover why we create thoughtful streetwear with quality, style, and care.',
 
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     },
 
     openGraph: {
-        title: 'About Our Brand',
+        title: 'Our Story',
         description:
             'Discover the story, values, and craftsmanship behind our streetwear collection.',
         url: '/about',
@@ -106,16 +106,16 @@ export default async function AboutPage() {
                 </div>
 
                 <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-                    <span className="inline-flex rounded-full border border-gray-300 bg-white px-3.5 py-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-gray-800 shadow-sm">
-                        Our Story 
-                    </span>
+                    <h1 className="mx-auto max-w-4xl font-sans text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
+                        Our Story
+                    </h1>
 
-                    <h1 className="mx-auto mt-6 max-w-4xl font-sans text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
+                    <p className="mx-auto mt-4 max-w-4xl font-sans text-2xl leading-tight tracking-tight text-chocolate sm:text-3xl">
                         We believe everyday style
                         <span className="text-gray-700">
                             {' '}deserves a little more character.
                         </span>
-                    </h1>
+                    </p>
 
                     <p className="mx-auto mt-6 max-w-2xl text-[15px] leading-7 text-chocolate-soft sm:text-base">
                         {brandName} was created around a simple idea:

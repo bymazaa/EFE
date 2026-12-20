@@ -4,7 +4,6 @@ import { VisitEvent } from '@/models/VisitEvent';
 import { isProductDetailPath } from '@/lib/visitor-analytics-path';
 
 const RETENTION_DAYS = 30;
-const SOCIAL_HOSTS = ['facebook.com', 'instagram.com', 'tiktok.com', 'youtube.com', 'x.com', 't.co'];
 
 function decodeHeaderValue(value: string) {
     try {
@@ -26,18 +25,6 @@ function countryName(countryCode: string | null, suppliedName: string | null) {
         return new Intl.DisplayNames(['en'], { type: 'region' }).of(code) || code;
     } catch {
         return code;
-    }
-}
-
-function getTrafficSource(referrer: string | null) {
-    if (!referrer) return 'Direct';
-    try {
-        const host = new URL(referrer).hostname.toLowerCase().replace(/^www\./, '');
-        if (host.includes('google.')) return 'Google';
-        if (SOCIAL_HOSTS.some((site) => host === site || host.endsWith(`.${site}`))) return 'Social media';
-        return host;
-    } catch {
-        return 'Direct';
     }
 }
 
@@ -63,7 +50,6 @@ export async function recordPublicVisit(pagePath = '/', userAgent = '') {
             ip,
             country,
             city,
-            source: getTrafficSource(requestHeaders.get('referer')),
             pagePath: pagePath.slice(0, 300),
             deviceType: getDeviceType(userAgent),
         });
@@ -102,7 +88,6 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
                 lastSeen: { $first: '$createdAt' },
                 firstSeen: { $min: '$createdAt' },
                 requests: { $sum: 1 },
-                sources: { $addToSet: '$source' },
                 pages: { $addToSet: '$pagePath' },
                 deviceType: { $first: '$deviceType' },
             } },
@@ -152,7 +137,6 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
                 lastSeen: { $first: '$createdAt' },
                 firstSeen: { $min: '$createdAt' },
                 requests: { $sum: 1 },
-                sources: { $addToSet: '$source' },
                 pages: { $addToSet: '$pagePath' },
                 deviceType: { $first: '$deviceType' },
             } },
@@ -174,7 +158,6 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
             requests: visitor.requests,
             firstSeen: visitor.firstSeen.toISOString(),
             lastSeen: visitor.lastSeen.toISOString(),
-            sources: visitor.sources,
             pages: visitor.pages.slice(0, 5),
             deviceType: visitor.deviceType || 'Unknown',
         })),
@@ -186,7 +169,6 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
             ip: event.ip,
             country: event.country,
             city: event.city,
-            source: event.source,
             pagePath: event.pagePath || '/',
             deviceType: event.deviceType || 'Unknown',
             createdAt: event.createdAt.toISOString(),

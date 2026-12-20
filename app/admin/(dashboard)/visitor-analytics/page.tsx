@@ -133,7 +133,7 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[760px] text-left text-sm">
                         <thead className="bg-gray-50 text-xs uppercase tracking-wide text-slate-500">
-                            <tr><th className="px-5 py-3 font-semibold">IP address</th><th className="px-5 py-3 font-semibold">Location</th><th className="px-5 py-3 font-semibold">Device</th><th className="px-5 py-3 font-semibold">Requests</th><th className="px-5 py-3 font-semibold">Top pages</th><th className="px-5 py-3 font-semibold">Sources</th><th className="px-5 py-3 font-semibold">First seen</th><th className="px-5 py-3 font-semibold">Last seen</th></tr>
+                            <tr><th className="px-5 py-3 font-semibold">IP address</th><th className="px-5 py-3 font-semibold">Location</th><th className="px-5 py-3 font-semibold">Device</th><th className="px-5 py-3 font-semibold">Requests</th><th className="px-5 py-3 font-semibold">Top pages</th><th className="px-5 py-3 font-semibold">First seen</th><th className="px-5 py-3 font-semibold">Last seen</th></tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100">
                             {analytics.visitors.map((visitor) => (
@@ -142,13 +142,12 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                                     <td className="px-5 py-3 text-slate-600">{[visitor.city, visitor.country].filter((value) => value !== 'Unknown').join(', ') || 'Unknown'}</td>
                                     <td className="px-5 py-3 text-slate-600">{visitor.deviceType}</td>
                                     <td className="px-5 py-3 font-semibold text-slate-800">{visitor.requests.toLocaleString()}</td>
-                                    <td className="max-w-56 px-5 py-3 font-mono text-xs text-slate-600">{visitor.pages.map(displayPagePath).join(', ') || '—'}</td>
-                                    <td className="max-w-48 truncate px-5 py-3 text-slate-600">{visitor.sources.join(', ') || 'Direct'}</td>
+                                    <td className="px-5 py-3 font-mono text-xs text-slate-600"><span className="block max-w-56 truncate" title={visitor.pages.map(displayPagePath).join(', ') || '—'}>{visitor.pages.map(displayPagePath).join(', ') || '—'}</span></td>
                                     <td className="whitespace-nowrap px-5 py-3 text-slate-500"><LocalDateTime date={visitor.firstSeen} /></td>
                                     <td className="whitespace-nowrap px-5 py-3 text-slate-500"><LocalDateTime date={visitor.lastSeen} /></td>
                                 </tr>
                             ))}
-                            {!analytics.visitors.length && <tr><td colSpan={8} className="px-5 py-10 text-center text-sm text-slate-500">No visitor data yet. Public page requests will appear here.</td></tr>}
+                            {!analytics.visitors.length && <tr><td colSpan={7} className="px-5 py-10 text-center text-sm text-slate-500">No visitor data yet. Public page requests will appear here.</td></tr>}
                         </tbody>
                     </table>
                 </div>
@@ -166,7 +165,7 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                 <div className="overflow-x-auto">
                     <table className="w-full min-w-[850px] text-left text-sm">
                         <thead className="bg-gray-50 text-[11px] uppercase tracking-wide text-slate-500">
-                            <tr><th className="px-5 py-3 font-semibold">Time</th><th className="px-5 py-3 font-semibold">IP address</th><th className="px-5 py-3 font-semibold">Location</th><th className="px-5 py-3 font-semibold">Device</th><th className="px-5 py-3 font-semibold">Page</th><th className="px-5 py-3 font-semibold">Source</th></tr>
+                            <tr><th className="px-5 py-3 font-semibold">Time</th><th className="px-5 py-3 font-semibold">IP address</th><th className="px-5 py-3 font-semibold">Location</th><th className="px-5 py-3 font-semibold">Device</th><th className="px-5 py-3 font-semibold">Page</th></tr>
                         </thead>
                         <tbody className="divide-y divide-gray-100">
                             {analytics.recentEvents.map((event, index) => {
@@ -177,10 +176,9 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                                     <td className="px-5 py-3 text-slate-600">{[event.city, event.country].filter((value) => value !== 'Unknown').join(', ') || 'Unknown'}</td>
                                     <td className="px-5 py-3 text-slate-600"><span className="inline-flex items-center gap-1.5"><Icon className="h-4 w-4 text-gray-700" />{event.deviceType}</span></td>
                                     <td className="px-5 py-3 font-mono text-xs text-slate-600">{displayPagePath(event.pagePath)}</td>
-                                    <td className="px-5 py-3 text-slate-600">{event.source}</td>
                                 </tr>;
                             })}
-                            {!analytics.recentEvents.length && <tr><td colSpan={6} className="px-5 py-10 text-center text-sm text-slate-500">No visitor data yet.</td></tr>}
+                            {!analytics.recentEvents.length && <tr><td colSpan={5} className="px-5 py-10 text-center text-sm text-slate-500">No visitor data yet.</td></tr>}
                         </tbody>
                     </table>
                 </div>
