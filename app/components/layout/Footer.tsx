@@ -29,7 +29,7 @@ const NAV_LINKS = [
     },
     {
         href: '/about',
-        label: 'About',
+        label: 'Our Story',
     },
     {
         href: '/contact',
