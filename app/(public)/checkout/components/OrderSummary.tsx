@@ -48,18 +48,18 @@ export function OrderSummary({
     disabled,
 }: OrderSummaryProps) {
     return (
-        <section className="w-full min-w-0 rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6 lg:sticky lg:top-24">
+        <section className="w-full min-w-0 rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6">
             {/* =========================================================
                 Header
             ========================================================= */}
 
-            <div className="mb-5 flex min-w-0 items-center gap-3 sm:mb-6">
+            <div className="mb-5 flex min-w-0 items-center gap-3 border-b border-gray-100 pb-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-200 text-gray-700 sm:h-11 sm:w-11 sm:rounded-2xl">
                     <ShoppingBag className="h-5 w-5" />
                 </div>
 
                 <div className="min-w-0">
-                    <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
+                    <h2 className="storefront-title font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
                         Order Summary
                     </h2>
 

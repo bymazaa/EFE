@@ -53,25 +53,32 @@ export function Header({
                 <Link
                     href="/"
                     onClick={() => setIsMenuOpen(false)}
-                    className="group flex items-center gap-2.5"
+                    className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
                 >
                     {logoUrl ? (
-                        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm transition-transform duration-300 group-hover:scale-105">
+                        <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white shadow-2xl shadow-gray-100 ring-1 ring-gray-200/80 sm:h-11 sm:w-11">
                             <Image
                                 src={logoUrl}
-                                alt={brandName}
+                                alt=""
                                 fill
-                                sizes="36px"
-                                className="object-cover"
+                                sizes="44px"
+                                className="object-contain p-1"
                             />
                         </span>
-                    ) : null}
+                    ) : (
+                        <span aria-hidden="true" className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-900 text-lg font-bold text-white sm:h-11 sm:w-11">
+                            {brandName.slice(0, 1).toUpperCase()}
+                        </span>
+                    )}
 
-                    <span
-                        className="text-xl font-bold tracking-[-0.04em] text-chocolate transition-colors duration-200 group-hover:text-gray-700"
-                        style={{ fontFamily: "'Manrope', sans-serif" }}
-                    >
-                        {brandName}
+                    <span className="min-w-0 leading-none">
+                        <span className="block truncate text-[19px] font-bold tracking-[-0.05em] text-gray-950 transition-colors group-hover:text-gray-700 sm:text-[22px]"
+                            style={{ fontFamily: "'Manrope', sans-serif" }}>
+                            {brandName}
+                        </span>
+                        <span className="mt-1 block truncate text-[9px] font-semibold uppercase tracking-[0.13em] text-gray-500 sm:text-[10px]">
+                            Everyday Fabric Essentials
+                        </span>
                     </span>
                 </Link>
 

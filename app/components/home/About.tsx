@@ -81,7 +81,7 @@ export function BrandAbout({
                         Discover EFE
                     </span>
 
-                    <h2 className="mt-6 font-sans text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
+                    <h2 className="storefront-title mt-6 font-sans text-3xl leading-tight text-chocolate sm:text-4xl lg:text-5xl">
                         {content.discoverTitle}
                         <span className="block text-gray-700">
                             {content.discoverSubtitle}

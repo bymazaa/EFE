@@ -365,7 +365,7 @@ function SectionHeading({
             </div>
 
             <div className="min-w-0">
-                <h2 className="text-sm font-semibold text-slate-900">
+                <h2 className="storefront-title text-sm font-semibold text-slate-900">
                     {title}
                 </h2>
 
@@ -446,7 +446,7 @@ function SearchForm({
                             defaultValue={
                                 orderId
                             }
-                            placeholder="e.g. CND-10024"
+                            placeholder="e.g. EFE-10024"
                             autoComplete="off"
                             className="mt-2 block w-full rounded-xl border border-gray-200 bg-[#f9fafb] px-3.5 py-3 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:border-gray-500 focus:bg-white focus:ring-2 focus:ring-gray-700/10"
                         />
@@ -517,7 +517,7 @@ function OrderResult({
                                 Order details
                             </p>
 
-                            <h1 className="mt-1.5 font-sans text-2xl text-[#3b2419] sm:text-3xl">
+                            <h1 className="storefront-title mt-1.5 font-sans text-2xl text-[#3b2419] sm:text-3xl">
                                 #
                                 {
                                     order.orderNumber
@@ -918,7 +918,7 @@ export default async function OrderStatusPage({
                         Order lookup
                     </p>
 
-                    <h1 className="mt-2 font-sans text-3xl font-bold text-[#3b2419] sm:text-4xl">
+                    <h1 className="storefront-title mt-2 font-sans text-3xl font-bold text-[#3b2419] sm:text-4xl">
                         Track Your Order
                     </h1>
 

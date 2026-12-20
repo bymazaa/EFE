@@ -81,7 +81,7 @@ export function ProductCard({
                         href={productHref}
                         className="block min-w-0"
                     >
-                        <h3 className="line-clamp-2 font-sans text-base leading-tight text-chocolate transition-colors duration-200 group-hover:text-gray-700 sm:text-lg">
+                        <h3 className="storefront-title line-clamp-2 font-sans text-base leading-tight text-chocolate transition-colors duration-200 group-hover:text-gray-700 sm:text-lg">
                             {product.name}
                         </h3>
                     </Link>
@@ -117,11 +117,13 @@ export function ProductCard({
                 ===================================================== */}
 
                 <div className="mt-4 min-w-0 border-t border-gray-200 pt-3 sm:mt-5 sm:pt-4">
-                    <div className="w-full min-w-0 overflow-hidden">
+                    <div className="w-full min-w-0">
                         <AddToCartButtons
                             productId={product.id}
                             productName={product.name}
+                            productImage={product.images[0]}
                             variants={product.variants}
+                            layout="card"
                         />
                     </div>
                 </div>

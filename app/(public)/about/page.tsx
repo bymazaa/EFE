@@ -106,7 +106,7 @@ export default async function AboutPage() {
                 </div>
 
                 <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6 sm:py-24 lg:px-8">
-                    <h1 className="mx-auto max-w-4xl font-sans text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
+                    <h1 className="storefront-title mx-auto max-w-4xl font-sans text-4xl leading-[1.08] tracking-tight text-chocolate sm:text-5xl lg:text-6xl">
                         Our Story
                     </h1>
 
@@ -185,7 +185,7 @@ export default async function AboutPage() {
                             Why we started
                         </span>
 
-                        <h2 className="mt-4 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
+                        <h2 className="storefront-title mt-4 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                             {homeContent.whyTitle}
                             <span className="block text-gray-700">
                                 {homeContent.whySubtitle}
@@ -260,7 +260,7 @@ export default async function AboutPage() {
                             What matters to us
                         </span>
 
-                        <h2 className="mt-5 font-sans text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="storefront-title mt-5 font-sans text-3xl text-chocolate sm:text-4xl">
                             Made with purpose,
                             <span className="text-gray-700">
                                 {' '}not just appearance.
@@ -319,7 +319,7 @@ export default async function AboutPage() {
                                 Our process
                             </span>
 
-                            <h2 className="mt-4 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
+                            <h2 className="storefront-title mt-4 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                                 From the first idea
                                 <span className="block text-gray-700">
                                     to the final piece.
@@ -399,7 +399,7 @@ export default async function AboutPage() {
                             Our promise
                         </p>
 
-                        <h2 className="mx-auto mt-4 max-w-3xl font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
+                        <h2 className="storefront-title mx-auto mt-4 max-w-3xl font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                             Create something you&apos;ll want
                             to wear again and again.
                         </h2>

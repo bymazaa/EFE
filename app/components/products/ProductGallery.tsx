@@ -27,11 +27,11 @@ export function ProductGallery({
         gallery[activeIndex];
 
     return (
-        <div className="space-y-4">
+        <div className="space-y-3">
             {/* Main Image */}
 
-            <div className="relative overflow-hidden rounded-3xl border border-gray-200 bg-white p-2 shadow-2xl shadow-gray-50">
-                <div className="relative aspect-[2/3] overflow-hidden rounded-2xl bg-[#f9fafb]">
+            <div className="relative overflow-hidden rounded-2xl bg-[#f4f4f4]">
+                <div className="relative aspect-[4/5] max-h-[680px] overflow-hidden">
                     {activeImage ? (
                         <ProductImageZoom
                             src={activeImage}
@@ -71,7 +71,7 @@ export function ProductGallery({
             {/* Thumbnails */}
 
             {images.length > 1 ? (
-                <div className="flex gap-3 overflow-x-auto pb-1">
+                <div className="flex gap-2.5 overflow-x-auto px-1 py-2">
                     {images.map(
                         (image, index) => {
                             const isActive =
@@ -94,9 +94,9 @@ export function ProductGallery({
                                         isActive
                                     }
                                     className={cn(
-                                        'group relative h-20 w-20 shrink-0 cursor-pointer overflow-hidden rounded-2xl border-2 bg-white shadow-2xl shadow-gray-50 transition-all duration-200',
+                                        'group relative h-16 w-16 shrink-0 cursor-pointer overflow-hidden rounded-lg border-2 bg-white transition-all duration-200 sm:h-20 sm:w-20',
                                         isActive
-                                            ? 'border-gray-700 ring-4 ring-gray-200'
+                                            ? 'border-gray-700 ring-2 ring-gray-200'
                                             : 'border-gray-200 hover:border-gray-400',
                                     )}
                                 >

@@ -47,7 +47,7 @@ export function WhyChooseUs() {
                         Why Choose Us
                     </span>
 
-                    <h2 className="mt-5 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
+                    <h2 className="storefront-title mt-5 font-sans text-3xl leading-tight text-chocolate sm:text-4xl">
                         Thoughtfully designed for
                         <span className="text-gray-700">
                             {' '}everyday style

@@ -13,8 +13,8 @@ import { toast } from 'sonner';
 import {
     Minus,
     Plus,
-    ShoppingBag,
-    Zap,
+    ShoppingCart,
+    ArrowRight,
 } from 'lucide-react';
 
 import { useCartStore } from '@/store/cart.store';
@@ -328,7 +328,7 @@ export function ProductDetailsActions({
     };
 
     return (
-        <div className="mx-auto mt-8 w-full max-w-lg">
+        <div className="mt-5 w-full">
             {/* ======================================================
                 Size Selection
             ====================================================== */}
@@ -337,8 +337,8 @@ export function ProductDetailsActions({
                 <div>
                     <div className="mb-3 flex items-end justify-between gap-4">
                         <div>
-                            <p className="text-sm font-bold tracking-tight text-chocolate">
-                                Select Size
+                            <p className="text-base font-semibold tracking-tight text-chocolate">
+                                Select size
                             </p>
 
                             {selectedVariant ? (
@@ -371,7 +371,7 @@ export function ProductDetailsActions({
                     {/* Size buttons */}
 
                     <div
-                        className="grid grid-cols-2 gap-2.5 sm:grid-cols-4"
+                        className="grid grid-cols-3 gap-2.5 sm:grid-cols-4"
                         role="group"
                         aria-label="Select product size"
                     >
@@ -484,7 +484,7 @@ export function ProductDetailsActions({
                 Actions
             ====================================================== */}
 
-            <div className="mt-5 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+            <div className="mt-5 grid grid-cols-2 gap-2.5">
                 {/* Add to Cart / Quantity */}
 
                 {isInCart ? (
@@ -562,10 +562,10 @@ export function ProductDetailsActions({
                             !selectedVariant ||
                             isOutOfStock
                         }
-                        className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-300 bg-white px-5 text-sm font-bold text-chocolate shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-gray-400 hover:bg-gray-100 hover:shadow-md active:translate-y-0 disabled:cursor-not-allowed disabled:border-slate-200 disabled:bg-slate-100 disabled:text-slate-400 disabled:shadow-none"
+                        className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-300 bg-white px-3 text-sm font-semibold text-chocolate shadow-2xl shadow-gray-100 transition-colors duration-200 hover:border-gray-400 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
                     >
-                        <ShoppingBag
-                            className="h-4.5 w-4.5"
+                        <ShoppingCart
+                            className="h-4 w-4 shrink-0"
                             strokeWidth={1.75}
                         />
 
@@ -586,12 +586,11 @@ export function ProductDetailsActions({
                         !selectedVariant ||
                         isOutOfStock
                     }
-                    className="flex h-13 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-button-primary px-5 text-sm font-bold text-button-primary-text shadow-lg shadow-gray-200 transition-all duration-200 hover:-translate-y-0.5 hover:bg-button-primary-hover hover:shadow-xl active:translate-y-0 disabled:cursor-not-allowed disabled:bg-button-primary-disabled disabled:shadow-none"
+                    className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-lg border border-gray-900 bg-gray-900 px-3 text-sm font-semibold text-white shadow-2xl shadow-gray-100 transition-colors duration-200 hover:border-gray-700 hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-500 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none"
                 >
-                    <Zap
-                        className="h-4.5 w-4.5"
-                        fill="currentColor"
-                        strokeWidth={1.6}
+                    <ArrowRight
+                        className="h-4 w-4 shrink-0"
+                        strokeWidth={2}
                     />
 
                     Buy Now

@@ -72,6 +72,18 @@ body {
   font-family: var(--font-sans);
 }
 
+.storefront-title {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+}
+
+.product-search-input:focus,
+.product-sort-input:focus {
+  outline: none;
+}
+
 ::selection {
   background-color: var(--color-status-delivered-bg);
   color: var(--color-status-delivered);

@@ -205,7 +205,7 @@ export function PromoPopup() {
 
                         <h2
                             id="promo-title"
-                            className="
+                            className="storefront-title
                                 mt-4
                                 max-w-[390px]
                                 font-sans

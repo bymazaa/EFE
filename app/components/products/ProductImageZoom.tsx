@@ -111,7 +111,7 @@ export function ProductImageZoom({
     return (
         <div
             ref={containerRef}
-            className={`group relative h-full w-full overflow-hidden ${className}`}
+            className={`group relative h-full w-full cursor-zoom-in overflow-hidden ${className}`}
             onMouseEnter={
                 handleMouseEnter
             }
@@ -127,7 +127,7 @@ export function ProductImageZoom({
                     fill
                     sizes={sizes}
                     draggable={false}
-                    className="h-full w-full select-none cursor-pointer object-contain transition-transform duration-200 ease-out will-change-transform"
+                    className="h-full w-full select-none cursor-zoom-in object-contain transition-transform duration-200 ease-out will-change-transform"
                     style={{
                         transform: isZoomed
                             ? 'scale(1.8)'

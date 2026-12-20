@@ -19,7 +19,7 @@ export default function PublicError({
   return (
     <div className="flex min-h-[60vh] flex-col items-center justify-center px-6 py-20 text-center">
       <Flame className="h-10 w-10 text-chocolate-muted" strokeWidth={1.5} />
-      <h1 className="mt-5 font-sans text-2xl text-chocolate">We&apos;re having a moment</h1>
+      <h1 className="storefront-title mt-5 font-sans text-2xl text-chocolate">We&apos;re having a moment</h1>
       <p className="mt-2 max-w-sm text-sm text-chocolate-soft">
         Something didn&apos;t load correctly. Please try again, or come back in a little while.
       </p>

@@ -107,13 +107,14 @@ export function PaymentMethod({
     error,
 }: PaymentMethodProps) {
     return (
-        <section className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6">
+        <section className="w-full rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6">
             {/* *=========================================================*
              * Header
              *=========================================================* */}
 
             <div className="mb-5 sm:mb-6">
-                <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
+                <p className="mb-1.5 text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate-muted">Step 3</p>
+                <h2 className="storefront-title font-sans text-xl font-semibold tracking-tight text-chocolate sm:text-2xl">
                     Payment Method
                 </h2>
 

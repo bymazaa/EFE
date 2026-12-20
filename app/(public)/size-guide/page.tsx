@@ -137,7 +137,7 @@ export default function SizeGuidePage() {
                             How to Measure
                         </span>
 
-                        <h2 className="mt-4 font-sans text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="storefront-title mt-4 font-sans text-3xl text-chocolate sm:text-4xl">
                             Get your measurements right
                         </h2>
 
@@ -177,15 +177,15 @@ export default function SizeGuidePage() {
                         <div className="divide-y divide-gray-100">
                             <div className="flex gap-4 py-5 first:pt-0">
                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700"><Ruler className="h-5 w-5" strokeWidth={1.7} /></span>
-                                <div><h3 className="font-sans text-xl text-chocolate">Bust</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Wrap the tape around the fullest part of your chest and keep it level.</p></div>
+                                <div><h3 className="storefront-title font-sans text-xl text-chocolate">Bust</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Wrap the tape around the fullest part of your chest and keep it level.</p></div>
                             </div>
                             <div className="flex gap-4 py-5">
                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700"><Shirt className="h-5 w-5" strokeWidth={1.7} /></span>
-                                <div><h3 className="font-sans text-xl text-chocolate">Waist</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Measure around the narrowest part of your waist without pulling the tape tight.</p></div>
+                                <div><h3 className="storefront-title font-sans text-xl text-chocolate">Waist</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Measure around the narrowest part of your waist without pulling the tape tight.</p></div>
                             </div>
                             <div className="flex gap-4 py-5 last:pb-0">
                                 <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gray-100 text-gray-700"><MoveVertical className="h-5 w-5" strokeWidth={1.7} /></span>
-                                <div><h3 className="font-sans text-xl text-chocolate">Hips</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Measure around the fullest part of your hips while standing naturally with your feet together.</p></div>
+                                <div><h3 className="storefront-title font-sans text-xl text-chocolate">Hips</h3><p className="mt-1.5 text-sm leading-6 text-chocolate-soft">Measure around the fullest part of your hips while standing naturally with your feet together.</p></div>
                             </div>
                         </div>
                     </div>
@@ -203,7 +203,7 @@ export default function SizeGuidePage() {
                             Size Chart
                         </span>
 
-                        <h2 className="mt-3 font-sans text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="storefront-title mt-3 font-sans text-3xl text-chocolate sm:text-4xl">
                             Sweatshirt Size Chart
                         </h2>
 
@@ -284,7 +284,7 @@ export default function SizeGuidePage() {
                             Size Chart
                         </span>
 
-                        <h2 className="mt-3 font-sans text-3xl text-chocolate sm:text-4xl">
+                        <h2 className="storefront-title mt-3 font-sans text-3xl text-chocolate sm:text-4xl">
                             Jacket Size Chart
                         </h2>
 

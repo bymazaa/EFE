@@ -10,10 +10,12 @@ import {
 import { createPortal } from 'react-dom';
 
 import { useRouter } from 'next/navigation';
+import Image from 'next/image';
 
 import { toast } from 'sonner';
 
 import {
+    ArrowRight,
     Check,
     ShoppingBag,
     X,
@@ -46,9 +48,10 @@ type PendingAction = 'cart' | 'buy' | null;
 interface AddToCartButtonsProps {
     productId: string;
     productName: string;
+    productImage?: string;
     variants: ProductVariant[];
     quantity?: number;
-    layout?: 'row' | 'stack';
+    layout?: 'row' | 'stack' | 'card';
 }
 
 /* ------------------------------------------------------------------
@@ -66,6 +69,7 @@ function normalizeSize(size: string) {
 export function AddToCartButtons({
     productId,
     productName,
+    productImage,
     variants,
     quantity = 1,
     layout = 'row',
@@ -473,276 +477,110 @@ export function AddToCartButtons({
        Modal
     ================================================================ */
 
-    const sizePickerModal =
-        isSizePickerOpen && isMounted
-            ? createPortal(
-                  <div
-                      className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-black/45 p-3 backdrop-blur-sm sm:items-center sm:p-6"
-                      role="dialog"
-                      aria-modal="true"
-                      aria-labelledby="product-size-picker-title"
-                      onMouseDown={(event) => {
-                          if (
-                              event.target ===
-                              event.currentTarget
-                          ) {
-                              closeSizePicker();
-                          }
-                      }}
-                  >
-                      <div
-                          className="my-auto w-full max-w-[440px] overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-[0_24px_70px_-25px_rgba(15,23,42,0.38)]"
-                          onMouseDown={(event) =>
-                              event.stopPropagation()
-                          }
-                      >
-                          {/* ==================================================
-                              Header
-                          ================================================== */}
+    const sizePickerModal = isSizePickerOpen && isMounted
+        ? createPortal(
+            <div
+                className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6"
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="product-size-picker-title"
+                onMouseDown={(event) => {
+                    if (event.target === event.currentTarget) closeSizePicker();
+                }}
+            >
+                <div className="max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-t-[2rem] border border-gray-200 bg-white shadow-2xl shadow-gray-900/20 sm:rounded-3xl">
+                    <div className="flex items-start gap-4 border-b border-gray-100 bg-gray-50 px-5 py-5 sm:px-6">
+                        {productImage && (
+                            <div className="relative h-20 w-16 shrink-0 overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
+                                <Image src={productImage} alt="" fill sizes="64px" className="object-cover" />
+                            </div>
+                        )}
+                        <div className="min-w-0 flex-1 self-center">
+                            <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-500">
+                                {pendingAction === 'buy' ? 'Buy now' : 'Add to cart'}
+                            </p>
+                            <h2 id="product-size-picker-title" className="mt-1 line-clamp-2 font-sans text-xl font-semibold leading-tight tracking-tight text-chocolate">
+                                {productName}
+                            </h2>
+                        </div>
+                        <button type="button" onClick={closeSizePicker} aria-label="Close size selector"
+                            className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-gray-600 transition hover:bg-gray-100 hover:text-gray-900">
+                            <X className="h-4 w-4" />
+                        </button>
+                    </div>
 
-                          <div className="border-b border-gray-200 bg-gray-50/80 px-5 py-5 sm:px-6">
-                              <div className="flex items-start justify-between gap-4">
-                                  <div className="min-w-0">
-                                      <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-gray-700">
-                                          Select size
-                                      </p>
+                    <div className="px-5 py-6 sm:px-6">
+                        <div className="flex items-center justify-between gap-3">
+                            <div>
+                                <p className="text-lg font-semibold tracking-tight text-chocolate">Choose a size</p>
+                                <p className="mt-1 text-xs text-chocolate-soft">Select an available size to continue.</p>
+                            </div>
+                            <span className="rounded-full bg-gray-100 px-2.5 py-1 text-[10px] font-semibold text-gray-600">
+                                {availableVariants.length} available
+                            </span>
+                        </div>
 
-                                      <h2
-                                          id="product-size-picker-title"
-                                          className="mt-2 line-clamp-2 font-sans text-[25px] leading-tight tracking-[-0.01em] text-[#3b2419]"
-                                      >
-                                          {productName}
-                                      </h2>
-                                  </div>
+                        <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4">
+                            {normalizedVariants.map((variant) => {
+                                const isSelected = normalizeSize(variant.size) === normalizeSize(selectedSize);
+                                const isOutOfStock = variant.stock <= 0;
+                                return (
+                                    <button
+                                        key={variant.size}
+                                        type="button"
+                                        disabled={isOutOfStock}
+                                        onClick={() => setSelectedSize(variant.size)}
+                                        aria-pressed={isSelected}
+                                        className={cn(
+                                            'relative flex min-h-[70px] flex-col items-center justify-center rounded-xl border px-2 py-2 transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-700',
+                                            isSelected
+                                                ? 'cursor-pointer border-gray-900 bg-gray-900 text-white shadow-md shadow-gray-200'
+                                                : isOutOfStock
+                                                    ? 'cursor-not-allowed border-gray-100 bg-gray-50 text-gray-400'
+                                                    : 'cursor-pointer border-gray-200 bg-white text-chocolate hover:border-gray-500 hover:bg-gray-50',
+                                        )}
+                                    >
+                                        {isSelected && <Check className="absolute right-1.5 top-1.5 h-3 w-3" />}
+                                        <span className="text-sm font-bold">{variant.size}</span>
+                                        <span className={cn('mt-1 text-[10px]', isSelected ? 'text-white/80' : isOutOfStock ? 'text-gray-400' : 'text-emerald-700')}>
+                                            {isOutOfStock ? 'Sold out' : variant.stock <= 9 ? `${variant.stock} left` : 'In stock'}
+                                        </span>
+                                    </button>
+                                );
+                            })}
+                        </div>
 
-                                  <button
-                                      type="button"
-                                      onClick={
-                                          closeSizePicker
-                                      }
-                                      aria-label="Close size selector"
-                                      className="flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-full border border-gray-200 bg-white text-slate-500 shadow-sm transition hover:bg-gray-100 hover:text-[#3b2419]"
-                                  >
-                                      <X className="h-4 w-4" />
-                                  </button>
-                              </div>
-                          </div>
+                        <div className="mt-5 rounded-xl border border-gray-100 bg-gray-50 px-4 py-3" aria-live="polite">
+                            {selectedVariant ? (
+                                <div className="flex items-center justify-between gap-3">
+                                    <div>
+                                        <p className="text-[10px] font-semibold uppercase tracking-wide text-gray-500">Selected size</p>
+                                        <p className="mt-0.5 text-sm font-semibold text-chocolate">{selectedVariant.size}</p>
+                                    </div>
+                                    <div className="text-right">
+                                        <p className="text-xs font-medium text-emerald-700">{selectedVariant.stock} available</p>
+                                        {selectedCartItemQuantity > 0 && <p className="mt-0.5 text-[10px] text-gray-500">{selectedCartItemQuantity} already in cart</p>}
+                                    </div>
+                                </div>
+                            ) : <p className="text-xs text-gray-500">No size selected yet</p>}
+                        </div>
 
-                          {/* ==================================================
-                              Body
-                          ================================================== */}
+                        <button type="button" onClick={handleConfirmSelection} disabled={!selectedVariant || selectedVariant.stock <= 0}
+                            className="mt-5 flex min-h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 text-sm font-semibold text-white shadow-lg shadow-gray-200 transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 disabled:shadow-none">
+                            {pendingAction === 'buy' ? <ArrowRight className="h-4 w-4" /> : <ShoppingBag className="h-4 w-4" />}
+                            {pendingAction === 'buy' ? 'Buy Now' : 'Add to Cart'}
+                        </button>
+                        <button type="button" onClick={closeSizePicker}
+                            className="mt-2 min-h-10 w-full cursor-pointer rounded-xl text-xs font-semibold text-gray-600 transition hover:bg-gray-100">
+                            Cancel
+                        </button>
+                    </div>
+                </div>
+            </div>,
+            document.body,
+        )
+        : null;
 
-                          <div className="px-5 py-5 sm:px-6">
-                              <div className="flex items-center justify-between gap-3">
-                                  <div>
-                                      <p className="text-sm font-semibold text-[#3b2419]">
-                                          Choose your size
-                                      </p>
-
-                                      <p className="mt-0.5 text-[11px] text-gray-400">
-                                          Select one option to continue
-                                      </p>
-                                  </div>
-                              </div>
-
-                              {/* Size buttons */}
-
-                              <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-4">
-                                  {normalizedVariants.map(
-                                      (variant) => {
-                                          const isSelected =
-                                              normalizeSize(
-                                                  variant.size,
-                                              ) ===
-                                              normalizeSize(
-                                                  selectedSize,
-                                              );
-
-                                          const isOutOfStock =
-                                              variant.stock <=
-                                              0;
-
-                                          const isLowStock =
-                                              !isOutOfStock &&
-                                              variant.stock <=
-                                                  9;
-
-                                          return (
-                                              <button
-                                                  key={
-                                                      variant.size
-                                                  }
-                                                  type="button"
-                                                  disabled={
-                                                      isOutOfStock
-                                                  }
-                                                  onClick={() =>
-                                                      setSelectedSize(
-                                                          variant.size,
-                                                      )
-                                                  }
-                                                  aria-pressed={
-                                                      isSelected
-                                                  }
-                                                  className={cn(
-                                                      'relative flex min-h-[66px] cursor-pointer flex-col items-center justify-center rounded-xl border px-3 py-2.5 transition-all',
-                                                      isSelected
-                                                          ? 'border-gray-700 bg-gray-700 text-white shadow-md shadow-gray-200'
-                                                          : isOutOfStock
-                                                            ? 'cursor-not-allowed border-gray-200 bg-gray-50 text-gray-300'
-                                                            : 'border-gray-200 bg-white text-[#3b2419] hover:border-gray-400 hover:bg-[#f9fafb]',
-                                                  )}
-                                              >
-                                                  {isSelected ? (
-                                                      <span className="absolute right-2 top-2 flex h-4.5 w-4.5 items-center justify-center rounded-full bg-white/20">
-                                                          <Check className="h-2.5 w-2.5" />
-                                                      </span>
-                                                  ) : null}
-
-                                                  <span
-                                                      className={cn(
-                                                          'text-sm font-bold',
-                                                          isSelected
-                                                              ? 'text-white'
-                                                              : isOutOfStock
-                                                                ? 'text-gray-300'
-                                                                : 'text-[#3b2419]',
-                                                      )}
-                                                  >
-                                                      {
-                                                          variant.size
-                                                      }
-                                                  </span>
-
-                                                  <span
-                                                      className={cn(
-                                                          'mt-1 text-[10px]',
-                                                          isSelected
-                                                              ? 'text-white/80'
-                                                              : isOutOfStock
-                                                                ? 'text-gray-400'
-                                                                : isLowStock
-                                                                  ? 'text-gray-700'
-                                                                  : 'text-emerald-600',
-                                                      )}
-                                                  >
-                                                      {isOutOfStock
-                                                          ? 'Out of stock'
-                                                          : isLowStock
-                                                            ? `${variant.stock} left`
-                                                            : 'In stock'}
-                                                  </span>
-                                              </button>
-                                          );
-                                      },
-                                  )}
-                              </div>
-
-                              {/* Selected information */}
-
-                              {selectedVariant ? (
-                                  <div className="mt-4 flex items-center justify-between gap-4 border-y border-gray-200 py-3.5">
-                                      <div>
-                                          <p className="text-[10px] uppercase tracking-[0.12em] text-gray-400">
-                                              Selected
-                                          </p>
-
-                                          <p className="mt-0.5 text-sm font-semibold text-[#3b2419]">
-                                              {
-                                                  selectedVariant.size
-                                              }
-                                          </p>
-                                      </div>
-
-                                      <div className="text-right">
-                                          <p
-                                              className={cn(
-                                                  'text-xs font-semibold',
-                                                  selectedVariant.stock <=
-                                                      0
-                                                      ? 'text-red-500'
-                                                      : selectedVariant.stock <=
-                                                          9
-                                                        ? 'text-gray-700'
-                                                        : 'text-emerald-600',
-                                              )}
-                                          >
-                                              {selectedVariant.stock <=
-                                              0
-                                                  ? 'Out of stock'
-                                                  : `${selectedVariant.stock} available`}
-                                          </p>
-
-                                          {selectedCartItemQuantity >
-                                          0 ? (
-                                              <p className="mt-0.5 text-[10px] text-gray-400">
-                                                  {
-                                                      selectedCartItemQuantity
-                                                  }{' '}
-                                                  already
-                                                  in cart
-                                              </p>
-                                          ) : null}
-                                      </div>
-                                  </div>
-                              ) : null}
-
-                              {/* Actions */}
-
-                              <div className="mt-4">
-                                  <button
-                                      type="button"
-                                      onClick={
-                                          handleConfirmSelection
-                                      }
-                                      disabled={
-                                          !selectedVariant ||
-                                          selectedVariant.stock <=
-                                              0
-                                      }
-                                      className="flex h-12 w-full cursor-pointer items-center justify-center gap-2 rounded-xl border border-gray-200 bg-gray-100 px-5 text-sm font-semibold text-gray-900 transition-colors hover:border-gray-300 hover:bg-gray-200 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400"
-                                  >
-                                      {pendingAction ===
-                                      'buy' ? (
-                                          <>
-                                              <Zap
-                                                  className="h-4 w-4"
-                                                  fill="currentColor"
-                                                  strokeWidth={
-                                                      1.6
-                                                  }
-                                              />
-                                              Buy Now
-                                          </>
-                                      ) : (
-                                          <>
-                                              <ShoppingBag
-                                                  className="h-4 w-4"
-                                                  strokeWidth={
-                                                      1.75
-                                                  }
-                                              />
-                                              Add to Cart
-                                          </>
-                                      )}
-                                  </button>
-
-                                  <button
-                                      type="button"
-                                      onClick={
-                                          closeSizePicker
-                                      }
-                                      className="mt-2 h-10 w-full cursor-pointer rounded-xl text-xs font-semibold text-gray-500 transition hover:bg-gray-100 hover:text-[#3b2419]"
-                                  >
-                                      Cancel
-                                  </button>
-                              </div>
-                          </div>
-                      </div>
-                  </div>,
-                  document.body,
-              )
-            : null;
 
     /* ================================================================
        Render
@@ -750,6 +588,29 @@ export function AddToCartButtons({
 
     return (
         <>
+            {layout === 'card' ? (
+                <div className="@container grid grid-cols-[1.2fr_0.9fr] gap-1.5">
+                    <button
+                        type="button"
+                        onClick={handleAddToCart}
+                        disabled={!hasAnyStock}
+                        className="inline-flex min-h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gray-900 px-1.5 py-2 text-[11px] font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-700 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 @min-[230px]:text-xs"
+                    >
+                        <ShoppingBag className="hidden h-3.5 w-3.5 shrink-0 @min-[230px]:block" strokeWidth={1.75} />
+                        {hasAnyStock ? 'Add to Cart' : 'Out of Stock'}
+                    </button>
+                    <button
+                        type="button"
+                        onClick={handleBuyNow}
+                        disabled={!hasAnyStock}
+                        aria-label="Buy Now"
+                        className="inline-flex min-h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-1.5 py-2 text-[11px] font-semibold text-gray-800 transition hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400 disabled:cursor-not-allowed disabled:text-gray-400 @min-[230px]:text-xs"
+                    >
+                        Buy<span className="hidden @min-[180px]:inline"> Now</span>
+                        <ArrowRight className="h-3 w-3 shrink-0 @min-[180px]:h-3.5 @min-[180px]:w-3.5" strokeWidth={1.75} />
+                    </button>
+                </div>
+            ) : (
             <div
                 className={cn(
                     'flex w-full gap-2',
@@ -806,6 +667,7 @@ export function AddToCartButtons({
                     Buy Now
                 </button>
             </div>
+            )}
 
             {sizePickerModal}
         </>

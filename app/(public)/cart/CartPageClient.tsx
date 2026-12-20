@@ -301,15 +301,11 @@ export default function CartPageClient() {
          * Quantity changes stay local and do not trigger
          * another validation request.
          */
-        // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [cartItemsKey]);
 
     /* ======================================================================
        Server Validated Items
     ====================================================================== */
-
-    const validatedItems =
-        validation.data?.items ?? [];
 
     /* ======================================================================
        Merge Server Data + Local Quantity + Size
@@ -317,6 +313,7 @@ export default function CartPageClient() {
 
     const currentValidatedItems =
         useMemo(() => {
+            const validatedItems = validation.data?.items ?? [];
             /*
              * Fast lookup map:
              *
@@ -366,7 +363,7 @@ export default function CartPageClient() {
                     };
                 });
         }, [
-            validatedItems,
+            validation.data,
             items,
         ]);
 
@@ -557,402 +554,84 @@ export default function CartPageClient() {
         );
     };
 
-    /* ======================================================================
-       Empty Cart
-    ====================================================================== */
 
-    if (
-        !validation.loading &&
-        items.length === 0
-    ) {
+    if (!validation.loading && items.length === 0) {
         return (
-            <main className="min-h-[70vh]">
-                <div className="mx-auto flex min-h-[70vh] max-w-3xl items-center justify-center px-4 py-16 sm:px-6">
-                    <div className="w-full rounded-[2rem] border border-gray-200 bg-gray-50 px-6 py-14 text-center shadow-2xl shadow-gray-50 sm:px-10">
-                        <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
-                            <ShoppingBag
-                                className="h-7 w-7"
-                                strokeWidth={1.6}
-                            />
-                        </div>
-
-                        <h1 className="mt-6 font-sans text-3xl text-chocolate">
-                            Your cart is empty
-                        </h1>
-
-                        <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-chocolate-soft">
-                            Looks like you haven&apos;t
-                            added anything yet.
-                            Explore our{' '}
-                            {categoryName} and find
-                            something you love.
-                        </p>
-
-                        <Link
-                            href="/products"
-                            className="mt-8 inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-button-primary px-6 py-3.5 text-sm font-bold text-button-primary-text shadow-lg shadow-gray-200 transition hover:bg-button-primary-hover"
-                        >
-                            Explore {categoryName}
-
-                            <ArrowRight className="h-4 w-4" />
-                        </Link>
+            <main className="flex min-h-[65vh] items-center justify-center bg-[#f9fafb] px-4 py-16">
+                <div className="w-full max-w-lg rounded-3xl border border-gray-200 bg-white px-6 py-12 text-center shadow-2xl shadow-gray-100 sm:px-10">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-gray-100 text-chocolate">
+                        <ShoppingBag className="h-7 w-7" strokeWidth={1.5} />
                     </div>
+                    <p className="mt-6 text-xs font-semibold uppercase tracking-[0.18em] text-chocolate-muted">Shopping cart</p>
+                    <h1 className="storefront-title mt-2 font-sans text-3xl font-semibold tracking-tight text-chocolate">Your cart is empty</h1>
+                    <p className="mt-3 text-sm leading-6 text-chocolate-soft">Explore our {categoryName} and add your favorite pieces to get started.</p>
+                    <Link href="/products" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-button-primary px-6 py-3 text-sm font-semibold text-button-primary-text transition hover:bg-button-primary-hover">
+                        Explore {categoryName} <ArrowRight className="h-4 w-4" />
+                    </Link>
                 </div>
             </main>
         );
     }
 
-    /* ======================================================================
-       Main Cart Page
-    ====================================================================== */
-
     return (
-        <main className="min-h-screen bg-[#f9fafb] px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
-            <div className="mx-auto max-w-7xl">
-                {/* ==========================================================
-                    Header
-                ========================================================== */}
+        <main className="min-h-[70vh] bg-[#f9fafb] px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
+            <div className="mx-auto max-w-6xl">
+                <Link href="/products" className="inline-flex items-center gap-2 text-sm font-medium text-chocolate-soft transition hover:text-chocolate">
+                    <ArrowLeft className="h-4 w-4" /> Continue shopping
+                </Link>
+                <header className="mt-5 flex flex-wrap items-end justify-between gap-4 border-b border-gray-200 pb-6">
+                    <div>
+                        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-chocolate-muted">Shopping cart</p>
+                        <h1 className="storefront-title mt-2 font-sans text-3xl font-semibold tracking-tight text-chocolate sm:text-4xl">Your cart</h1>
+                        <p className="mt-2 text-sm text-chocolate-soft">{validation.loading ? 'Checking your items…' : `${itemCount} ${itemCount === 1 ? 'item' : 'items'} ready for checkout`}</p>
+                    </div>
+                    {items.length > 0 && <button type="button" onClick={handleClear} disabled={validation.loading} className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs font-semibold text-chocolate-soft transition hover:border-red-200 hover:text-red-600 disabled:opacity-50">
+                        <Trash2 className="h-4 w-4" /> Clear cart
+                    </button>}
+                </header>
 
-                <div className="mb-8">
-                    <Link
-                        href="/products"
-                        className="mb-4 inline-flex cursor-pointer items-center gap-2 text-sm font-medium text-chocolate-soft transition hover:text-gray-700"
-                    >
-                        <ArrowLeft className="h-4 w-4" />
+                {validation.error && <div role="alert" className="mt-6 flex gap-3 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                    <AlertCircle className="h-5 w-5 shrink-0" />
+                    <div><p className="font-semibold">Couldn’t validate your cart</p><p className="mt-1">{validation.error}</p></div>
+                </div>}
+                {validation.loading && <div role="status" className="mt-6 flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-4 text-sm text-chocolate-soft">
+                    <RefreshCw className="h-4 w-4 animate-spin" /> Checking prices and availability…
+                </div>}
 
-                        Continue Shopping
-                    </Link>
-
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                        <div>
-                            <p className="text-xs font-bold uppercase tracking-[0.16em] text-gray-700">
-                                Shopping Cart
-                            </p>
-
-                            <h1 className="mt-2 font-sans text-3xl text-chocolate sm:text-4xl">
-                                Your Cart
-                            </h1>
-
-                            <p className="mt-2 text-sm text-chocolate-soft">
-                                {validation.loading
-                                    ? 'Checking your cart...'
-                                    : `${itemCount} ${
-                                          itemCount ===
-                                          1
-                                              ? 'item'
-                                              : 'items'
-                                      } ready for checkout`}
-                            </p>
+                <div className="mt-6 grid items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8">
+                    <section aria-label="Cart items" className="min-w-0 space-y-3">
+                        <div className="flex items-center justify-between px-1 pb-1">
+                            <h2 className="storefront-title text-lg font-semibold text-chocolate">Cart items</h2>
+                            <span className="text-xs text-chocolate-muted">{items.length} selections</span>
                         </div>
-
-                        {items.length > 0 ? (
-                            <button
-                                type="button"
-                                onClick={
-                                    handleClear
-                                }
-                                disabled={
-                                    validation.loading
-                                }
-                                className="inline-flex cursor-pointer items-center gap-2 self-start rounded-xl border border-red-100 bg-white px-3.5 py-2.5 text-xs font-semibold text-red-500 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-50 sm:self-auto"
-                            >
-                                <Trash2 className="h-3.5 w-3.5" />
-
-                                Clear Cart
-                            </button>
-                        ) : null}
-                    </div>
-                </div>
-
-                {/* ==========================================================
-                    Validation Error
-                ========================================================== */}
-
-                {validation.error ? (
-                    <div className="mb-6 flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 p-4 text-red-700">
-                        <AlertCircle className="mt-0.5 h-5 w-5 shrink-0" />
-
-                        <div>
-                            <p className="text-sm font-semibold">
-                                Couldn&apos;t validate
-                                your cart
-                            </p>
-
-                            <p className="mt-1 text-xs leading-5">
-                                {
-                                    validation.error
-                                }
-                            </p>
-                        </div>
-                    </div>
-                ) : null}
-
-                {/* ==========================================================
-                    Validation Loading
-                ========================================================== */}
-
-                {validation.loading ? (
-                    <div className="mb-6 flex items-center gap-3 rounded-2xl border border-gray-200 bg-gray-50 px-5 py-4 text-sm text-chocolate-soft shadow-2xl shadow-gray-50">
-                        <RefreshCw className="h-4 w-4 animate-spin text-gray-700" />
-
-                        Checking latest product
-                        prices and availability...
-                    </div>
-                ) : null}
-
-                {/* ==========================================================
-                    Main Grid
-                ========================================================== */}
-
-                <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_360px]">
-                    {/* ======================================================
-                        Cart Items
-                    ====================================================== */}
-
-                    <section className="space-y-4">
-                        {/* ==================================================
-                            Unavailable Products
-                        ================================================== */}
-
-                        {unavailableItems.map(
-                            (item) => (
-                                <CartItemCard
-                                    key={`${item.productId}-${item.size}`}
-                                    item={item}
-                                    unavailable
-                                    onRemove={() =>
-                                        handleRemove(
-                                            item.productId,
-                                            item.size,
-                                            item.name,
-                                        )
-                                    }
-                                    onIncrease={() =>
-                                        handleIncrease(
-                                            item.productId,
-                                            item.size,
-                                            item.quantity,
-                                            item.availableStock,
-                                        )
-                                    }
-                                    onDecrease={() =>
-                                        handleDecrease(
-                                            item.productId,
-                                            item.size,
-                                            item.quantity,
-                                        )
-                                    }
-                                />
-                            ),
-                        )}
-
-                        {/* ==================================================
-                            Active Products
-                        ================================================== */}
-
-                        {activeItems.map(
-                            (item) => (
-                                <CartItemCard
-                                    key={`${item.productId}-${item.size}`}
-                                    item={item}
-                                    onRemove={() =>
-                                        handleRemove(
-                                            item.productId,
-                                            item.size,
-                                            item.name,
-                                        )
-                                    }
-                                    onIncrease={() =>
-                                        handleIncrease(
-                                            item.productId,
-                                            item.size,
-                                            item.quantity,
-                                            item.availableStock,
-                                        )
-                                    }
-                                    onDecrease={() =>
-                                        handleDecrease(
-                                            item.productId,
-                                            item.size,
-                                            item.quantity,
-                                        )
-                                    }
-                                />
-                            ),
-                        )}
-
-                        {/* ==================================================
-                            Nothing Available
-                        ================================================== */}
-
-                        {!validation.loading &&
-                        currentValidatedItems.length ===
-                            0 &&
-                        items.length > 0 ? (
-                            <div className="rounded-3xl border border-gray-200 bg-gray-50 px-6 py-16 text-center shadow-2xl shadow-gray-50">
-                                <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-gray-100 text-gray-700">
-                                    <ShoppingBag className="h-6 w-6" />
-                                </div>
-
-                                <h2 className="mt-5 font-sans text-xl text-chocolate">
-                                    Nothing available
-                                </h2>
-
-                                <p className="mt-2 text-sm text-chocolate-soft">
-                                    The products in
-                                    your cart are
-                                    no longer
-                                    available.
-                                </p>
-
-                                <Link
-                                    href="/products"
-                                    className="mt-6 inline-flex cursor-pointer items-center gap-2 rounded-2xl bg-button-primary px-5 py-3 text-sm font-bold text-button-primary-text transition hover:bg-button-primary-hover"
-                                >
-                                    Shop {categoryName}
-
-                                    <ArrowRight className="h-4 w-4" />
-                                </Link>
-                            </div>
-                        ) : null}
+                        {[...unavailableItems, ...activeItems].map((item) => (
+                            <CartItemCard key={getCartItemKey(item.productId, item.size)} item={item}
+                                unavailable={!item.isActive || item.quantity > item.availableStock}
+                                onRemove={() => handleRemove(item.productId, item.size, item.name)}
+                                onIncrease={() => handleIncrease(item.productId, item.size, item.quantity, item.availableStock)}
+                                onDecrease={() => handleDecrease(item.productId, item.size, item.quantity)} />
+                        ))}
                     </section>
-
-                    {/* ======================================================
-                        Summary
-                    ====================================================== */}
-
-                    <aside className="lg:sticky lg:top-24 lg:self-start">
-                        <div className="rounded-3xl border border-gray-200 bg-gray-50 p-6 shadow-2xl shadow-gray-50">
-                            {/* ------------------------------------------------
-                                Summary Header
-                            ------------------------------------------------ */}
-
-                            <div className="mb-6">
-                                <p className="text-xs font-bold uppercase tracking-[0.14em] text-gray-700">
-                                    Order Summary
-                                </p>
-
-                                <h2 className="mt-2 font-sans text-2xl text-chocolate">
-                                    Cart Total
-                                </h2>
-                            </div>
-
-                            {/* ------------------------------------------------
-                                Summary Values
-                            ------------------------------------------------ */}
-
-                            <div className="space-y-4">
-                                {/* Items */}
-
-                                <div className="flex items-center justify-between text-sm">
-                                    <span className="text-chocolate-soft">
-                                        Items
-                                    </span>
-
-                                    <span className="font-semibold text-chocolate">
-                                        {itemCount}
-                                    </span>
-                                </div>
-
-                                {/* Subtotal */}
-
-                                <div className="flex items-center justify-between text-sm">
-                                    <span className="text-chocolate-soft">
-                                        Subtotal
-                                    </span>
-
-                                    <span className="font-semibold text-chocolate">
-                                        {validation.data
-                                            ? formatPrice(
-                                                  subtotal,
-                                              )
-                                            : '--'}
-                                    </span>
-                                </div>
-
-                                {/* Total */}
-
-                                <div className="border-t border-gray-200 pt-4">
-                                    <div className="flex items-end justify-between">
-                                        <div>
-                                            <p className="text-xs font-medium uppercase tracking-wide text-chocolate-muted">
-                                                Total
-                                            </p>
-
-                                            <p className="mt-1 text-2xl font-bold text-chocolate">
-                                                {validation.data
-                                                    ? formatPrice(
-                                                          subtotal,
-                                                      )
-                                                    : '--'}
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            {/* ------------------------------------------------
-                                Unavailable Warning
-                            ------------------------------------------------ */}
-
-                            {unavailableItems.length >
-                            0 ? (
-                                <div className="mt-5 rounded-2xl border border-amber-100 bg-amber-50 p-4">
-                                    <div className="flex items-start gap-2">
-                                        <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-amber-600" />
-
-                                        <p className="text-xs leading-5 text-amber-700">
-                                            Remove
-                                            unavailable
-                                            products or
-                                            reduce their
-                                            quantities
-                                            before
-                                            proceeding to
-                                            checkout.
-                                        </p>
-                                    </div>
-                                </div>
-                            ) : null}
-
-                            {/* ------------------------------------------------
-                                Checkout
-                            ------------------------------------------------ */}
-
-                            <Link
-                                href={
-                                    canCheckout
-                                        ? '/checkout'
-                                        : '#'
-                                }
-                                aria-disabled={
-                                    !canCheckout
-                                }
-                                onClick={(event) => {
-                                    if (
-                                        !canCheckout
-                                    ) {
-                                        event.preventDefault();
-                                    }
-                                }}
-                                className={`mt-6 flex w-full items-center justify-center gap-2 rounded-2xl px-5 py-3.5 text-sm font-bold shadow-lg transition ${
-                                    canCheckout
-                                        ? 'cursor-pointer bg-button-primary text-button-primary-text shadow-gray-200 hover:bg-button-primary-hover'
-                                        : 'cursor-not-allowed bg-gray-100 text-gray-400 shadow-none'
-                                }`}
-                            >
-                                Proceed to Checkout
-
-                                <ArrowRight className="h-4 w-4" />
-                            </Link>
-
-                            <p className="mt-4 text-center text-[11px] leading-5 text-chocolate-muted">
-                                Shipping and final
-                                order totals are
-                                calculated again
-                                during checkout.
-                            </p>
+                    <aside className="rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6 lg:sticky lg:top-24">
+                        <h2 className="storefront-title text-lg font-semibold text-chocolate">Order summary</h2>
+                        <div className="mt-5 space-y-3 text-sm">
+                            <div className="flex justify-between gap-3 text-chocolate-soft"><span>Items</span><span className="font-medium text-chocolate">{itemCount}</span></div>
+                            <div className="flex justify-between gap-3 text-chocolate-soft"><span>Subtotal</span><span className="font-medium text-chocolate">{validation.data ? formatPrice(subtotal) : '—'}</span></div>
+                            <div className="flex justify-between gap-3 text-chocolate-soft"><span>Shipping</span><span className="text-xs">At checkout</span></div>
                         </div>
+                        <div className="mt-5 flex items-center justify-between gap-3 border-t border-gray-200 pt-5">
+                            <span className="font-semibold text-chocolate">Subtotal</span>
+                            <span className="text-xl font-bold tracking-tight text-chocolate">{validation.data ? formatPrice(subtotal) : '—'}</span>
+                        </div>
+                        {unavailableItems.length > 0 && <p className="mt-4 rounded-xl bg-amber-50 p-3 text-xs leading-5 text-amber-800">Remove unavailable items or reduce their quantities to continue.</p>}
+                        {canCheckout ? (
+                            <Link href="/checkout" className="mt-6 flex w-full items-center justify-center gap-2 rounded-xl bg-button-primary px-4 py-3.5 text-sm font-semibold text-button-primary-text transition hover:bg-button-primary-hover">
+                                Proceed to checkout <ArrowRight className="h-4 w-4" />
+                            </Link>
+                        ) : (
+                            <button type="button" disabled className="mt-6 w-full cursor-not-allowed rounded-xl bg-gray-100 px-4 py-3.5 text-sm font-semibold text-gray-400">Proceed to checkout</button>
+                        )}
+                        <p className="mt-3 text-center text-xs leading-5 text-chocolate-muted">Final totals and shipping are calculated at checkout.</p>
                     </aside>
                 </div>
             </div>
@@ -960,332 +639,50 @@ export default function CartPageClient() {
     );
 }
 
-/* ========================================================================== */
-/* Cart Item Card                                                             */
-/* ========================================================================== */
-
-function CartItemCard({
-    item,
-    unavailable = false,
-    onRemove,
-    onIncrease,
-    onDecrease,
-}: {
+function CartItemCard({ item, unavailable = false, onRemove, onIncrease, onDecrease }: {
     item: CartValidationItemDTO;
     unavailable?: boolean;
     onRemove: () => void;
     onIncrease: () => void;
     onDecrease: () => void;
 }) {
-    const discounted = hasDiscount(
-        item.price,
-        item.compareAtPrice,
-    );
-
-    /*
-     * Maximum quantity allowed for THIS product size.
-     *
-     * Example:
-     *
-     * availableStock = 4
-     * MAX_ITEM_QUANTITY = 10
-     *
-     * => maxQuantity = 4
-     */
-    const maxQuantity =
-        getMaxQuantity(
-            item.availableStock,
-        );
-
-    const stockLimitReached =
-        item.quantity >= maxQuantity;
-
-    const quantityExceedsStock =
-        item.quantity >
-        item.availableStock;
-
-    const showLowStock =
-        item.availableStock > 0 &&
-        item.availableStock <= 9;
-
+    const discounted = hasDiscount(item.price, item.compareAtPrice);
+    const maxQuantity = getMaxQuantity(item.availableStock);
     return (
-        <article
-            className={`rounded-3xl border bg-gray-50 p-4 shadow-2xl shadow-gray-50 sm:p-5 ${
-                unavailable
-                    ? 'border-amber-200'
-                    : 'border-gray-200'
-            }`}
-        >
-            {/* ==========================================================
-                Unavailable Banner
-            ========================================================== */}
-
-            {unavailable ? (
-                <div className="mb-4 flex items-center gap-2 rounded-2xl bg-amber-50 px-3 py-2 text-xs font-semibold text-amber-700">
-                    <AlertCircle className="h-4 w-4 shrink-0" />
-
-                    {quantityExceedsStock &&
-                    item.availableStock >
-                        0 ? (
-                        <>
-                            Only{' '}
-                            {
-                                item.availableStock
-                            }{' '}
-                            available for
-                            size{' '}
-                            {item.size}. Reduce
-                            the quantity.
-                        </>
-                    ) : item.availableStock <=
-                      0 ? (
-                        <>
-                            Size {item.size} is
-                            currently out of
-                            stock.
-                        </>
-                    ) : (
-                        <>
-                            This product is
-                            currently
-                            unavailable.
-                        </>
-                    )}
-                </div>
-            ) : null}
-
-            {/* ==========================================================
-                Main Item Row
-            ========================================================== */}
-
-            <div className="flex gap-4">
-                {/* ======================================================
-                    Product Image
-                ====================================================== */}
-
-                <Link
-                    href={`/products/${item.slug}`}
-                    className="shrink-0 cursor-pointer"
-                >
-                    <div className="relative h-24 w-24 overflow-hidden rounded-2xl border border-gray-200 bg-[#f9fafb] sm:h-28 sm:w-28">
-                        {item.image ? (
-                            <Image
-                                src={item.image}
-                                alt={item.name}
-                                fill
-                                sizes="112px"
-                                className="object-cover"
-                            />
-                        ) : (
-                            <div className="flex h-full items-center justify-center text-xs text-chocolate-muted">
-                                No image
-                            </div>
-                        )}
-                    </div>
+        <article className={`rounded-2xl border bg-white p-3 shadow-2xl shadow-gray-100 sm:p-5 ${unavailable ? 'border-amber-200' : 'border-gray-200'}`}>
+            {unavailable && <div className="mb-3 flex items-center gap-2 rounded-xl bg-amber-50 px-3 py-2 text-xs font-medium text-amber-800">
+                <AlertCircle className="h-4 w-4 shrink-0" />
+                {item.availableStock <= 0 ? 'This size is out of stock.' : item.quantity > item.availableStock ? `Only ${item.availableStock} available. Reduce quantity.` : 'This product is unavailable.'}
+            </div>}
+            <div className="flex gap-3 sm:gap-5">
+                <Link href={`/products/${item.slug}`} className="relative aspect-[3/4] w-24 shrink-0 overflow-hidden rounded-xl border border-gray-100 bg-gray-100 sm:w-32">
+                    {item.image ? <Image src={item.image} alt={item.name} fill sizes="(max-width: 640px) 96px, 128px" className="object-cover" /> : <span className="flex h-full items-center justify-center text-xs text-chocolate-muted">No image</span>}
                 </Link>
-
-                {/* ======================================================
-                    Content
-                ====================================================== */}
-
-                <div className="min-w-0 flex-1">
-                    {/* --------------------------------------------------
-                        Name + Remove
-                    -------------------------------------------------- */}
-
+                <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-start justify-between gap-2">
-                        <Link
-                            href={`/products/${item.slug}`}
-                            className="min-w-0 cursor-pointer"
-                        >
-                            <h2 className="line-clamp-2 font-sans text-base leading-6 text-chocolate sm:text-lg">
-                                {item.name}
-                            </h2>
+                        <Link href={`/products/${item.slug}`} className="min-w-0 hover:underline">
+                            <h3 className="line-clamp-2 font-sans text-base font-semibold leading-snug text-chocolate sm:text-lg">{item.name}</h3>
                         </Link>
-
-                        <button
-                            type="button"
-                            onClick={onRemove}
-                            aria-label={`Remove ${item.name}, size ${item.size}`}
-                            className="shrink-0 cursor-pointer rounded-xl p-1.5 text-gray-400 transition hover:bg-red-50 hover:text-red-500"
-                        >
+                        <button type="button" onClick={onRemove} aria-label={`Remove ${item.name}, size ${item.size}`} className="shrink-0 rounded-lg p-2 text-gray-400 transition hover:bg-red-50 hover:text-red-600">
                             <Trash2 className="h-4 w-4" />
                         </button>
                     </div>
-
-                    {/* --------------------------------------------------
-                        Size
-                    -------------------------------------------------- */}
-
-                    <div className="mt-1.5 flex items-center gap-2">
-                        <span className="text-xs font-medium text-chocolate-muted">
-                            Size
-                        </span>
-
-                        <span className="text-xs font-semibold text-chocolate">
-                            {item.size}
-                        </span>
+                    <p className="mt-1 text-xs text-chocolate-soft">Size <span className="ml-1 font-semibold text-chocolate">{item.size}</span></p>
+                    <div className="mt-2 flex flex-wrap items-center gap-2">
+                        <span className="text-sm font-semibold text-chocolate">{formatPrice(item.price)}</span>
+                        {discounted && <span className="text-xs text-chocolate-muted line-through">{formatPrice(item.compareAtPrice as number)}</span>}
                     </div>
-
-                    {/* --------------------------------------------------
-                        Stock
-                    -------------------------------------------------- */}
-
-                    {item.isActive ? (
-                        <div className="mt-1.5">
-                            <span
-                                className={`text-[11px] font-medium ${
-                                    showLowStock
-                                        ? 'text-gray-700'
-                                        : 'text-emerald-600'
-                                }`}
-                            >
-                                {showLowStock
-                                    ? `Only ${item.availableStock} left`
-                                    : `${item.availableStock} available`}
-                            </span>
+                    <div className="mt-auto flex flex-wrap items-end justify-between gap-3 pt-4">
+                        <div className="inline-flex items-center rounded-lg border border-gray-200 bg-gray-50">
+                            <button type="button" onClick={onDecrease} disabled={item.quantity <= 1} aria-label="Decrease quantity" className="flex h-9 w-9 items-center justify-center text-chocolate transition hover:bg-gray-100 disabled:opacity-35"><Minus className="h-3.5 w-3.5" /></button>
+                            <span className="min-w-7 text-center text-sm font-semibold text-chocolate">{item.quantity}</span>
+                            <button type="button" onClick={onIncrease} disabled={item.quantity >= maxQuantity || !item.isActive} aria-label="Increase quantity" className="flex h-9 w-9 items-center justify-center text-chocolate transition hover:bg-gray-100 disabled:opacity-35"><Plus className="h-3.5 w-3.5" /></button>
                         </div>
-                    ) : null}
-
-                    {/* --------------------------------------------------
-                        Price
-                    -------------------------------------------------- */}
-
-                    {discounted ? (
-                        <div className="mt-2 flex flex-wrap items-center gap-2">
-                            <span className="text-sm font-bold text-chocolate">
-                                {formatPrice(
-                                    item.price,
-                                )}
-                            </span>
-
-                            <span className="text-xs text-chocolate-muted line-through">
-                                {formatPrice(
-                                    item.compareAtPrice as number,
-                                )}
-                            </span>
-
-                            <span className="rounded-full bg-gray-100 px-2 py-0.5 text-[10px] font-bold text-gray-700">
-                                Sale
-                            </span>
-                        </div>
-                    ) : (
-                        <p className="mt-2 text-sm font-bold text-chocolate">
-                            {formatPrice(
-                                item.price,
-                            )}
-                        </p>
-                    )}
-
-                    {/* --------------------------------------------------
-                        Quantity + Total
-                    -------------------------------------------------- */}
-
-                    <div className="mt-5 flex items-end justify-between gap-3">
-                        {/* Quantity */}
-
-                        <div>
-                            <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-chocolate-muted">
-                                Quantity
-                            </p>
-
-                            <div className="inline-flex items-center rounded-xl border border-gray-200 bg-[#f9fafb]">
-                                {/* Decrease */}
-
-                                <button
-                                    type="button"
-                                    onClick={
-                                        onDecrease
-                                    }
-                                    disabled={
-                                        item.quantity <=
-                                        1
-                                    }
-                                    className="flex h-8 w-8 cursor-pointer items-center justify-center text-chocolate-soft transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-                                    aria-label="Decrease quantity"
-                                >
-                                    <Minus className="h-3.5 w-3.5" />
-                                </button>
-
-                                {/* Quantity Value */}
-
-                                <span className="flex h-8 min-w-9 items-center justify-center border-x border-gray-200 px-2 text-sm font-bold text-chocolate">
-                                    {item.quantity}
-                                </span>
-
-                                {/* Increase */}
-
-                                <button
-                                    type="button"
-                                    onClick={
-                                        onIncrease
-                                    }
-                                    disabled={
-                                        stockLimitReached ||
-                                        maxQuantity <= 0
-                                    }
-                                    className="flex h-8 w-8 cursor-pointer items-center justify-center text-chocolate-soft transition hover:bg-gray-100 disabled:cursor-not-allowed disabled:opacity-40"
-                                    aria-label={
-                                        maxQuantity <=
-                                        0
-                                            ? 'Product out of stock'
-                                            : stockLimitReached
-                                              ? `Maximum available quantity reached for size ${item.size}`
-                                              : 'Increase quantity'
-                                    }
-                                    title={
-                                        maxQuantity <=
-                                        0
-                                            ? 'Out of stock'
-                                            : stockLimitReached
-                                              ? `Only ${maxQuantity} available`
-                                              : `Add one more ${item.size}`
-                                    }
-                                >
-                                    <Plus className="h-3.5 w-3.5" />
-                                </button>
-                            </div>
-
-                            {/* Maximum quantity info */}
-
-                            {item.availableStock >
-                                0 &&
-                            maxQuantity <=
-                                MAX_ITEM_QUANTITY ? (
-                                <p
-                                    className={`mt-1.5 text-[10px] ${
-                                        stockLimitReached
-                                            ? 'font-semibold text-gray-700'
-                                            : 'text-chocolate-muted'
-                                    }`}
-                                >
-                                    Max{' '}
-                                    {
-                                        maxQuantity
-                                    }{' '}
-                                    for size{' '}
-                                    {item.size}
-                                </p>
-                            ) : null}
-                        </div>
-
-                        {/* Line Total */}
-
-                        <div className="text-right">
-                            <p className="text-[10px] font-semibold uppercase tracking-wide text-chocolate-muted">
-                                Total
-                            </p>
-
-                            <p className="mt-1 text-lg font-bold text-chocolate">
-                                {formatPrice(
-                                    item.lineTotal,
-                                )}
-                            </p>
-                        </div>
+                        <div className="text-right"><p className="text-[10px] font-semibold uppercase tracking-wide text-chocolate-muted">Total</p><p className="text-base font-bold text-chocolate">{formatPrice(item.lineTotal)}</p></div>
                     </div>
+                    {item.isActive && item.availableStock <= 9 && item.availableStock > 0 && <p className="mt-2 text-xs text-amber-700">Only {item.availableStock} left</p>}
                 </div>
             </div>
         </article>
     );
 }
-

@@ -6,9 +6,6 @@ import {
     DollarSign,
     Package,
     ShoppingBag,
-    Timer,
-    Truck,
-    XCircle,
 } from 'lucide-react';
 
 import {
@@ -151,12 +148,18 @@ export default async function AdminDashboardPage({
     ]);
 
     const statusItems = [
-        { label: 'Pending', value: statusAnalytics.pending, color: 'bg-slate-500', tone: 'border-slate-200 bg-slate-50 text-slate-700' },
-        { label: 'Confirmed', value: statusAnalytics.confirmed, color: 'bg-blue-600', tone: 'border-blue-100 bg-blue-50 text-blue-800' },
-        { label: 'Delivered', value: statusAnalytics.delivered, color: 'bg-emerald-600', tone: 'border-emerald-100 bg-emerald-50 text-emerald-800' },
-        { label: 'Cancelled', value: statusAnalytics.cancelled, color: 'bg-rose-600', tone: 'border-rose-100 bg-rose-50 text-rose-800' },
+        { label: 'Pending', value: statusAnalytics.pending, color: 'bg-slate-500', hex: '#64748b' },
+        { label: 'Confirmed', value: statusAnalytics.confirmed, color: 'bg-blue-600', hex: '#2563eb' },
+        { label: 'Delivered', value: statusAnalytics.delivered, color: 'bg-emerald-600', hex: '#059669' },
+        { label: 'Cancelled', value: statusAnalytics.cancelled, color: 'bg-rose-600', hex: '#e11d48' },
     ] as const;
     const statusTotal = statusItems.reduce((total, item) => total + item.value, 0);
+    let statusOffset = 0;
+    const statusGradient = statusTotal ? `conic-gradient(${statusItems.map((item) => {
+        const start = statusOffset;
+        statusOffset += item.value / statusTotal * 100;
+        return `${item.hex} ${start}% ${statusOffset}%`;
+    }).join(', ')})` : '#e5e7eb';
 
     return (
         <div className="w-full max-w-7xl space-y-6">
@@ -242,51 +245,50 @@ export default async function AdminDashboardPage({
                     <span className="w-fit rounded-lg border border-gray-200 bg-gray-50 px-3 py-1.5 text-xs font-medium text-gray-700">{summary.range.label}</span>
                 </div>
 
-                <div className="space-y-7 p-5 sm:p-6">
-                    <div>
-                        <div className="mb-4 flex flex-col gap-1 sm:flex-row sm:items-end sm:justify-between">
-                            <div>
-                                <h3 className="text-sm font-semibold text-chocolate">Status updates</h3>
-                                <p className="mt-1 text-xs text-chocolate-muted">Orders updated during this period, including older orders.</p>
+                <div className="p-5 sm:p-6">
+                    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+                        <div>
+                            <h3 className="text-base font-semibold text-chocolate">Status updates</h3>
+                            <p className="mt-1 text-xs text-chocolate-muted">Orders updated during this period, including older orders.</p>
+                        </div>
+                        <span className="rounded-full bg-gray-100 px-3 py-1.5 text-xs font-medium text-gray-600">{summary.range.label}</span>
+                    </div>
+
+                    <div className="grid items-center gap-7 rounded-2xl bg-gray-50 p-4 sm:p-6 md:grid-cols-[220px_minmax(0,1fr)] lg:gap-10">
+                        <div className="relative mx-auto flex h-44 w-44 items-center justify-center rounded-full shadow-inner sm:h-52 sm:w-52"
+                            style={{ background: statusGradient }} role="img"
+                            aria-label={`Order status distribution: ${statusItems.map((item) => `${item.label} ${item.value}`).join(', ')}`}>
+                            <div className="flex h-[76%] w-[76%] flex-col items-center justify-center rounded-full bg-gray-50">
+                                <span className="text-3xl font-bold tracking-tight text-chocolate sm:text-4xl">{statusTotal.toLocaleString()}</span>
+                                <span className="mt-1 text-[11px] font-medium text-chocolate-muted">Updated orders</span>
                             </div>
-                            <p className="text-sm font-semibold text-chocolate"><span className="text-xl">{statusTotal.toLocaleString()}</span><span className="ml-1.5 text-xs font-medium text-chocolate-muted">updated orders</span></p>
                         </div>
 
-                        <div className="flex h-4 w-full overflow-hidden rounded-full bg-gray-100 ring-1 ring-inset ring-gray-200" role="img" aria-label={`Order status updates for ${summary.range.label}`}>
+                        <div className="space-y-4">
                             {statusItems.map((item) => {
-                                const percent = statusTotal ? (item.value / statusTotal) * 100 : 0;
-                                return percent > 0 ? <div key={item.label} className={`${item.color} h-full transition-[width] duration-500`} style={{ width: `${percent}%` }} aria-label={`${item.label}: ${item.value}`} /> : null;
-                            })}
-                        </div>
-
-                        <div className="mt-4 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
-                            {statusItems.map((item) => {
-                                const percent = statusTotal ? Math.round((item.value / statusTotal) * 100) : 0;
+                                const percent = statusTotal ? item.value / statusTotal * 100 : 0;
                                 return (
-                                    <div key={item.label} className={`flex items-center justify-between gap-3 rounded-xl border px-3.5 py-3 ${item.tone}`}>
-                                        <span className="flex items-center gap-2 text-sm font-medium"><span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />{item.label}</span>
-                                        <span className="text-right"><span className="font-bold">{item.value.toLocaleString()}</span><span className="ml-1.5 text-xs opacity-75">{percent}%</span></span>
+                                    <div key={item.label}>
+                                        <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
+                                            <span className="flex items-center gap-2 font-medium text-chocolate">
+                                                <span className={`h-2.5 w-2.5 rounded-full ${item.color}`} />{item.label}
+                                            </span>
+                                            <span className="flex items-baseline gap-2">
+                                                <span className="font-semibold text-chocolate">{item.value.toLocaleString()}</span>
+                                                <span className="w-9 text-right text-xs text-chocolate-muted">{Math.round(percent)}%</span>
+                                            </span>
+                                        </div>
+                                        <div className="h-2 overflow-hidden rounded-full bg-gray-200">
+                                            <div className={`h-full rounded-full ${item.color}`} style={{ width: `${percent}%` }} />
+                                        </div>
                                     </div>
                                 );
                             })}
                         </div>
-                        {!statusTotal ? <p className="mt-3 rounded-lg bg-gray-50 px-4 py-3 text-center text-sm text-chocolate-muted">No order status updates in this date range.</p> : null}
                     </div>
-
-                    <div className="border-t border-gray-200 pt-6">
-                        <div className="mb-3">
-                            <h3 className="text-sm font-semibold text-chocolate">Order status updates</h3>
-                            <p className="mt-1 text-xs text-chocolate-muted">Includes older orders updated during the selected period.</p>
-                        </div>
-                        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-                            <StatCard label="Total updated" value={statusTotal} icon={<ShoppingBag className="h-4 w-4" strokeWidth={1.75} />} />
-                            <StatCard label="Pending" value={statusAnalytics.pending} accent="var(--color-status-pending)" icon={<Timer className="h-4 w-4" strokeWidth={1.75} />} />
-                            <StatCard label="Confirmed" value={statusAnalytics.confirmed} accent="var(--color-status-confirmed)" icon={<CircleCheck className="h-4 w-4" strokeWidth={1.75} />} />
-                            <StatCard label="Delivered" value={statusAnalytics.delivered} accent="var(--color-status-delivered)" icon={<Truck className="h-4 w-4" strokeWidth={1.75} />} />
-                            <StatCard label="Cancelled" value={statusAnalytics.cancelled} accent="var(--color-status-cancelled)" icon={<XCircle className="h-4 w-4" strokeWidth={1.75} />} />
-                        </div>
-                    </div>
+                    {!statusTotal && <p className="mt-3 text-center text-sm text-chocolate-muted">No order status updates in this date range.</p>}
                 </div>
+
             </section>
 
             {/* =====================================================

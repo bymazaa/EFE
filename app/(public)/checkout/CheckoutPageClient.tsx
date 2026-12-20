@@ -472,7 +472,7 @@ export function CheckoutPageClient() {
             <main className="min-h-screen bg-[#f9fafb]">
                 <div className="mx-auto flex min-h-[70vh] w-full max-w-3xl items-center px-3 py-10 sm:px-6 sm:py-16">
                     <div className="w-full rounded-3xl border border-gray-200 bg-white p-6 text-center shadow-2xl shadow-gray-50 sm:p-8">
-                        <h1 className="font-sans text-2xl font-bold text-[#3b2419] sm:text-3xl">
+                        <h1 className="storefront-title font-sans text-2xl font-bold text-[#3b2419] sm:text-3xl">
                             Your cart is empty
                         </h1>
 
@@ -498,7 +498,7 @@ export function CheckoutPageClient() {
 
     return (
         <main className="min-h-screen bg-[#f9fafb]">
-            <div className="mx-auto w-full max-w-7xl px-3 py-6 sm:px-6 sm:py-10 lg:px-8 lg:py-12">
+            <div className="mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-12 lg:px-8">
                 {/* ==========================================================
                  * Header
                  * ========================================================== */}
@@ -512,11 +512,12 @@ export function CheckoutPageClient() {
                         Back to Cart
                     </Link>
 
-                    <h1 className="mt-4 font-sans text-2xl font-bold leading-tight text-[#3b2419] sm:text-3xl md:text-4xl">
+                    <p className="mt-5 text-xs font-semibold uppercase tracking-[0.18em] text-chocolate-muted">Shopping checkout</p>
+                    <h1 className="storefront-title mt-2 font-sans text-3xl font-semibold leading-tight tracking-tight text-chocolate sm:text-4xl">
                         Checkout
                     </h1>
 
-                    <p className="mt-2 max-w-xl text-sm leading-6 text-gray-500 sm:text-base">
+                    <p className="mt-2 max-w-xl text-sm leading-6 text-chocolate-soft">
                         Complete your details and choose your payment method.
                     </p>
                 </div>
@@ -560,14 +561,14 @@ export function CheckoutPageClient() {
                  * ========================================================== */}
 
                 {loading ? (
-                    <div className="rounded-3xl border border-gray-200 bg-white p-8 text-center shadow-2xl shadow-gray-50 sm:p-10">
+                    <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center shadow-2xl shadow-gray-100 sm:p-10">
                         <p className="text-sm text-gray-500 sm:text-base">Checking your cart...</p>
                     </div>
                 ) : summary ? (
                     <form
                         noValidate
                         onSubmit={handleSubmit}
-                        className="grid min-w-0 grid-cols-1 gap-5 sm:gap-6 lg:grid-cols-[minmax(0,1fr)_380px]"
+                        className="grid min-w-0 grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-8"
                     >
                         {/* ==================================================
                          * Left
@@ -608,7 +609,7 @@ export function CheckoutPageClient() {
 
                             <div
                                 ref={paymentSectionRef}
-                                className="w-full rounded-3xl border border-gray-200 bg-white p-4 shadow-2xl shadow-gray-50 sm:p-6"
+                                className="w-full rounded-2xl border border-gray-200 bg-white p-5 shadow-2xl shadow-gray-100 sm:p-6"
                             >
                                 <div className="mb-5 sm:mb-6">
                                     <div className="flex items-center gap-3">
@@ -617,7 +618,8 @@ export function CheckoutPageClient() {
                                         </div>
 
                                         <div>
-                                            <h2 className="font-sans text-xl font-bold text-[#3b2419] sm:text-2xl">
+                                            <p className="mb-1 text-[11px] font-semibold uppercase tracking-[0.16em] text-chocolate-muted">Step 4</p>
+                                            <h2 className="storefront-title font-sans text-xl font-semibold tracking-tight text-chocolate sm:text-2xl">
                                                 Complete Payment
                                             </h2>
 

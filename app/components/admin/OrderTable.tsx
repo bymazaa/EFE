@@ -3,6 +3,7 @@
 import type { MouseEvent } from 'react';
 
 import { Copy } from 'lucide-react';
+import { SiWhatsapp } from 'react-icons/si';
 
 import { useRouter } from 'next/navigation';
 
@@ -11,6 +12,7 @@ import { useState } from 'react';
 import { toast } from 'sonner';
 
 import { formatDate, formatPrice } from '@/lib/utils';
+import { formatUsPhoneNumber } from '@/lib/phone';
 
 import { OrderStatusBadge, PaymentStatusBadge } from '@/app/components/ui/Badge';
 
@@ -24,6 +26,40 @@ import { LocalDateTime } from '../ui/Timeformat';
 
 interface OrderTableProps {
     orders: OrderDTO[];
+}
+
+function displayPhoneNumber(phone: string) {
+    const digits = phone.replace(/\D/g, '');
+    return digits.length === 10 || (digits.length === 11 && digits.startsWith('1'))
+        ? formatUsPhoneNumber(phone)
+        : phone;
+}
+
+function WhatsAppOrderLink({ phone, orderNumber }: { phone: string; orderNumber: string }) {
+    const digits = phone.replace(/\D/g, '');
+    const internationalNumber = digits.length === 10 ? `1${digits}` : digits;
+    if (internationalNumber.length < 11 || internationalNumber.length > 15) return null;
+
+    const message = `Hi, I'm contacting you about your EFE Apparel order ${orderNumber}.`;
+    const query = new URLSearchParams({
+        phone: internationalNumber,
+        text: message,
+        type: 'phone_number',
+        app_absent: '0',
+    });
+    return (
+        <a
+            href={`https://web.whatsapp.com/send/?${query.toString()}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Contact customer on WhatsApp about order ${orderNumber}`}
+            title="Contact on WhatsApp"
+            className="inline-flex shrink-0 items-center justify-center gap-1 rounded-md px-1.5 py-1 text-[10px] font-medium text-green-700 transition hover:bg-green-50 hover:text-green-800"
+        >
+            <SiWhatsapp className="h-3.5 w-3.5" aria-hidden="true" />
+            <span>If available</span>
+        </a>
+    );
 }
 
 export function OrderTable({ orders }: OrderTableProps) {
@@ -166,8 +202,9 @@ export function OrderTable({ orders }: OrderTableProps) {
 
                                                 <div className="mt-1 flex items-center gap-1.5">
                                                     <p className="text-xs text-chocolate-muted">
-                                                        {order.customer.phone}
+                                                        {displayPhoneNumber(order.customer.phone)}
                                                     </p>
+                                                    <WhatsAppOrderLink phone={order.customer.phone} orderNumber={order.orderNumber} />
 
                                                     <button
                                                         type="button"
@@ -393,8 +430,9 @@ export function OrderTable({ orders }: OrderTableProps) {
 
                                 <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
                                     <p className="min-w-0 flex-1 break-all text-xs text-chocolate-muted">
-                                        {order.customer.phone}
+                                        {displayPhoneNumber(order.customer.phone)}
                                     </p>
+                                    <WhatsAppOrderLink phone={order.customer.phone} orderNumber={order.orderNumber} />
 
                                     <button
                                         type="button"
