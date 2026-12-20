@@ -16,6 +16,7 @@ import {
 } from '@/lib/validation/product.schema';
 
 import { createProductAction } from './action';
+import { ProductImageHelp, ProductImagePreview } from '@/app/components/admin/ProductImageHelp';
 
 type VariantState = {
     size: string;
@@ -852,6 +853,8 @@ export default function ProductCreateForm() {
                                 </span>
                             </div>
 
+                            <ProductImageHelp />
+
                             <div className="space-y-3">
                                 {form.images.map(
                                     (
@@ -892,6 +895,8 @@ export default function ProductCreateForm() {
                                                     }`}
                                                 />
                                             </div>
+
+                                            <ProductImagePreview url={image} index={index} />
 
                                             <div className="mt-2 flex justify-end">
                                                 <button

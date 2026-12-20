@@ -18,6 +18,7 @@ import {
 import { updateProductAction } from '@/app/admin/(dashboard)/products/[id]/edit/action';
 
 import type { ProductDTO } from '@/services/product.service';
+import { ProductImageHelp, ProductImagePreview } from '@/app/components/admin/ProductImageHelp';
 
 type Props = {
     product: ProductDTO;
@@ -1102,6 +1103,8 @@ export default function EditProductForm({
                                 </span>
                             </div>
 
+                            <ProductImageHelp />
+
                             <div className="space-y-3">
                                 {form.images.map(
                                     (
@@ -1148,6 +1151,8 @@ export default function EditProductForm({
                                                     } disabled:cursor-not-allowed disabled:bg-slate-50`}
                                                 />
                                             </div>
+
+                                            <ProductImagePreview url={image} index={index} />
 
                                             <div className="mt-2 flex justify-end">
                                                 <button

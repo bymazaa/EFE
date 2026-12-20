@@ -21,31 +21,7 @@ const PROMO_IMAGES = {
 } as const;
 
 export function PromoPopup() {
-    const [isOpen, setIsOpen] = useState(false);
-
-    useEffect(() => {
-        const alreadyShown =
-            sessionStorage.getItem(
-                'promo-popup-shown',
-            );
-
-        if (alreadyShown) {
-            return;
-        }
-
-        const timer = window.setTimeout(() => {
-            setIsOpen(true);
-
-            sessionStorage.setItem(
-                'promo-popup-shown',
-                'true',
-            );
-        }, 2000);
-
-        return () => {
-            window.clearTimeout(timer);
-        };
-    }, []);
+    const [isOpen, setIsOpen] = useState(true);
 
     useEffect(() => {
         if (!isOpen) {

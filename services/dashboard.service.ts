@@ -263,36 +263,6 @@ function buildOrderDateFilter(
    Revenue
 ============================================================ */
 
-async function sumAmountByPaymentStatus(
-    paymentStatus: string,
-    orderDateFilter: Record<
-        string,
-        unknown
-    >,
-): Promise<number> {
-    const result =
-        await Order.aggregate<{
-            total: number;
-        }>([
-            {
-                $match: {
-                    paymentStatus,
-                    ...orderDateFilter,
-                },
-            },
-            {
-                $group: {
-                    _id: null,
-                    total: {
-                        $sum: '$totalAmount',
-                    },
-                },
-            },
-        ]);
-
-    return result[0]?.total ?? 0;
-}
-
 /* ============================================================
    Dashboard summary
 ============================================================ */
@@ -302,103 +272,59 @@ export async function getDashboardSummary(
 ): Promise<DashboardSummaryDTO> {
     await connectDB();
 
-    const dateRange =
-        getDashboardDateRange(filter);
+    const dateRange = getDashboardDateRange(filter);
+    const orderDateFilter = buildOrderDateFilter(dateRange);
 
-    const orderDateFilter =
-        buildOrderDateFilter(
-            dateRange,
-        );
-
-    const [
-        totalProducts,
-        activeProducts,
-        totalOrders,
-        pendingOrders,
-        confirmedOrders,
-        deliveredOrders,
-        cancelledOrders,
-        totalRevenue,
-        pendingPaymentsCount,
-        pendingPaymentsAmount,
-    ] = await Promise.all([
-        /* Products are catalog-wide. */
-
-        Product.countDocuments({
-            deletedAt: null,
-        }),
-
-        Product.countDocuments({
-            deletedAt: null,
-            isActive: true,
-        }),
-
-        /* Orders */
-
-        Order.countDocuments(
-            orderDateFilter,
-        ),
-
-        Order.countDocuments({
-            ...orderDateFilter,
-            orderStatus: 'pending',
-        }),
-
-        Order.countDocuments({
-            ...orderDateFilter,
-            orderStatus: 'confirmed',
-        }),
-
-        Order.countDocuments({
-            ...orderDateFilter,
-            orderStatus: 'delivered',
-        }),
-
-        Order.countDocuments({
-            ...orderDateFilter,
-            orderStatus: 'cancelled',
-        }),
-
-        /* Revenue */
-
-        sumAmountByPaymentStatus(
-            'paid',
-            orderDateFilter,
-        ),
-
-        /* Pending payments */
-
-        Order.countDocuments({
-            ...orderDateFilter,
-            paymentStatus: 'pending',
-        }),
-
-        sumAmountByPaymentStatus(
-            'pending',
-            orderDateFilter,
-        ),
+    // Calculate related totals in a single pass over each collection.
+    const [productRows, orderRows] = await Promise.all([
+        Product.aggregate<{ total: number; active: number }>([
+            { $match: { deletedAt: null } },
+            { $group: {
+                _id: null,
+                total: { $sum: 1 },
+                active: { $sum: { $cond: [{ $eq: ['$isActive', true] }, 1, 0] } },
+            } },
+        ]),
+        Order.aggregate<{
+            total: number;
+            pending: number;
+            confirmed: number;
+            delivered: number;
+            cancelled: number;
+            revenue: number;
+            pendingPayments: number;
+            pendingAmount: number;
+        }>([
+            { $match: orderDateFilter },
+            { $group: {
+                _id: null,
+                total: { $sum: 1 },
+                pending: { $sum: { $cond: [{ $eq: ['$orderStatus', 'pending'] }, 1, 0] } },
+                confirmed: { $sum: { $cond: [{ $eq: ['$orderStatus', 'confirmed'] }, 1, 0] } },
+                delivered: { $sum: { $cond: [{ $eq: ['$orderStatus', 'delivered'] }, 1, 0] } },
+                cancelled: { $sum: { $cond: [{ $eq: ['$orderStatus', 'cancelled'] }, 1, 0] } },
+                revenue: { $sum: { $cond: [{ $eq: ['$paymentStatus', 'paid'] }, '$totalAmount', 0] } },
+                pendingPayments: { $sum: { $cond: [{ $eq: ['$paymentStatus', 'pending'] }, 1, 0] } },
+                pendingAmount: { $sum: { $cond: [{ $eq: ['$paymentStatus', 'pending'] }, '$totalAmount', 0] } },
+            } },
+        ]),
     ]);
 
+    const products = productRows[0];
+    const orders = orderRows[0];
     return {
-        totalProducts,
-        activeProducts,
-
-        totalOrders,
-        pendingOrders,
-        confirmedOrders,
-        deliveredOrders,
-        cancelledOrders,
-
-        totalRevenue:
-            roundMoney(totalRevenue),
-
+        totalProducts: products?.total ?? 0,
+        activeProducts: products?.active ?? 0,
+        totalOrders: orders?.total ?? 0,
+        pendingOrders: orders?.pending ?? 0,
+        confirmedOrders: orders?.confirmed ?? 0,
+        deliveredOrders: orders?.delivered ?? 0,
+        cancelledOrders: orders?.cancelled ?? 0,
+        totalRevenue: roundMoney(orders?.revenue ?? 0),
         pendingPayments: {
-            count: pendingPaymentsCount,
-            amount: roundMoney(
-                pendingPaymentsAmount,
-            ),
+            count: orders?.pendingPayments ?? 0,
+            amount: roundMoney(orders?.pendingAmount ?? 0),
         },
-
         range: {
             from: dateRange.from,
             to: dateRange.to,
@@ -406,8 +332,6 @@ export async function getDashboardSummary(
         },
     };
 }
-
-
 
 
 export interface DashboardStatusAnalytics {

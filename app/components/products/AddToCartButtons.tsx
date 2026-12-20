@@ -76,9 +76,6 @@ export function AddToCartButtons({
 }: AddToCartButtonsProps) {
     const router = useRouter();
 
-    const [isMounted, setIsMounted] =
-        useState(false);
-
     const [
         isSizePickerOpen,
         setIsSizePickerOpen,
@@ -97,10 +94,6 @@ export function AddToCartButtons({
     /* ================================================================
        Portal mount
     ================================================================ */
-
-    useEffect(() => {
-        setIsMounted(true);
-    }, []);
 
     /* ================================================================
        Cart
@@ -477,7 +470,7 @@ export function AddToCartButtons({
        Modal
     ================================================================ */
 
-    const sizePickerModal = isSizePickerOpen && isMounted
+    const sizePickerModal = isSizePickerOpen && typeof document !== 'undefined'
         ? createPortal(
             <div
                 className="fixed inset-0 z-[9999] flex items-end justify-center bg-black/50 p-0 backdrop-blur-sm sm:items-center sm:p-6"

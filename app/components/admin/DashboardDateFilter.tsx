@@ -122,6 +122,7 @@ export function DashboardDateFilter({
                                         key={
                                             preset.value
                                         }
+                                        prefetch={false}
                                         href={`?range=${preset.value}`}
                                         className={[
                                             'inline-flex cursor-pointer items-center justify-center rounded-lg border px-3 py-2 text-xs font-medium transition-all',
@@ -239,6 +240,7 @@ export function DashboardDateFilter({
 
                         <Link
                             href="?range=7d"
+                            prefetch={false}
                             className="inline-flex h-10 cursor-pointer items-center justify-center gap-1.5 rounded-lg border border-gray-200 bg-white px-3 text-xs font-medium text-chocolate-soft transition hover:border-gray-300 hover:bg-gray-100 hover:text-chocolate"
                         >
                             <RotateCcw className="h-3.5 w-3.5" />

@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import dynamic from 'next/dynamic';
 
 import { useCallback, useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 
@@ -26,7 +27,10 @@ import { PaymentMethod, type PaymentMethodValue } from './components/PaymentMeth
 
 import { OrderSummary } from './components/OrderSummary';
 
-import PayPalPayment from './components/PayPalPayment';
+const PayPalPayment = dynamic(() => import('./components/PayPalPayment'), {
+    ssr: false,
+    loading: () => <p className="text-sm text-gray-500" role="status">Loading payment options…</p>,
+});
 
 /* *==========================================================================*
  * Types

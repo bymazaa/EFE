@@ -4,7 +4,7 @@ import { getSettings } from '@/services/settings.service';
 
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
-import { PromoPopup } from '../components/home/PromoPopup';
+import { PromoPopupLoader } from '../components/home/PromoPopupLoader';
 import { VisitorAnalyticsTracker } from '@/app/components/layout/VisitorAnalyticsTracker';
 import { FloatingCart } from '@/app/components/layout/FloatingCart';
 
@@ -50,7 +50,7 @@ export default async function PublicLayout({ children }: { children: React.React
 
             <main className="flex-1">{children}</main>
 
-            <PromoPopup />
+            <PromoPopupLoader />
 
             <Footer settings={settings} />
         </div>

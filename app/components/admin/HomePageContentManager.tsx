@@ -1,8 +1,8 @@
 'use client';
 
 import Image from 'next/image';
-import { useState } from 'react';
-import { ExternalLink, Image as ImageIcon, Save } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, ExternalLink, Image as ImageIcon, LayoutPanelTop, Save } from 'lucide-react';
 import { toast } from 'sonner';
 
 import type { HomePageContentDTO } from '@/services/home-page-content.service';
@@ -26,7 +26,11 @@ const sections: {
 
 export function HomePageContentManager({ initialContent }: { initialContent: HomePageContentDTO }) {
     const [content, setContent] = useState(initialContent);
+    const [savedContent, setSavedContent] = useState(initialContent);
+    const [activeSection, setActiveSection] = useState(0);
     const [isSaving, setIsSaving] = useState(false);
+    const section = sections[activeSection];
+    const hasChanges = JSON.stringify(content) !== JSON.stringify(savedContent);
 
     function setValue(key: ContentKey, value: string) {
         setContent((current) => ({ ...current, [key]: value }));
@@ -42,7 +46,9 @@ export function HomePageContentManager({ initialContent }: { initialContent: Hom
             });
             const result = await response.json() as { content?: HomePageContentDTO; message?: string };
             if (!response.ok) throw new Error(result.message || 'Could not save homepage content.');
-            if (result.content) setContent(result.content);
+            const saved = result.content ?? content;
+            setContent(saved);
+            setSavedContent(saved);
             toast.success(result.message || 'Homepage content saved.');
         } catch (error) {
             toast.error(error instanceof Error ? error.message : 'Could not save homepage content.');
@@ -69,62 +75,109 @@ export function HomePageContentManager({ initialContent }: { initialContent: Hom
 
     return (
         <div className="w-full max-w-7xl space-y-6">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+            <header className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
                 <div>
-                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-600">Storefront content</p>
-                    <h1 className="mt-2 font-sans text-2xl font-bold text-chocolate sm:text-3xl">Home Page Content</h1>
-                    <p className="mt-1 text-sm text-chocolate-soft">Manage the image links and titles used by the fixed homepage sections.</p>
+                    <p className="text-xs font-semibold uppercase tracking-[0.16em] text-gray-500">Storefront content</p>
+                    <h1 className="mt-2 font-sans text-2xl font-bold tracking-tight text-chocolate sm:text-3xl">Home Page Content</h1>
+                    <p className="mt-1.5 text-sm text-chocolate-soft">Edit the titles, images and captions shown across your storefront.</p>
                 </div>
-                <button type="button" onClick={() => void saveContent()} disabled={isSaving} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-wait disabled:opacity-60">
-                    <Save className="h-4 w-4" />{isSaving ? 'Saving…' : 'Save changes'}
+                <button type="button" onClick={() => void saveContent()} disabled={isSaving || !hasChanges}
+                    className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 text-sm font-semibold text-white transition hover:bg-gray-700 disabled:cursor-not-allowed disabled:opacity-50">
+                    <Save className="h-4 w-4" /> {isSaving ? 'Saving…' : 'Save changes'}
                 </button>
-            </div>
+            </header>
 
-            <div className="rounded-2xl border border-blue-200 bg-blue-50/70 p-5 sm:p-6">
-                <div className="flex items-start gap-3">
-                    <ImageIcon className="mt-0.5 h-5 w-5 shrink-0 text-blue-700" />
-                    <div className="text-sm leading-6 text-blue-950">
-                        <p className="font-semibold">How to add an image with Postimages</p>
-                        <ol className="mt-2 list-decimal space-y-1 pl-5 text-blue-900">
-                            <li>Open <a href="https://postimages.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold underline underline-offset-2">Postimages.org <ExternalLink className="h-3 w-3" /></a> and upload your image there.</li>
-                            <li>Copy its <strong>Direct link</strong> after upload. It should point to the image itself, often starting with <code className="rounded bg-white/80 px-1">https://i.postimg.cc/</code>.</li>
-                            <li>Paste that direct image link into the matching section&apos;s Image URL field, then save.</li>
-                        </ol>
-                        <p className="mt-2 text-xs text-blue-800">Do not paste the Postimages gallery/share page or thumbnail link. The site saves the URL in MongoDB; Postimages stores the image. For faster loading, use a compressed image around 2 MB or less. Postimages applies its own upload limits.</p>
+            <div className="grid items-start gap-5 lg:grid-cols-[220px_minmax(0,1fr)]">
+                <nav aria-label="Content sections" className="rounded-2xl border border-gray-200 bg-white p-3 shadow-2xl shadow-gray-100">
+                    <p className="px-2 pb-2 pt-1 text-[10px] font-semibold uppercase tracking-[0.16em] text-gray-500">Sections</p>
+                    <div className="grid gap-1 sm:grid-cols-3 lg:grid-cols-1">
+                        {sections.map((item, index) => (
+                            <button key={item.id} type="button" aria-pressed={activeSection === index} onClick={() => setActiveSection(index)}
+                                className={`flex cursor-pointer items-center gap-2.5 rounded-xl px-3 py-3 text-left text-sm font-semibold transition ${activeSection === index ? 'bg-gray-900 text-white' : 'text-gray-700 hover:bg-gray-100'}`}>
+                                <LayoutPanelTop className="h-4 w-4 shrink-0" />
+                                {item.name}
+                            </button>
+                        ))}
                     </div>
-                </div>
-            </div>
+                </nav>
 
-            <div className="grid gap-5 xl:grid-cols-3">
-                {sections.map((section) => (
-                    <section key={section.id} className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
-                        <div className="border-b border-gray-100 bg-gray-50 px-5 py-4">
-                            <h2 className="text-base font-semibold text-chocolate">{section.name}</h2>
-                            <p className="mt-1 text-xs leading-5 text-chocolate-soft">{section.description}</p>
-                        </div>
-                        <div className="space-y-4 p-5">
-                            {textField(section.titleKey, section.subtitleKey ? 'Title' : 'Headline', 140, true)}
-                            {section.subtitleKey ? textField(section.subtitleKey, 'Second line', 100) : null}
-                            <label className="block text-xs font-semibold text-gray-700">
-                                Image URL
-                                <input type="url" value={content[section.imageUrlKey]} onChange={(event) => setValue(section.imageUrlKey, event.target.value)} maxLength={2048} placeholder="https://i.postimg.cc/.../image.jpg" className="mt-1.5 h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm font-normal text-gray-900 outline-none transition focus:border-gray-500 focus:ring-2 focus:ring-gray-200" />
-                                <span className="mt-1 block text-[10px] font-normal text-gray-500">Paste an HTTPS direct image link, or a local path such as /image.webp.</span>
-                            </label>
-                            {textField(section.imageTitleKey, 'Image caption/title', 120)}
-                            {textField(section.imageAltKey, 'Image alt text', 180)}
-                            <div className="relative aspect-[4/3] overflow-hidden rounded-xl border border-gray-200 bg-gray-100">
-                                <Image src={content[section.imageUrlKey] || '/EFE Heritage Wool Jacket.webp'} alt={content[section.imageAltKey]} fill unoptimized sizes="(max-width: 1280px) 100vw, 33vw" className="object-cover" />
+                <section className="min-w-0 rounded-2xl border border-gray-200 bg-white shadow-2xl shadow-gray-100">
+                    <div className="border-b border-gray-100 px-5 py-4 sm:px-6">
+                        <h2 className="text-lg font-semibold text-chocolate">{section.name}</h2>
+                        <p className="mt-1 text-sm text-chocolate-soft">{section.description}</p>
+                    </div>
+                    <div className="grid gap-6 p-5 sm:p-6 xl:grid-cols-[minmax(0,1fr)_minmax(220px,0.7fr)]">
+                        <fieldset disabled={isSaving} className="min-w-0 space-y-4">
+                            <legend className="sr-only">Edit {section.name}</legend>
+                            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Text content</p>
+                            {textField(section.titleKey, 'Title', section.id === 'hero' ? 140 : 100, true)}
+                            {section.subtitleKey && textField(section.subtitleKey, 'Second line', 100)}
+                            <div className="border-t border-gray-100 pt-4">
+                                <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Image details</p>
+                                <label className="block text-xs font-semibold text-gray-700">
+                                    Image URL
+                                    <input type="text" value={content[section.imageUrlKey]} onChange={(event) => setValue(section.imageUrlKey, event.target.value)}
+                                        maxLength={2048} placeholder="https://i.postimg.cc/.../image.jpg"
+                                        className="mt-1.5 h-11 w-full rounded-xl border border-gray-300 bg-white px-3.5 text-sm font-normal text-gray-900 outline-none focus:border-gray-500 focus:ring-2 focus:ring-gray-200" />
+                                    <span className="mt-1 block text-[11px] font-normal text-gray-500">Use a direct HTTPS image link or a local path.</span>
+                                </label>
                             </div>
+                            {textField(section.imageTitleKey, 'Image caption/title', section.id === 'hero' ? 100 : 120)}
+                            {textField(section.imageAltKey, 'Image alt text', 180)}
+                        </fieldset>
+
+                        <div className="min-w-0 space-y-3">
+                            <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
+                                <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-gray-700">
+                                    <ImageIcon className="h-4 w-4" /> Live preview
+                                </div>
+                                <PreviewImage src={content[section.imageUrlKey]} alt={content[section.imageAltKey]} />
+                                <p className="mt-3 text-base font-semibold leading-tight text-chocolate">{content[section.titleKey] || 'Section title'}</p>
+                                {section.subtitleKey && <p className="mt-1 text-sm text-chocolate-soft">{content[section.subtitleKey]}</p>}
+                                <p className="mt-2 text-xs text-gray-500">{content[section.imageTitleKey]}</p>
+                            </div>
+                            <details className="rounded-xl bg-blue-50 px-3.5 py-3 text-xs leading-5 text-blue-950">
+                                <summary className="cursor-pointer font-semibold">How to upload an image</summary>
+                                <ol className="mt-2 list-decimal space-y-1 pl-4">
+                                    <li>Upload to <a href="https://postimages.org/" target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 font-semibold underline">Postimages.org <ExternalLink className="h-3 w-3" /></a>.</li>
+                                    <li>Copy the Direct link and paste it into Image URL.</li>
+                                </ol>
+                            </details>
                         </div>
-                    </section>
-                ))}
+                    </div>
+                </section>
             </div>
 
-            <div className="flex justify-end">
-                <button type="button" onClick={() => void saveContent()} disabled={isSaving} className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-gray-900 px-5 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:cursor-wait disabled:opacity-60">
-                    <Save className="h-4 w-4" />{isSaving ? 'Saving…' : 'Save changes'}
-                </button>
+            <div className="flex items-center gap-2 text-xs text-gray-500">
+                <Check className="h-4 w-4" /> {hasChanges ? 'Unsaved changes' : 'All changes saved'}
             </div>
+        </div>
+    );
+}
+
+function PreviewImage({ src, alt }: { src: string; alt: string }) {
+    const [previewSrc, setPreviewSrc] = useState(src);
+    const [failedSrc, setFailedSrc] = useState('');
+
+    useEffect(() => {
+        const timer = window.setTimeout(() => setPreviewSrc(src.trim()), 400);
+        return () => window.clearTimeout(timer);
+    }, [src]);
+
+    let valid = previewSrc.startsWith('/') && !previewSrc.startsWith('//');
+    if (!valid) {
+        try {
+            valid = new URL(previewSrc).protocol === 'https:';
+        } catch {
+            valid = false;
+        }
+    }
+    if (!valid || failedSrc === previewSrc) {
+        return <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-gray-200 text-xs text-gray-500">Image preview unavailable</div>;
+    }
+    return (
+        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-200">
+            <Image src={previewSrc} alt={alt || 'Section image preview'} fill unoptimized sizes="320px" className="object-cover" onError={() => setFailedSrc(previewSrc)} />
         </div>
     );
 }
