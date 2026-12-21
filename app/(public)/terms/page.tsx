@@ -1,7 +1,6 @@
 import { LegalLayout, LegalSection } from '@/app/components/legal/LegalLayout';
 import { LAST_UPDATED, SITE_CONTACT } from '@/lib/site-contact';
 import type { Metadata } from 'next';
-import Link from 'next/link';
 
 export const metadata: Metadata = {
     title: 'Terms & Conditions',
@@ -21,7 +20,6 @@ const sections = [
     { id: 'website-use', label: 'Use of this website' },
     { id: 'liability', label: 'Liability' },
     { id: 'changes', label: 'Changes to these terms' },
-    { id: 'contact', label: 'Contact us' },
 ];
 
 export default function TermsPage() {
@@ -150,47 +148,6 @@ export default function TermsPage() {
                 </p>
             </LegalSection>
 
-            <LegalSection id="contact" heading="Contact us">
-                <p>Questions about these terms? Reach us at:</p>
-
-                <ul className="list-none space-y-1 pl-0">
-                    <li>
-                        <span className="text-[#B0703A]">Email: </span>
-                        <a
-                            href={`mailto:${SITE_CONTACT.email}`}
-                            className="text-[#374151] underline underline-offset-2"
-                        >
-                            {SITE_CONTACT.email}
-                        </a>
-                    </li>
-
-                    <li>
-                        <span className="text-[#B0703A]">Phone: </span>
-                        <a
-                            href={`tel:${SITE_CONTACT.phone}`}
-                            className="text-[#4A3626]"
-                        >
-                            {SITE_CONTACT.phone}
-                        </a>
-                    </li>
-
-                    <li>
-                        <span className="text-[#B0703A]">Address: </span>
-                        {SITE_CONTACT.address}
-                    </li>
-                </ul>
-
-                <p className="pt-2 text-sm text-[#6B4A35]">
-                    See also our{' '}
-                    <Link
-                        href="/privacy-policy"
-                        className="text-[#374151] underline underline-offset-2"
-                    >
-                        Privacy Policy
-                    </Link>
-                    .
-                </p>
-            </LegalSection>
         </LegalLayout>
     );
 }
