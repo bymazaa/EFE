@@ -409,7 +409,7 @@ function handleSubmit(
                             <Field
                                 label="Logo URL"
                                 htmlFor="logoUrl"
-                                hint="Paste a direct image URL for your storefront logo. Leave this blank to use the default EFE logo."
+                                hint="Recommended 512 × 512 px, square PNG or WebP with a transparent background. Leave blank for the default EFE logo."
                                 error={
                                     fieldErrors.logoUrl
                                 }
