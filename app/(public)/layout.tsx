@@ -1,6 +1,6 @@
 import type { SiteSettingsDTO } from '@/services/settings.service';
 
-import { getSettings } from '@/services/settings.service';
+import { getStorefrontSettings } from '@/services/storefront-settings';
 
 import { Header } from '../components/layout/Header';
 import { Footer } from '../components/layout/Footer';
@@ -8,8 +8,8 @@ import { PromoPopupLoader } from '../components/home/PromoPopupLoader';
 import { VisitorAnalyticsTracker } from '@/app/components/layout/VisitorAnalyticsTracker';
 import { FloatingCart } from '@/app/components/layout/FloatingCart';
 
-// The shared header and footer use live store settings from MongoDB.
-export const dynamic = 'force-dynamic';
+export const revalidate = 300;
+
 
 const DEFAULT_SETTINGS: SiteSettingsDTO = {
     brandName: 'EFE Apparel',
@@ -35,7 +35,7 @@ export default async function PublicLayout({ children }: { children: React.React
     let settings: SiteSettingsDTO;
 
     try {
-        const result = await getSettings();
+        const result = await getStorefrontSettings();
 
         settings = result ?? DEFAULT_SETTINGS;
     } catch {

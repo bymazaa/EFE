@@ -1,9 +1,12 @@
-import { Globe2, MousePointerClick, UsersRound, MonitorSmartphone, FileText, MapPin, Clock3, Laptop, Smartphone, Tablet } from 'lucide-react';
+import { Globe2, MousePointerClick, UsersRound, MonitorSmartphone, MapPin, Clock3, Laptop, Smartphone, Tablet } from 'lucide-react';
 import { getVisitorAnalytics } from '@/services/visitor-analytics.service';
 import { LocalDateTime } from '@/app/components/ui/Timeformat';
 import { ClearExpiredDataButton } from './ClearExpiredDataButton';
 import { TodayRequestsCard } from './TodayRequestsCard';
 import { Pagination } from '@/app/components/admin/Pagination';
+import { BusyHours } from './TrafficBreakdown';
+import { BrowserTimeZone } from './BrowserTimeZone';
+import { BusiestDays } from './BusiestDays';
 
 function displayPagePath(path: string) {
     return path === '/' ? 'Home page' : path;
@@ -27,10 +30,10 @@ function SummaryCard({ label, value, icon: Icon, tone }: { label: string; value:
     );
 }
 
-export default async function VisitorAnalyticsPage({ searchParams }: { searchParams: Promise<{ visitorPage?: string; requestPage?: string }> }) {
+export default async function VisitorAnalyticsPage({ searchParams }: { searchParams: Promise<{ visitorPage?: string; requestPage?: string; hoursRange?: string; timeZone?: string }> }) {
     const params = await searchParams;
     const analytics = await getVisitorAnalytics(params);
-    const deviceColors: Record<string, string> = { Desktop: '#16a34a', Mobile: '#0f766e', Tablet: '#84cc16', Unknown: '#cbd5e1' };
+    const deviceColors: Record<string, string> = { Desktop: '#1e3a8a', Mobile: '#38bdf8', Tablet: '#f59e0b', Unknown: '#94a3b8' };
     let deviceProgress = 0;
     const deviceSegments = analytics.devices.map((device) => {
         const start = deviceProgress;
@@ -85,23 +88,6 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
 
             <section className="grid gap-5 lg:grid-cols-2">
                 <div className="rounded-lg border border-border bg-white p-5 shadow-2xl shadow-gray-50">
-                    <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900"><FileText className="h-4 w-4 text-gray-700" /> Popular pages</h2>
-                    <p className="mt-1 text-xs text-slate-500">Most requested public pages in the last 30 days.</p>
-                    <div className="mt-5 space-y-4">
-                        {analytics.popularPages.length ? analytics.popularPages.map((item) => {
-                            const max = analytics.popularPages[0]?.requests || 1;
-                            const percent = Math.round(item.requests / max * 100);
-                            return <div key={item.name}>
-                                <div className="mb-1.5 flex items-center justify-between gap-3 text-sm">
-                                    <span className="truncate font-mono text-xs text-slate-600">{displayPagePath(item.name)}</span>
-                                    <span className="shrink-0 font-semibold text-slate-900">{item.requests.toLocaleString()}</span>
-                                </div>
-                                <div className="h-2 overflow-hidden rounded-full bg-gray-100"><div className="h-full rounded-full bg-gray-500" style={{ width: `${percent}%` }} /></div>
-                            </div>;
-                        }) : <p className="text-sm text-slate-500">No page data yet.</p>}
-                    </div>
-                </div>
-                <div className="rounded-lg border border-border bg-white p-5 shadow-2xl shadow-gray-50">
                     <h2 className="flex items-center gap-2 text-base font-semibold text-slate-900"><MonitorSmartphone className="h-4 w-4 text-gray-700" /> Device types</h2>
                     <p className="mt-1 text-xs text-slate-500">Visits by device over the last 30 days.</p>
                     <div className="mt-5 flex flex-col items-center gap-6 sm:flex-row sm:justify-center sm:gap-8">
@@ -123,7 +109,11 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                         </div>
                     </div>
                 </div>
+                <BusiestDays weekdays={analytics.weekdays} timeZone={analytics.hourTimeZone} />
             </section>
+
+            <BrowserTimeZone />
+            <BusyHours hours={analytics.hours} range={analytics.hoursRange} timeZone={analytics.hourTimeZone} params={params} />
 
             <section className="overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-gray-50">
                 <div className="border-b border-gray-200 px-5 py-4">
@@ -151,7 +141,7 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                         </tbody>
                     </table>
                 </div>
-                <Pagination basePath="/admin/visitor-analytics" page={analytics.visitorPagination.page} totalPages={analytics.visitorPagination.totalPages} pageParam="visitorPage" searchParams={{ requestPage: params.requestPage }} />
+                <Pagination basePath="/admin/visitor-analytics" page={analytics.visitorPagination.page} totalPages={analytics.visitorPagination.totalPages} pageParam="visitorPage" searchParams={{ requestPage: params.requestPage, hoursRange: params.hoursRange, timeZone: params.timeZone }} />
             </section>
 
             <section className="overflow-hidden rounded-lg border border-border bg-white shadow-2xl shadow-gray-50">
@@ -182,7 +172,7 @@ export default async function VisitorAnalyticsPage({ searchParams }: { searchPar
                         </tbody>
                     </table>
                 </div>
-                <Pagination basePath="/admin/visitor-analytics" page={analytics.requestPagination.page} totalPages={analytics.requestPagination.totalPages} pageParam="requestPage" searchParams={{ visitorPage: params.visitorPage }} />
+                <Pagination basePath="/admin/visitor-analytics" page={analytics.requestPagination.page} totalPages={analytics.requestPagination.totalPages} pageParam="requestPage" searchParams={{ visitorPage: params.visitorPage, hoursRange: params.hoursRange, timeZone: params.timeZone }} />
             </section>
         </div>
     );

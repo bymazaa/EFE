@@ -50,6 +50,14 @@ function WhatsAppOrderLink({ phone, orderNumber }: { phone: string; orderNumber:
     return (
         <a
             href={`https://web.whatsapp.com/send/?${query.toString()}`}
+            onClick={(event) => {
+                event.stopPropagation();
+                const isMobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+                    || window.matchMedia('(max-width: 1023px) and (pointer: coarse)').matches;
+                event.currentTarget.href = isMobile
+                    ? `https://wa.me/${internationalNumber}?${new URLSearchParams({ text: message }).toString()}`
+                    : `https://web.whatsapp.com/send/?${query.toString()}`;
+            }}
             target="_blank"
             rel="noopener noreferrer"
             aria-label={`Contact customer on WhatsApp about order ${orderNumber}`}

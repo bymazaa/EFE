@@ -1,4 +1,4 @@
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 import { NextResponse } from 'next/server';
 
 import { getCurrentAdmin } from '@/lib/auth';
@@ -25,6 +25,7 @@ export async function PUT(request: Request) {
             { upsert: true, new: true, runValidators: true, setDefaultsOnInsert: true },
         );
 
+        revalidateTag('storefront-home-content', { expire: 0 });
         revalidatePath('/');
         revalidatePath('/about');
         revalidatePath('/admin/home-page-content');

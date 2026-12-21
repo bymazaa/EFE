@@ -1,7 +1,6 @@
 import { headers } from 'next/headers';
 import { connectDB } from '@/lib/mongodb';
 import { VisitEvent } from '@/models/VisitEvent';
-import { isProductDetailPath } from '@/lib/visitor-analytics-path';
 
 const RETENTION_DAYS = 30;
 
@@ -36,7 +35,7 @@ function getDeviceType(userAgent: string) {
 }
 
 export async function recordPublicVisit(pagePath = '/', userAgent = '') {
-    if (isProductDetailPath(pagePath)) return;
+    if (pagePath !== '/') return;
     try {
         const requestHeaders = await headers();
         const forwardedFor = requestHeaders.get('x-forwarded-for');
@@ -67,15 +66,27 @@ function pageNumber(value: string | undefined) {
     return Number.isFinite(parsed) && parsed > 0 ? parsed : 1;
 }
 
-export async function getVisitorAnalytics(options: { visitorPage?: string; requestPage?: string } = {}) {
+function validTimeZone(value?: string) {
+    if (!value || value.length > 100) return 'UTC';
+    try {
+        return new Intl.DateTimeFormat('en-US', { timeZone: value }).resolvedOptions().timeZone;
+    } catch {
+        return 'UTC';
+    }
+}
+
+export async function getVisitorAnalytics(options: { visitorPage?: string; requestPage?: string; hoursRange?: string; timeZone?: string } = {}) {
     await connectDB();
     const since = new Date(Date.now() - RETENTION_DAYS * 24 * 60 * 60 * 1000);
-    const match = { createdAt: { $gte: since } };
+    const match = { createdAt: { $gte: since }, pagePath: '/' };
 
+    const hoursRange = ['today', '3d', '7d', '30d'].includes(options.hoursRange ?? '') ? options.hoursRange! : '30d';
+    const rangeDays = ({ today: 1, '3d': 3, '7d': 7, '30d': 30 } as Record<string, number>)[hoursRange];
+    const hourTimeZone = validTimeZone(options.timeZone);
     const requestedVisitorPage = pageNumber(options.visitorPage);
     const requestedRequestPage = pageNumber(options.requestPage);
 
-    const [totalRequests, uniqueIps, visitorCount, countries, cities, popularPages, devices, recentRequestCount] = await Promise.all([
+    const [totalRequests, uniqueIps, visitorCount, countries, cities, devices, recentRequestCount, trafficBreakdown] = await Promise.all([
         VisitEvent.countDocuments(match),
         VisitEvent.distinct('ip', match),
         VisitEvent.aggregate([
@@ -107,17 +118,28 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
             { $limit: 8 },
         ]),
         VisitEvent.aggregate([
-            { $match: { ...match, pagePath: { $not: /^\/products\// } } },
-            { $group: { _id: '$pagePath', requests: { $sum: 1 } } },
-            { $sort: { requests: -1 } },
-            { $limit: 8 },
-        ]),
-        VisitEvent.aggregate([
             { $match: match },
             { $group: { _id: '$deviceType', requests: { $sum: 1 } } },
             { $sort: { requests: -1 } },
         ]),
         VisitEvent.countDocuments(match),
+        VisitEvent.aggregate([
+            { $match: match },
+            { $facet: {
+                hours: [
+                    { $match: { $expr: { $gte: ['$createdAt', { $dateSubtract: {
+                        startDate: { $dateTrunc: { date: '$$NOW', unit: 'day', timezone: hourTimeZone } },
+                        unit: 'day', amount: rangeDays - 1, timezone: hourTimeZone,
+                    } }] } } },
+                    { $group: { _id: { $hour: { date: '$createdAt', timezone: hourTimeZone } }, requests: { $sum: 1 } } },
+                    { $sort: { _id: 1 } },
+                ],
+                weekdays: [
+                    { $group: { _id: { $dayOfWeek: { date: '$createdAt', timezone: hourTimeZone } }, requests: { $sum: 1 } } },
+                    { $sort: { _id: 1 } },
+                ],
+            } },
+        ]),
     ]);
 
     const totalVisitors = visitorCount[0]?.total ?? 0;
@@ -163,8 +185,11 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
         })),
         countries: countries.map((row) => ({ name: row._id || 'Unknown', requests: row.requests })),
         cities: cities.map((row) => ({ city: row._id.city || 'Unknown', country: row._id.country || 'Unknown', requests: row.requests })),
-        popularPages: popularPages.map((row) => ({ name: row._id || '/', requests: row.requests })),
         devices: devices.map((row) => ({ name: row._id || 'Unknown', requests: row.requests })),
+        hoursRange,
+        hourTimeZone,
+        hours: (trafficBreakdown[0]?.hours ?? []) as { _id: number; requests: number }[],
+        weekdays: (trafficBreakdown[0]?.weekdays ?? []) as { _id: number; requests: number }[],
         recentEvents: recentEvents.map((event) => ({
             ip: event.ip,
             country: event.country,
@@ -181,7 +206,7 @@ export async function getVisitorAnalytics(options: { visitorPage?: string; reque
 
 export async function countVisitEventsBetween(start: Date, end: Date) {
     await connectDB();
-    return VisitEvent.countDocuments({ createdAt: { $gte: start, $lt: end } });
+    return VisitEvent.countDocuments({ createdAt: { $gte: start, $lt: end }, pagePath: '/' });
 }
 
 export async function clearExpiredVisitorData() {

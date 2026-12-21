@@ -1,6 +1,6 @@
 'use server';
 
-import { revalidatePath } from 'next/cache';
+import { revalidatePath, revalidateTag } from 'next/cache';
 
 import {
     updateSettings as updateSettingsService,
@@ -27,6 +27,7 @@ export async function updateSettings(
      * header, footer, metadata, logo, brand name, etc.
      * can immediately receive the updated settings.
      */
+    revalidateTag('storefront-settings', { expire: 0 });
     revalidatePath('/', 'layout');
 
     /**
