@@ -582,12 +582,12 @@ export function AddToCartButtons({
     return (
         <>
             {layout === 'card' ? (
-                <div className="@container grid grid-cols-[1.2fr_0.9fr] gap-1.5">
+                <div className="@container grid grid-cols-[1.2fr_0.9fr] gap-2">
                     <button
                         type="button"
                         onClick={handleAddToCart}
                         disabled={!hasAnyStock}
-                        className="inline-flex min-h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-gray-900 px-1.5 py-2 text-[11px] font-semibold text-white transition hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-700 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 @min-[230px]:text-xs"
+                        className="inline-flex min-h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-1.5 py-2 text-[11px] font-semibold text-gray-800 shadow-sm shadow-gray-100 transition hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-400 @min-[230px]:text-xs"
                     >
                         <ShoppingBag className="hidden h-3.5 w-3.5 shrink-0 @min-[230px]:block" strokeWidth={1.75} />
                         {hasAnyStock ? 'Add to Cart' : 'Out of Stock'}
@@ -597,7 +597,7 @@ export function AddToCartButtons({
                         onClick={handleBuyNow}
                         disabled={!hasAnyStock}
                         aria-label="Buy Now"
-                        className="inline-flex min-h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-1.5 py-2 text-[11px] font-semibold text-gray-800 transition hover:border-gray-300 hover:bg-gray-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400 disabled:cursor-not-allowed disabled:text-gray-400 @min-[230px]:text-xs"
+                        className="inline-flex min-h-10 min-w-0 cursor-pointer items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-gray-900 bg-gray-900 px-1.5 py-2 text-[11px] font-semibold text-white shadow-sm shadow-gray-200 transition hover:border-gray-700 hover:bg-gray-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-gray-400 disabled:cursor-not-allowed disabled:border-gray-200 disabled:bg-gray-100 disabled:text-gray-400 @min-[230px]:text-xs"
                     >
                         Buy<span className="hidden @min-[180px]:inline"> Now</span>
                         <ArrowRight className="h-3 w-3 shrink-0 @min-[180px]:h-3.5 @min-[180px]:w-3.5" strokeWidth={1.75} />

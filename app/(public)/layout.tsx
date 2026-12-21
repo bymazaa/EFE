@@ -45,7 +45,7 @@ export default async function PublicLayout({ children }: { children: React.React
     return (
         <div className="flex min-h-screen flex-col bg-cream">
             <VisitorAnalyticsTracker />
-            <Header brandName={settings.brandName} logoUrl={settings.logoUrl} />
+            <Header brandName={settings.brandName} logoUrl={settings.logoUrl || '/EFE%20_edited.avif'} />
             <FloatingCart />
 
             <main className="flex-1">{children}</main>

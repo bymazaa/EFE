@@ -25,8 +25,8 @@ export const siteSettingsSchema = z.object({
     brandName: z
         .string()
         .trim()
-        .min(2, 'Brand name is required')
-        .max(80, 'Brand name is too long'),
+        .transform((value) => value || 'EFE')
+        .pipe(z.string().min(2, 'Brand name must be at least 2 characters').max(80, 'Brand name is too long')),
 
     description: z
         .string()

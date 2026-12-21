@@ -18,10 +18,14 @@ const sections: {
     imageUrlKey: ContentKey;
     imageTitleKey: ContentKey;
     imageAltKey: ContentKey;
+    recommendedSize: string;
+    imageRatio: string;
+    imageNote: string;
+    previewAspect: string;
 }[] = [
-    { id: 'hero', name: 'Hero section', description: 'Main banner at the top of the home page.', titleKey: 'heroTitle', subtitleKey: 'heroSubtitle', imageUrlKey: 'heroImageUrl', imageTitleKey: 'heroImageTitle', imageAltKey: 'heroImageAlt' },
-    { id: 'discover', name: 'Discover EFE', description: 'Brand introduction section on the home page.', titleKey: 'discoverTitle', subtitleKey: 'discoverSubtitle', imageUrlKey: 'discoverImageUrl', imageTitleKey: 'discoverImageTitle', imageAltKey: 'discoverImageAlt' },
-    { id: 'why-started', name: 'Why we started', description: 'Brand story image and heading on the About page.', titleKey: 'whyTitle', subtitleKey: 'whySubtitle', imageUrlKey: 'whyImageUrl', imageTitleKey: 'whyImageTitle', imageAltKey: 'whyImageAlt' },
+    { id: 'hero', name: 'Hero section', description: 'Main banner at the top of the home page.', titleKey: 'heroTitle', subtitleKey: 'heroSubtitle', imageUrlKey: 'heroImageUrl', imageTitleKey: 'heroImageTitle', imageAltKey: 'heroImageAlt', recommendedSize: '1600 × 2000 px', imageRatio: '4:5 portrait', imageNote: 'The hero crops to 4:5. Keep the subject centered and leave space near the bottom for the caption.', previewAspect: 'aspect-[4/5]' },
+    { id: 'discover', name: 'Discover EFE', description: 'Brand introduction section on the home page.', titleKey: 'discoverTitle', subtitleKey: 'discoverSubtitle', imageUrlKey: 'discoverImageUrl', imageTitleKey: 'discoverImageTitle', imageAltKey: 'discoverImageAlt', recommendedSize: '1400 × 2200 px', imageRatio: '7:11 portrait', imageNote: 'The section displays the full image at its natural ratio. This size follows the current portrait layout.', previewAspect: 'aspect-[7/11]' },
+    { id: 'why-started', name: 'Why we started', description: 'Brand story image and heading on the About page.', titleKey: 'whyTitle', subtitleKey: 'whySubtitle', imageUrlKey: 'whyImageUrl', imageTitleKey: 'whyImageTitle', imageAltKey: 'whyImageAlt', recommendedSize: '1600 × 2000 px', imageRatio: '4:5 portrait', imageNote: 'The About page uses a 4:5 frame with the full image visible. Match the frame to avoid empty space.', previewAspect: 'aspect-[4/5]' },
 ];
 
 export function HomePageContentManager({ initialContent }: { initialContent: HomePageContentDTO }) {
@@ -114,6 +118,14 @@ export function HomePageContentManager({ initialContent }: { initialContent: Hom
                             {section.subtitleKey && textField(section.subtitleKey, 'Second line', 100)}
                             <div className="border-t border-gray-100 pt-4">
                                 <p className="mb-3 text-xs font-semibold uppercase tracking-[0.14em] text-gray-500">Image details</p>
+                                <div className="mb-4 rounded-xl border border-blue-100 bg-blue-50 px-3.5 py-3 text-xs leading-5 text-blue-950">
+                                    <p className="font-semibold">Recommended image size</p>
+                                    <div className="mt-2 flex flex-wrap gap-2">
+                                        <span className="rounded-md bg-white px-2 py-1 font-semibold">{section.recommendedSize}</span>
+                                        <span className="rounded-md bg-white px-2 py-1 font-semibold">{section.imageRatio}</span>
+                                    </div>
+                                    <p className="mt-2 text-blue-800">{section.imageNote}</p>
+                                </div>
                                 <label className="block text-xs font-semibold text-gray-700">
                                     Image URL
                                     <input type="text" value={content[section.imageUrlKey]} onChange={(event) => setValue(section.imageUrlKey, event.target.value)}
@@ -131,7 +143,7 @@ export function HomePageContentManager({ initialContent }: { initialContent: Hom
                                 <div className="mb-2 flex items-center gap-2 text-xs font-semibold text-gray-700">
                                     <ImageIcon className="h-4 w-4" /> Live preview
                                 </div>
-                                <PreviewImage src={content[section.imageUrlKey]} alt={content[section.imageAltKey]} />
+                                <PreviewImage src={content[section.imageUrlKey]} alt={content[section.imageAltKey]} aspect={section.previewAspect} cover={section.id === 'hero'} />
                                 <p className="mt-3 text-base font-semibold leading-tight text-chocolate">{content[section.titleKey] || 'Section title'}</p>
                                 {section.subtitleKey && <p className="mt-1 text-sm text-chocolate-soft">{content[section.subtitleKey]}</p>}
                                 <p className="mt-2 text-xs text-gray-500">{content[section.imageTitleKey]}</p>
@@ -155,7 +167,7 @@ export function HomePageContentManager({ initialContent }: { initialContent: Hom
     );
 }
 
-function PreviewImage({ src, alt }: { src: string; alt: string }) {
+function PreviewImage({ src, alt, aspect, cover }: { src: string; alt: string; aspect: string; cover: boolean }) {
     const [previewSrc, setPreviewSrc] = useState(src);
     const [failedSrc, setFailedSrc] = useState('');
 
@@ -173,11 +185,11 @@ function PreviewImage({ src, alt }: { src: string; alt: string }) {
         }
     }
     if (!valid || failedSrc === previewSrc) {
-        return <div className="flex aspect-[4/3] items-center justify-center rounded-lg bg-gray-200 text-xs text-gray-500">Image preview unavailable</div>;
+        return <div className={`flex ${aspect} items-center justify-center rounded-lg bg-gray-200 text-xs text-gray-500`}>Image preview unavailable</div>;
     }
     return (
-        <div className="relative aspect-[4/3] overflow-hidden rounded-lg bg-gray-200">
-            <Image src={previewSrc} alt={alt || 'Section image preview'} fill unoptimized sizes="320px" className="object-cover" onError={() => setFailedSrc(previewSrc)} />
+        <div className={`relative ${aspect} overflow-hidden rounded-lg bg-gray-200`}>
+            <Image src={previewSrc} alt={alt || 'Section image preview'} fill unoptimized sizes="320px" className={cover ? 'object-cover' : 'object-contain'} onError={() => setFailedSrc(previewSrc)} />
         </div>
     );
 }

@@ -31,7 +31,7 @@ export function ProductGallery({
             {/* Main Image */}
 
             <div className="relative overflow-hidden rounded-2xl bg-[#f4f4f4]">
-                <div className="relative aspect-[4/5] max-h-[680px] overflow-hidden">
+                <div className="relative aspect-[4/5] overflow-hidden">
                     {activeImage ? (
                         <ProductImageZoom
                             src={activeImage}

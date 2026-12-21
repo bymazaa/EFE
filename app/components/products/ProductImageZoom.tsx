@@ -127,7 +127,7 @@ export function ProductImageZoom({
                     fill
                     sizes={sizes}
                     draggable={false}
-                    className="h-full w-full select-none cursor-zoom-in object-contain transition-transform duration-200 ease-out will-change-transform"
+                    className="h-full w-full select-none cursor-zoom-in object-cover object-center transition-transform duration-200 ease-out will-change-transform"
                     style={{
                         transform: isZoomed
                             ? 'scale(1.8)'

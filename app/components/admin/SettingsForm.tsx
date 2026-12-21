@@ -319,6 +319,7 @@ function handleSubmit(
                             <Field
                                 label="Brand name"
                                 htmlFor="brandName"
+                                hint="Leave this blank to use EFE as the default brand name."
                                 error={
                                     fieldErrors.brandName
                                 }
@@ -338,7 +339,7 @@ function handleSubmit(
                                         )
                                     }
                                     autoComplete="organization"
-                                    required
+                                    placeholder="EFE"
                                     disabled={isPending}
                                     aria-invalid={Boolean(
                                         fieldErrors.brandName,
@@ -408,7 +409,7 @@ function handleSubmit(
                             <Field
                                 label="Logo URL"
                                 htmlFor="logoUrl"
-                                hint="Paste a direct image URL for your storefront logo."
+                                hint="Paste a direct image URL for your storefront logo. Leave this blank to use the default EFE logo."
                                 error={
                                     fieldErrors.logoUrl
                                 }

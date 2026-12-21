@@ -15,6 +15,8 @@ import {
 import { cn } from '@/lib/utils';
 import { useCartCount } from '@/store/cart.store';
 
+const FALLBACK_LOGO = '/EFE%20_edited.avif';
+
 const NAV_ITEMS = [
     { href: '/', label: 'Home' },
     { href: '/products', label: 'Products' },
@@ -35,6 +37,9 @@ export function Header({
 
     const [isMenuOpen, setIsMenuOpen] =
         useState(false);
+    const [failedLogoUrl, setFailedLogoUrl] = useState('');
+    const [fallbackFailed, setFallbackFailed] = useState(false);
+    const displayedLogo = logoUrl && logoUrl !== failedLogoUrl ? logoUrl : FALLBACK_LOGO;
     const cartCount = useCartCount();
 
     const isActive = (href: string) =>
@@ -55,14 +60,18 @@ export function Header({
                     onClick={() => setIsMenuOpen(false)}
                     className="group flex min-w-0 items-center gap-2.5 sm:gap-3"
                 >
-                    {logoUrl ? (
+                    {!fallbackFailed || displayedLogo !== FALLBACK_LOGO ? (
                         <span className="relative flex h-10 w-10 shrink-0 overflow-hidden rounded-xl bg-white shadow-2xl shadow-gray-100 ring-1 ring-gray-200/80 sm:h-11 sm:w-11">
                             <Image
-                                src={logoUrl}
+                                src={displayedLogo}
                                 alt=""
                                 fill
                                 sizes="44px"
                                 className="object-contain p-1"
+                                onError={() => {
+                                    if (displayedLogo === FALLBACK_LOGO) setFallbackFailed(true);
+                                    else setFailedLogoUrl(displayedLogo);
+                                }}
                             />
                         </span>
                     ) : (

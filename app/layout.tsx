@@ -76,6 +76,9 @@ const SOCIAL_URLS: string[] = [
 
 export const metadata: Metadata = {
     metadataBase: new URL(SITE_URL),
+    icons: {
+        icon: [{ url: '/EFE%20_edited.avif', type: 'image/avif' }],
+    },
 
     title: {
         default: `Premium Streetwear & Clothing | ${SITE_NAME}`,
