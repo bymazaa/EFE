@@ -10,9 +10,9 @@ import {
     FaFacebookF,
     FaInstagram,
     FaTwitter,
-    FaWhatsapp,
 } from 'react-icons/fa';
 import { SiTiktok } from 'react-icons/si';
+import { FooterWhatsAppLink } from './FooterWhatsAppLink';
 
 import type {
     SiteSettingsDTO,
@@ -92,7 +92,8 @@ function getWhatsAppHref(
     if (
         input.startsWith('https://wa.me/') ||
         input.startsWith('http://wa.me/') ||
-        input.startsWith('https://api.whatsapp.com/')
+        input.startsWith('https://api.whatsapp.com/') ||
+        input.startsWith('https://web.whatsapp.com/')
     ) {
         return input;
     }
@@ -189,17 +190,7 @@ export function Footer({
                                 )}
 
                                 {whatsappHref ? (
-                                    <a
-                                        href={
-                                            whatsappHref
-                                        }
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                        aria-label="WhatsApp"
-                                        className="flex h-9 w-9 cursor-pointer items-center justify-center rounded-xl border border-border bg-surface text-chocolate-soft transition-all hover:border-primary/30 hover:bg-primary/10 hover:text-primary"
-                                    >
-                                        <FaWhatsapp className="h-4 w-4" />
-                                    </a>
+                                    <FooterWhatsAppLink href={whatsappHref} />
                                 ) : null}
                             </div>
                         ) : null}
