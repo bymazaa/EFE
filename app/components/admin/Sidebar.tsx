@@ -24,6 +24,32 @@ import {
 import { cn } from '@/lib/utils';
 import { LogoutButton } from '@/app/components/admin/LogoutButton';
 
+const FALLBACK_LOGO = '/EFE%20_edited.avif';
+
+function SidebarLogo({ logoUrl, brandName }: { logoUrl: string; brandName: string }) {
+    const [failedLogo, setFailedLogo] = useState('');
+    const [fallbackFailed, setFallbackFailed] = useState(false);
+    const displayedLogo = logoUrl && logoUrl !== failedLogo ? logoUrl : FALLBACK_LOGO;
+
+    if (fallbackFailed && displayedLogo === FALLBACK_LOGO) {
+        return (
+            <span aria-hidden="true" className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-gray-900 text-sm font-bold text-white">
+                {brandName.charAt(0).toUpperCase()}
+            </span>
+        );
+    }
+
+    return (
+        <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-gray-200 bg-white shadow-sm">
+            <Image src={displayedLogo} alt="" fill sizes="36px" className="object-contain p-1"
+                onError={() => {
+                    if (displayedLogo === FALLBACK_LOGO) setFallbackFailed(true);
+                    else setFailedLogo(displayedLogo);
+                }} />
+        </span>
+    );
+}
+
 const NAV_ITEMS = [
     {
         href: '/admin',
@@ -76,7 +102,7 @@ const NAV_ITEMS = [
 ] as const;
 
 export function Sidebar({
-    brandName,
+    brandName: configuredBrandName,
     logoUrl,
     adminName,
     adminEmail,
@@ -87,6 +113,7 @@ export function Sidebar({
     adminEmail: string;
 }) {
     const pathname = usePathname();
+    const brandName = configuredBrandName.trim() || 'EFE';
 
     const [isOpen, setIsOpen] = useState(false);
     const [isCollapsed, setIsCollapsed] = useState(false);
@@ -269,12 +296,7 @@ export function Sidebar({
             ===================================================== */}
             <div className="print:hidden sticky top-0 z-30 flex h-14 items-center justify-between border-b border-gray-200 bg-gray-100/95 px-4 backdrop-blur-md md:hidden">
                 <div className="flex min-w-0 items-center gap-2.5">
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-gray-200 bg-white text-xs font-semibold text-gray-700 shadow-sm">
-                        {brandName
-                            .trim()
-                            .charAt(0)
-                            .toUpperCase() || 'S'}
-                    </div>
+                    <SidebarLogo key={logoUrl} logoUrl={logoUrl} brandName={brandName} />
 
                     <span className="truncate text-[15px] font-semibold tracking-tight text-slate-900">
                         {brandName}
@@ -346,17 +368,7 @@ export function Sidebar({
                         }
                         className="flex min-w-0 items-center gap-2.5"
                     >
-                        {logoUrl ? (
-                            <span className="relative flex h-9 w-9 shrink-0 overflow-hidden rounded-md border border-gray-200 bg-white shadow-sm">
-                                <Image
-                                    src={logoUrl}
-                                    alt={brandName}
-                                    fill
-                                    sizes="36px"
-                                    className="object-cover"
-                                />
-                            </span>
-                        ) : null}
+                        <SidebarLogo key={logoUrl} logoUrl={logoUrl} brandName={brandName} />
 
                         <span
                             className={cn(
