@@ -526,8 +526,8 @@ export default function UserManagementClient({
                                                 <td className="whitespace-nowrap px-4 py-4 text-xs text-slate-500 sm:px-6">
                                                     <div className="flex flex-col items-start gap-1">
                                                         <span>{admin.lastLoginAt ? <LocalDateTime date={admin.lastLoginAt} /> : 'Never'}</span>
-                                                        <button type="button" onClick={() => void openLoginHistory(admin)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 hover:underline">
-                                                            <History className="h-3 w-3" /> Login history
+                                                        <button type="button" onClick={() => void openLoginHistory(admin)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 focus:outline-none focus:ring-2 focus:ring-gray-700/20">
+                                                            <History className="h-3.5 w-3.5" /> View history
                                                         </button>
                                                     </div>
                                                 </td>
@@ -942,10 +942,12 @@ export default function UserManagementClient({
                             {historyLoading ? <p className="py-8 text-center text-sm text-slate-500">Loading history…</p> : loginHistory.length === 0 ? <p className="py-8 text-center text-sm text-slate-500">No successful logins recorded.</p> : (
                                 <div className="space-y-3">{loginHistory.map((entry, index) => <article key={`${entry.loggedInAt}-${index}`} className="rounded-xl border border-slate-200 p-4">
                                     <p className="text-sm font-semibold text-slate-900"><LocalDateTime date={entry.loggedInAt} /></p>
-                                    <dl className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
-                                        <div><dt className="text-slate-500">IP address</dt><dd className="mt-0.5 break-all text-slate-800">{entry.ipAddress}</dd></div>
-                                        <div><dt className="text-slate-500">Device</dt><dd className="mt-0.5 text-slate-800">{entry.device}</dd></div>
-                                        <div className="sm:col-span-2"><dt className="text-slate-500">Browser details</dt><dd className="mt-0.5 break-all text-slate-700">{entry.userAgent}</dd></div>
+                                    <dl className="mt-3 grid gap-3 sm:grid-cols-2">
+                                        <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Location</dt><dd className="mt-1 text-sm font-medium text-slate-800">{[entry.city, entry.region, entry.country].filter((value) => value && value !== 'Unknown').join(', ') || 'Location unavailable'}</dd></div>
+                                        <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">IP address</dt><dd className="mt-1 break-all font-mono text-sm text-slate-800">{entry.ipAddress}</dd></div>
+                                        <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Browser</dt><dd className="mt-1 text-sm font-medium text-slate-800">{entry.browser || entry.device}</dd></div>
+                                        <div className="rounded-lg bg-slate-50 px-3 py-2"><dt className="text-[10px] font-semibold uppercase tracking-wide text-slate-500">Device</dt><dd className="mt-1 text-sm font-medium text-slate-800">{entry.device} · {entry.operatingSystem || 'Unknown OS'}</dd></div>
+                                        <details className="text-xs text-slate-500 sm:col-span-2"><summary className="cursor-pointer font-medium hover:text-slate-700">Technical browser details</summary><p className="mt-2 break-all rounded-lg bg-slate-50 p-3 font-mono">{entry.userAgent}</p></details>
                                     </dl>
                                 </article>)}</div>
                             )}

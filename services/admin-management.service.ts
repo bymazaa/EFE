@@ -38,7 +38,12 @@ export type AdminDTO = {
 export type LoginHistoryDTO = {
     loggedInAt: Date;
     ipAddress: string;
+    country: string;
+    region: string;
+    city: string;
     device: string;
+    browser: string;
+    operatingSystem: string;
     userAgent: string;
 };
 
@@ -203,7 +208,12 @@ export async function getAdminLoginHistory(
         .map((entry) => ({
             loggedInAt: entry.loggedInAt,
             ipAddress: entry.ipAddress || 'Unknown',
+            country: entry.country || 'Unknown',
+            region: entry.region || 'Unknown',
+            city: entry.city || 'Unknown',
             device: entry.device || 'Unknown device',
+            browser: entry.browser || 'Unknown browser',
+            operatingSystem: entry.operatingSystem || 'Unknown OS',
             userAgent: entry.userAgent || 'Unknown',
         }));
 }

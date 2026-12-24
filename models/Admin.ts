@@ -81,7 +81,12 @@ const adminSchema = new Schema(
             type: [{
                 loggedInAt: { type: Date, required: true },
                 ipAddress: { type: String, default: 'Unknown' },
+                country: { type: String, default: 'Unknown' },
+                region: { type: String, default: 'Unknown' },
+                city: { type: String, default: 'Unknown' },
                 device: { type: String, default: 'Unknown device' },
+                browser: { type: String, default: 'Unknown browser' },
+                operatingSystem: { type: String, default: 'Unknown OS' },
                 userAgent: { type: String, default: 'Unknown' },
             }],
             default: [],

@@ -26,6 +26,7 @@ import {
     handleError,
 } from '@/lib/action-result';
 import { sendPasswordChangedEmail } from '@/lib/mail';
+import { isIP } from 'node:net';
 
 const MAX_FAILED_ATTEMPTS = 5;
 
@@ -179,12 +180,19 @@ export async function login(
         admin.lockUntil = null;
         const loggedInAt = new Date();
         const userAgent = metadata.userAgent?.slice(0, 500) || 'Unknown';
+        const deviceDetails = describeDevice(userAgent);
+        const location = await getIpLocation(metadata.ipAddress);
         admin.lastLoginAt = loggedInAt;
         admin.loginHistory.push({
             loggedInAt,
             ipAddress: metadata.ipAddress?.slice(0, 100) || 'Unknown',
+            country: location.country,
+            region: location.region,
+            city: location.city,
             userAgent,
-            device: describeDevice(userAgent),
+            device: deviceDetails.device,
+            browser: deviceDetails.browser,
+            operatingSystem: deviceDetails.operatingSystem,
         });
         if (admin.loginHistory.length > 100) {
             admin.loginHistory.splice(0, admin.loginHistory.length - 100);
@@ -207,18 +215,49 @@ export async function login(
 }
 
 function describeDevice(userAgent: string) {
-    const browser = /Edg\//.test(userAgent) ? 'Edge'
-        : /Chrome\//.test(userAgent) ? 'Chrome'
-        : /Firefox\//.test(userAgent) ? 'Firefox'
-        : /Safari\//.test(userAgent) ? 'Safari'
+    const browserMatch = userAgent.match(/(Edg|Edge|OPR|Opera|Chrome|CriOS|Firefox|FxiOS|Version|Safari)\/([\d.]+)/);
+    const browserName = browserMatch
+        ? ({ Edg: 'Microsoft Edge', Edge: 'Microsoft Edge', OPR: 'Opera', Opera: 'Opera', Chrome: 'Google Chrome', CriOS: 'Google Chrome', Firefox: 'Mozilla Firefox', FxiOS: 'Mozilla Firefox', Version: 'Safari', Safari: 'Safari' }[browserMatch[1]] ?? 'Unknown browser')
         : 'Unknown browser';
-    const platform = /Android/i.test(userAgent) ? 'Android'
-        : /iPhone|iPad|iPod/i.test(userAgent) ? 'iOS'
-        : /Windows/i.test(userAgent) ? 'Windows'
-        : /Mac OS/i.test(userAgent) ? 'macOS'
-        : /Linux/i.test(userAgent) ? 'Linux'
+    const browser = browserMatch ? `${browserName} ${browserMatch[2].split('.')[0]}` : browserName;
+    const operatingSystem = /Windows NT 10/.test(userAgent) ? 'Windows 10/11'
+        : /Windows/.test(userAgent) ? 'Windows'
+        : /iPhone|iPad|iPod/.test(userAgent) ? 'iOS'
+        : /Android/.test(userAgent) ? 'Android'
+        : /Mac OS X/.test(userAgent) ? 'macOS'
+        : /Linux/.test(userAgent) ? 'Linux'
+        : 'Unknown OS';
+    const device = /iPad|Tablet/i.test(userAgent) ? 'Tablet'
+        : /Mobile|iPhone|Android/i.test(userAgent) ? 'Mobile'
+        : /Windows|Mac OS|Linux/i.test(userAgent) ? 'Desktop'
         : 'Unknown device';
-    return `${platform} · ${browser}`;
+    return { device, browser, operatingSystem };
+}
+
+async function getIpLocation(ipAddress?: string) {
+    const unknown = { country: 'Unknown', region: 'Unknown', city: 'Unknown' };
+    const ip = ipAddress?.trim();
+    const privateIpv4 = /^(127\.|10\.|192\.168\.|169\.254\.|172\.(1[6-9]|2\d|3[01])\.)/.test(ip ?? '');
+    const privateIpv6 = /^(::1|fc|fd|fe[89ab])/i.test(ip ?? '');
+    if (!ip || isIP(ip) === 0 || privateIpv4 || privateIpv6) {
+        return unknown;
+    }
+    try {
+        const response = await fetch(`https://ipwho.is/${encodeURIComponent(ip)}?fields=success,country,region,city`, {
+            signal: AbortSignal.timeout(1500),
+            cache: 'no-store',
+        });
+        if (!response.ok) return unknown;
+        const result = await response.json() as { success?: boolean; country?: string; region?: string; city?: string };
+        if (!result.success) return unknown;
+        return {
+            country: result.country || 'Unknown',
+            region: result.region || 'Unknown',
+            city: result.city || 'Unknown',
+        };
+    } catch {
+        return unknown;
+    }
 }
 
 /**
