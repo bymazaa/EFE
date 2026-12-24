@@ -77,7 +77,7 @@ export async function login(
             await Admin.findOne({
                 email,
             }).select(
-                '+passwordHash name email tokenVersion failedLoginAttempts lockUntil status isSuperAdmin',
+                '+passwordHash name email tokenVersion failedLoginAttempts lockUntil status isSuperAdmin lastLoginAt loginHistory',
             );
 
         if (!admin) {
