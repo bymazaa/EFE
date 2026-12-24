@@ -5,7 +5,7 @@ import { z } from 'zod';
 
 import { getCurrentAdmin } from '@/lib/auth';
 import { passwordSchema } from '@/lib/validation/auth.schema';
-import { createAdmin, deleteAdmin, setAdminStatus } from '@/services/admin-management.service';
+import { createAdmin, deleteAdmin, getAdminLoginHistory, setAdminStatus } from '@/services/admin-management.service';
 
 
 const createAdminSchema = z.object({
@@ -235,6 +235,21 @@ export async function deleteAdminAction(
                 error instanceof Error
                     ? error.message
                     : 'Could not delete admin.',
+        };
+    }
+}
+
+export async function getAdminLoginHistoryAction(adminId: string) {
+    try {
+        const actor = await getActorIdentifier();
+        return {
+            success: true as const,
+            data: await getAdminLoginHistory(actor, adminId),
+        };
+    } catch (error: unknown) {
+        return {
+            success: false as const,
+            message: error instanceof Error ? error.message : 'Could not load login history.',
         };
     }
 }

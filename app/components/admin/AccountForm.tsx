@@ -550,7 +550,7 @@ export default function AccountForm({
 
                         <SecurityItem
                             title="Failed login protection"
-                            description="After 5 failed login attempts, the account is temporarily locked for 15 minutes."
+                            description="After 5 failed login attempts, the account is temporarily locked for 20 minutes."
                         />
 
                         <SecurityItem

@@ -30,7 +30,12 @@ import { sendPasswordChangedEmail } from '@/lib/mail';
 const MAX_FAILED_ATTEMPTS = 5;
 
 const LOCK_DURATION_MS =
-    15 * 60 * 1000; // 15 minutes
+    20 * 60 * 1000; // 20 minutes
+
+export type LoginMetadata = {
+    ipAddress?: string;
+    userAgent?: string;
+};
 
 /* ------------------------------------------------------------------
    Login / logout
@@ -44,6 +49,7 @@ const LOCK_DURATION_MS =
  */
 export async function login(
     data: unknown,
+    metadata: LoginMetadata = {},
 ): Promise<ActionResult> {
     const parsed =
         loginSchema.safeParse(data);
@@ -105,7 +111,7 @@ export async function login(
                 Date.now()
         ) {
             return fail(
-                'Too many failed attempts. Please try again in a few minutes.',
+                'Too many failed attempts. Please try again in 20 minutes.',
             );
         }
 
@@ -160,7 +166,7 @@ export async function login(
 
             return locked
                 ? fail(
-                      'Too many failed attempts. Please try again in a few minutes.',
+                      'Too many failed attempts. Please try again in 20 minutes.',
                   )
                 : invalidCredentials();
         }
@@ -171,6 +177,18 @@ export async function login(
 
         admin.failedLoginAttempts = 0;
         admin.lockUntil = null;
+        const loggedInAt = new Date();
+        const userAgent = metadata.userAgent?.slice(0, 500) || 'Unknown';
+        admin.lastLoginAt = loggedInAt;
+        admin.loginHistory.push({
+            loggedInAt,
+            ipAddress: metadata.ipAddress?.slice(0, 100) || 'Unknown',
+            userAgent,
+            device: describeDevice(userAgent),
+        });
+        if (admin.loginHistory.length > 100) {
+            admin.loginHistory.splice(0, admin.loginHistory.length - 100);
+        }
 
         await admin.save();
 
@@ -186,6 +204,21 @@ export async function login(
     } catch (error) {
         return handleError(error);
     }
+}
+
+function describeDevice(userAgent: string) {
+    const browser = /Edg\//.test(userAgent) ? 'Edge'
+        : /Chrome\//.test(userAgent) ? 'Chrome'
+        : /Firefox\//.test(userAgent) ? 'Firefox'
+        : /Safari\//.test(userAgent) ? 'Safari'
+        : 'Unknown browser';
+    const platform = /Android/i.test(userAgent) ? 'Android'
+        : /iPhone|iPad|iPod/i.test(userAgent) ? 'iOS'
+        : /Windows/i.test(userAgent) ? 'Windows'
+        : /Mac OS/i.test(userAgent) ? 'macOS'
+        : /Linux/i.test(userAgent) ? 'Linux'
+        : 'Unknown device';
+    return `${platform} · ${browser}`;
 }
 
 /**

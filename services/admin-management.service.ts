@@ -21,6 +21,7 @@ type AdminWithTimestamps = AdminDB & {
     _id: Types.ObjectId;
     createdAt: Date;
     updatedAt: Date;
+    lastLoginAt?: Date | null;
 };
 
 export type AdminDTO = {
@@ -31,6 +32,14 @@ export type AdminDTO = {
     isSuperAdmin: boolean;
     createdAt: Date;
     updatedAt: Date;
+    lastLoginAt: Date | null;
+};
+
+export type LoginHistoryDTO = {
+    loggedInAt: Date;
+    ipAddress: string;
+    device: string;
+    userAgent: string;
 };
 
 export type AdminListQuery = {
@@ -81,6 +90,7 @@ function toDTO(
             normalized.isSuperAdmin,
         createdAt: normalized.createdAt,
         updatedAt: normalized.updatedAt,
+        lastLoginAt: normalized.lastLoginAt ?? null,
     };
 }
 
@@ -175,6 +185,27 @@ export async function getAdminById(
         await getAdminDocument(adminId);
 
     return toDTO(admin);
+}
+
+export async function getAdminLoginHistory(
+    actorAdminId: string,
+    adminId: string,
+): Promise<LoginHistoryDTO[]> {
+    await connectDB();
+    await assertSuperAdmin(actorAdminId);
+    assertObjectId(adminId);
+    const admin = await Admin.findById(adminId)
+        .select('loginHistory')
+        .lean();
+    if (!admin) throw new Error('Admin user not found.');
+    return [...(admin.loginHistory ?? [])]
+        .sort((a, b) => b.loggedInAt.getTime() - a.loggedInAt.getTime())
+        .map((entry) => ({
+            loggedInAt: entry.loggedInAt,
+            ipAddress: entry.ipAddress || 'Unknown',
+            device: entry.device || 'Unknown device',
+            userAgent: entry.userAgent || 'Unknown',
+        }));
 }
 
 /* ============================================================

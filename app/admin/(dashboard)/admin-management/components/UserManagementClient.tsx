@@ -12,6 +12,7 @@ import {
     X,
     Users,
     LockKeyhole,
+    History,
 } from 'lucide-react';
 
 import { toast } from 'sonner';
@@ -22,7 +23,9 @@ import {
     createAdminAction,
     deleteAdminAction,
     setAdminStatusAction,
+    getAdminLoginHistoryAction,
 } from '../action';
+import type { LoginHistoryDTO } from '@/services/admin-management.service';
 
 import { LocalDateTime } from '@/app/components/ui/Timeformat';
 
@@ -62,6 +65,9 @@ export default function UserManagementClient({
 
     const [deleteAdminTarget, setDeleteAdminTarget] =
         useState<AdminDTO | null>(null);
+    const [historyTarget, setHistoryTarget] = useState<AdminDTO | null>(null);
+    const [loginHistory, setLoginHistory] = useState<LoginHistoryDTO[]>([]);
+    const [historyLoading, setHistoryLoading] = useState(false);
 
     const [createForm, setCreateForm] =
         useState<CreateForm>({
@@ -281,6 +287,20 @@ export default function UserManagementClient({
         });
     }
 
+    async function openLoginHistory(admin: AdminDTO) {
+        setHistoryTarget(admin);
+        setLoginHistory([]);
+        setHistoryLoading(true);
+        const result = await getAdminLoginHistoryAction(admin.id);
+        setHistoryLoading(false);
+        if (!result.success) {
+            toast.error(result.message);
+            setHistoryTarget(null);
+            return;
+        }
+        setLoginHistory(result.data);
+    }
+
     return (
         <div className="w-full space-y-6">
             {/* =====================================================
@@ -408,6 +428,10 @@ export default function UserManagementClient({
                                     </th>
 
                                     <th className={thClass}>
+                                        Last login
+                                    </th>
+
+                                    <th className={thClass}>
                                         Created
                                     </th>
 
@@ -496,6 +520,16 @@ export default function UserManagementClient({
                                                             admin.status
                                                         }
                                                     />
+                                                </td>
+
+                                                {/* Last login */}
+                                                <td className="whitespace-nowrap px-4 py-4 text-xs text-slate-500 sm:px-6">
+                                                    <div className="flex flex-col items-start gap-1">
+                                                        <span>{admin.lastLoginAt ? <LocalDateTime date={admin.lastLoginAt} /> : 'Never'}</span>
+                                                        <button type="button" onClick={() => void openLoginHistory(admin)} className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 hover:underline">
+                                                            <History className="h-3 w-3" /> Login history
+                                                        </button>
+                                                    </div>
                                                 </td>
 
                                                 {/* Created */}
@@ -891,6 +925,32 @@ export default function UserManagementClient({
                             </button>
                         </div>
                     </div>
+                </div>
+            )}
+
+            {historyTarget && (
+                <div className="fixed inset-0 z-[70] flex items-center justify-center bg-slate-950/50 p-4" onMouseDown={(event) => { if (event.target === event.currentTarget) setHistoryTarget(null); }}>
+                    <section role="dialog" aria-modal="true" aria-labelledby="login-history-title" className="max-h-[85vh] w-full max-w-2xl overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-xl">
+                        <header className="flex items-center justify-between border-b border-gray-200 px-5 py-4">
+                            <div>
+                                <h2 id="login-history-title" className="text-base font-semibold text-slate-900">Login history</h2>
+                                <p className="mt-1 text-xs text-slate-500">{historyTarget.name} · {historyTarget.email}</p>
+                            </div>
+                            <button type="button" aria-label="Close login history" onClick={() => setHistoryTarget(null)} className="rounded-lg p-2 text-slate-500 hover:bg-slate-100"><X className="h-4 w-4" /></button>
+                        </header>
+                        <div className="max-h-[65vh] overflow-auto p-5">
+                            {historyLoading ? <p className="py-8 text-center text-sm text-slate-500">Loading history…</p> : loginHistory.length === 0 ? <p className="py-8 text-center text-sm text-slate-500">No successful logins recorded.</p> : (
+                                <div className="space-y-3">{loginHistory.map((entry, index) => <article key={`${entry.loggedInAt}-${index}`} className="rounded-xl border border-slate-200 p-4">
+                                    <p className="text-sm font-semibold text-slate-900"><LocalDateTime date={entry.loggedInAt} /></p>
+                                    <dl className="mt-2 grid gap-2 text-xs sm:grid-cols-2">
+                                        <div><dt className="text-slate-500">IP address</dt><dd className="mt-0.5 break-all text-slate-800">{entry.ipAddress}</dd></div>
+                                        <div><dt className="text-slate-500">Device</dt><dd className="mt-0.5 text-slate-800">{entry.device}</dd></div>
+                                        <div className="sm:col-span-2"><dt className="text-slate-500">Browser details</dt><dd className="mt-0.5 break-all text-slate-700">{entry.userAgent}</dd></div>
+                                    </dl>
+                                </article>)}</div>
+                            )}
+                        </div>
+                    </section>
                 </div>
             )}
         </div>

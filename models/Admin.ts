@@ -72,6 +72,21 @@ const adminSchema = new Schema(
             default: null,
         },
 
+        lastLoginAt: {
+            type: Date,
+            default: null,
+        },
+
+        loginHistory: {
+            type: [{
+                loggedInAt: { type: Date, required: true },
+                ipAddress: { type: String, default: 'Unknown' },
+                device: { type: String, default: 'Unknown device' },
+                userAgent: { type: String, default: 'Unknown' },
+            }],
+            default: [],
+        },
+
         // *Password reset token (hashed, never store the raw token).*
         resetPasswordTokenHash: {
             type: String,
