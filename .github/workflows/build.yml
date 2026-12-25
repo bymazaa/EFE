@@ -1,0 +1,31 @@
+name: Efeapparel Build
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    name: Build Stage
+    runs-on: ubuntu-22.04
+
+    steps:
+      - name: Checkout the code
+        uses: actions/checkout@v4
+
+      - name: Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9 
+
+      - name: Node Install
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'pnpm'
+
+      - name: Install Dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build Project
+        run: pnpm run build
